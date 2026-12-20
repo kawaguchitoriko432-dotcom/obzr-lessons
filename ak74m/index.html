@@ -1,0 +1,1182 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ОБЗР · 8–11 классы · Устройство АК-74М (полный урок 40 мин)</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#0d131d;
+  --panel:#162030;
+  --panel-alt:#1d2a3d;
+  --ink:#f4efe4;
+  --muted:#b4c3d6;
+  --line:#364a66;
+  --line-strong:#7892b0;
+  --select-bg:#2a3c55;
+  --select-line:#f4efe4;
+  --accent:#e59a28;
+  --accent-ink:#141820;
+  --note-bg:#142235;
+  --ok-bg:#153629;
+  --ok-line:#5ed1a2;
+  --warn-bg:#3b2320;
+  --warn-line:#f08875;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;max-width:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.4;overflow-x:clip;-webkit-text-size-adjust:100%;touch-action:manipulation}
+button,label,input,select{touch-action:manipulation}
+body{min-height:100dvh;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:#0a1019;border-bottom:1px solid var(--line);
+  padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;flex-wrap:wrap}
+.badge{
+  display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);font-size:12px;font-weight:700;white-space:nowrap;
+}
+.badge.accent{border-color:var(--accent);color:#ffd894;background:#261f14}
+.badge.ok{border-color:var(--ok-line);background:var(--ok-bg);color:#d7ffef}
+.badge.bad{border-color:var(--warn-line);background:var(--warn-bg);color:#ffe1db}
+.progress-wrap{display:flex;align-items:center;gap:10px;margin-left:auto}
+.step-label{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+.progress-track{width:136px;height:7px;background:#1e2a3b;border-radius:999px;overflow:hidden;border:1px solid #304157}
+.progress-fill{height:100%;background:var(--accent);transition:width .2s ease}
+.app{width:min(1260px,100%);margin:0 auto;padding:12px 16px 24px;flex:1;display:flex;flex-direction:column;gap:12px}
+.spread{display:grid;grid-template-columns:1.12fr 1fr;gap:14px;align-items:start}
+.splash{max-width:880px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.stage-card{
+  background:#111926;border:2px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.42);
+}
+.media-box{position:relative;width:100%;aspect-ratio:16/9;background:#0b111b;overflow:hidden}
+.media-box img{display:block;width:100%;height:100%;object-fit:cover}
+.media-box.contain img{object-fit:contain;background:#1a2230}
+.stage-caption{
+  padding:8px 12px;border-top:1px solid var(--line);background:#141e2c;
+  font-size:12.6px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+
+/* Interactive Pins strictly ON parts */
+.pin{
+  position:absolute;transform:translate(-50%,-50%);
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid #f4efe4;background:rgba(22,32,48,.92);color:#f4efe4;
+  font:inherit;font-size:12px;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 10px rgba(0,0,0,.65);transition:transform .15s,background-color .15s,border-color .15s;
+}
+.pin:hover:not(:disabled),.pin:focus-visible:not(:disabled){transform:translate(-50%,-50%) scale(1.16);border-color:var(--accent);background:#2a3c55;outline:none}
+.pin.active{background:var(--accent);color:var(--accent-ink);border-color:#fff5dc;transform:translate(-50%,-50%) scale(1.18);z-index:4}
+.pin.ok{background:var(--ok-line);color:#092117;border-color:#e9fff5;transform:translate(-50%,-50%) scale(1.18);z-index:5}
+.pin.bad{background:var(--warn-line);color:#2b110d;border-color:#ffe1db;transform:translate(-50%,-50%) scale(1.14);z-index:5}
+.pin.static{cursor:default;pointer-events:none}
+.pin:disabled{cursor:default}
+.pin-info{padding:9px 12px;background:#101927;border-top:1.5px solid var(--line);font-size:13.4px;line-height:1.36;display:flex;flex-direction:column;gap:3px}
+.pin-info strong{color:#ffd285;font-size:14.2px}
+
+.side-card{
+  background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);
+  padding:13px 15px;display:flex;flex-direction:column;gap:10px;
+}
+.kicker{font-size:11.6px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kicker.accent{color:#ffd285}
+h1{font-size:clamp(20px,2.2vw,27px);line-height:1.16;margin:0}
+h2{font-size:clamp(16px,1.45vw,19.5px);line-height:1.24;margin:0}
+p{margin:0;font-size:clamp(14px,1.1vw,15.2px)}
+.small{font-size:12.6px;color:var(--muted)}
+
+/* Full 40-min Notebook Box (~2 full notebook pages total) */
+.notebook-box{
+  background:var(--note-bg);border:2px solid var(--accent);border-radius:12px;
+  padding:10px 12px;display:flex;flex-direction:column;gap:7px;
+}
+.notebook-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding-bottom:5px;border-bottom:1px dashed rgba(229,154,40,.45);
+}
+.notebook-title{font-size:12.2px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#ffd285}
+.term-list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.term-item{
+  background:#0f1a29;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:6px 10px;font-size:13.3px;line-height:1.36;
+}
+.term-item strong{color:#ffe0a3}
+.rule-strip{background:#111c2b;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.2px;line-height:1.35}
+.check-copy{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:11px;
+  background:var(--panel-alt);border:2px solid var(--line-strong);cursor:pointer;font-size:14px;font-weight:700;
+}
+.check-copy input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:0 0 20px;cursor:pointer}
+.check-copy.checked{background:var(--ok-bg);border-color:var(--ok-line)}
+
+/* Form */
+.form-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;align-items:end}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12.8px;font-weight:700;color:var(--muted)}
+.input,.select{
+  width:100%;min-height:44px;padding:9px 12px;border-radius:10px;
+  border:2px solid var(--line-strong);background:#0f1826;color:var(--ink);
+  font:inherit;font-size:16px;font-weight:600;
+}
+.input:focus,.select:focus{outline:none;border-color:var(--accent);background:#121e30}
+.input:disabled,.select:disabled{opacity:.72;cursor:not-allowed}
+.privacy-note{font-size:12.2px;color:var(--muted);background:#101927;border:1px solid var(--line);border-radius:9px;padding:6px 10px;line-height:1.34}
+
+/* Buttons & Choices */
+.variants{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.btn{
+  appearance:none;border:2px solid var(--line-strong);background:var(--panel-alt);color:var(--ink);
+  font:inherit;font-size:14.5px;font-weight:600;padding:8px 14px;border-radius:11px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;text-align:center;
+  transition:border-color .15s,background-color .15s;
+}
+.btn:hover:not(:disabled),.btn:focus-visible:not(:disabled){border-color:var(--ink);background:#263750;outline:none}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:#f6bd60;font-weight:800}
+.btn.primary:hover:not(:disabled),.btn.primary:focus-visible:not(:disabled){background:#f2ae3d;border-color:#fff2d6}
+.btn.small-btn{min-height:34px;padding:5px 10px;font-size:12.8px}
+.btn.selected{background:var(--select-bg);border-color:var(--select-line);box-shadow:inset 0 0 0 1px var(--select-line)}
+
+.choices{display:flex;flex-direction:column;gap:7px}
+.choice-btn{
+  appearance:none;width:100%;text-align:left;background:var(--panel-alt);color:var(--ink);
+  border:2px solid var(--line-strong);border-radius:11px;padding:9px 11px;font:inherit;
+  font-size:clamp(13.2px,1.02vw,14.3px);line-height:1.32;cursor:pointer;min-height:44px;
+  display:flex;align-items:flex-start;gap:9px;transition:border-color .15s,background-color .15s;
+}
+.choice-btn:hover:not(:disabled),.choice-btn:focus-visible:not(:disabled){border-color:var(--ink);background:#263750;outline:none}
+.choice-btn.selected{background:var(--select-bg);border-color:var(--select-line);box-shadow:inset 0 0 0 1px var(--select-line)}
+.choice-btn.revealed-ok{background:var(--ok-bg);border-color:var(--ok-line);opacity:1}
+.choice-btn.revealed-bad{background:var(--warn-bg);border-color:var(--warn-line);opacity:1}
+.choice-btn:disabled{cursor:default;opacity:.82}
+.choice-btn.revealed-ok:disabled,.choice-btn.revealed-bad:disabled{opacity:1}
+.choice-mark{
+  flex:0 0 22px;height:22px;margin-top:1px;border-radius:50%;border:2px solid var(--line-strong);
+  display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;
+}
+.choice-btn.selected .choice-mark{background:var(--ink);color:#101722;border-color:var(--ink)}
+.choice-btn.revealed-ok .choice-mark{background:var(--ok-line);color:#0b2118;border-color:var(--ok-line)}
+.choice-btn.revealed-bad .choice-mark{background:var(--warn-line);color:#2b110d;border-color:var(--warn-line)}
+
+/* Order builder */
+.order-slots{display:flex;flex-direction:column;gap:5px;background:#101927;border:1.5px solid var(--line);border-radius:11px;padding:9px 10px}
+.order-row{display:flex;align-items:center;gap:8px;font-size:13.4px;padding:5px 8px;border-radius:8px;background:#162233;border:1px solid var(--line)}
+.order-row.ok{background:var(--ok-bg);border-color:var(--ok-line)}
+.order-row.bad{background:var(--warn-bg);border-color:var(--warn-line)}
+.order-num{width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px}
+
+.case-box{background:#111a28;border:1.5px solid var(--line-strong);border-radius:10px;padding:9px 11px;font-size:13.8px;line-height:1.36}
+.outcome-box{border-radius:11px;padding:9px 11px;border:2px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.outcome-box.ok{background:var(--ok-bg);border-color:var(--ok-line)}
+.outcome-box.bad{background:var(--warn-bg);border-color:var(--warn-line)}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+
+/* TRAFFIC-LIGHT SCREEN ("Светофор" — 12 tasks, 2 rows of 6 on mobile) */
+.traffic-card{
+  border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:11px;
+  border:3.5px solid var(--line-strong);box-shadow:0 16px 38px rgba(0,0,0,.5);
+}
+.traffic-card.grade-5{background:linear-gradient(155deg,#104a33 0%,#0b2b1e 100%);border-color:#4ade80}
+.traffic-card.grade-4{background:linear-gradient(155deg,#133b60 0%,#0d2238 100%);border-color:#60a5fa}
+.traffic-card.grade-3{background:linear-gradient(155deg,#4f3612 0%,#2c1d09 100%);border-color:#fbbf24}
+.traffic-card.grade-2{background:linear-gradient(155deg,#591d1d 0%,#301010 100%);border-color:#f87171}
+
+.traffic-hero{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.traffic-grade{
+  font-size:clamp(44px,7vw,66px);font-weight:900;line-height:1;letter-spacing:-.02em;color:#fff;
+  text-shadow:0 3px 14px rgba(0,0,0,.35);
+}
+.traffic-score-sub{font-size:clamp(18px,2.4vw,24px);font-weight:800;color:rgba(255,255,255,.92)}
+.traffic-student{
+  font-size:clamp(20px,2.8vw,28px);font-weight:900;line-height:1.15;color:#fff;
+  text-transform:uppercase;letter-spacing:.02em;
+}
+.traffic-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.traffic-pill{
+  display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;
+  background:rgba(10,16,25,.65);border:1.5px solid rgba(255,255,255,.32);
+  color:#fff;font-size:13px;font-weight:800;white-space:nowrap;
+}
+.q-strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
+.q-pill{
+  display:flex;align-items:center;justify-content:center;gap:1px;padding:6px 2px;border-radius:9px;
+  font-size:12.2px;font-weight:800;border:1.5px solid rgba(255,255,255,.28);background:rgba(10,16,25,.55);color:#fff;
+}
+.q-pill.ok{background:rgba(34,197,94,.26);border-color:#86efac}
+.q-pill.bad{background:rgba(248,113,113,.28);border-color:#fca5a5}
+.traffic-action{
+  background:rgba(10,16,25,.58);border:1.5px dashed rgba(255,255,255,.45);border-radius:11px;
+  padding:8px 12px;font-size:13.4px;font-weight:700;color:#fff;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.check-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#fde68a;font-weight:800;letter-spacing:.05em}
+
+.review-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.review-card{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:5px}
+.review-card.ok{border-color:var(--ok-line)}
+.review-card.bad{border-color:var(--warn-line)}
+.oral-box{background:#142031;border:2px solid var(--line-strong);border-radius:12px;padding:11px 14px}
+details.cheat-details{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:10px 13px}
+details.cheat-details summary{cursor:pointer;font-weight:700;font-size:14.2px;color:#ffd285}
+.cheat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+
+.app,.spread,.splash,.stage-card,.side-card,.notebook-box,.term-item,.case-box,.outcome-box,.choice-btn,.review-card,.traffic-card,.oral-box,details.cheat-details{min-width:0;max-width:100%;overflow-wrap:break-word}
+.choice-btn>span:last-child{min-width:0;flex:1}
+.nav-row .badge{white-space:normal;text-align:center;line-height:1.25;max-width:100%}
+@media (max-width:920px){
+  .spread{grid-template-columns:minmax(0,1fr)}
+  .review-list,.cheat-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .app{padding:9px 10px 18px;gap:10px}
+  .topbar{padding:6px 10px;gap:6px;max-width:100%}
+  .brand{font-size:13.2px;gap:5px;min-width:0;max-width:100%}
+  .badge{font-size:11px;padding:2px 7px}
+  .progress-wrap{width:100%;justify-content:space-between;margin-left:0}
+  .progress-track{flex:1;max-width:165px}
+  .form-grid{grid-template-columns:minmax(0,1fr)}
+  .side-card{padding:11px 12px;gap:8px}
+  .choice-btn{padding:9px 10px;min-height:46px;font-size:13.6px;line-height:1.3}
+  .btn{width:100%;min-height:46px}
+  .btn.small-btn{width:auto;min-height:36px}
+  .nav-row{flex-direction:column-reverse;align-items:stretch}
+  .traffic-card{padding:13px 13px;gap:9px}
+  .traffic-pill{font-size:12px;padding:3px 8px;white-space:normal}
+  .q-strip{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+  .q-pill{font-size:11.5px;padding:5px 1px}
+  .pin{width:21px;height:21px;font-size:10.5px;border-width:1.5px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="badge accent">ОБЗР · 8–11 кл.</span>
+    <span>Устройство АК-74М (урок 40 мин)</span>
+  </div>
+  <div class="progress-wrap">
+    <span class="step-label" id="stepLabel">Экран 1 из 18</span>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</header>
+
+<main class="app" id="app" aria-live="polite"></main>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_STATE = 'obzr_ak74m_session_v1';
+
+  function hasResetFlag() {
+    try { return new URLSearchParams(window.location.search).get('reset') === '1'; } catch (e) { return false; }
+  }
+  function loadSession() {
+    try {
+      if (hasResetFlag()) { localStorage.removeItem(STORAGE_STATE); return null; }
+      const raw = localStorage.getItem(STORAGE_STATE);
+      if (!raw) return null;
+      const d = JSON.parse(raw);
+      return (d && typeof d === 'object' && d.started) ? d : null;
+    } catch (e) { return null; }
+  }
+  function saveSession() {
+    try {
+      localStorage.setItem(STORAGE_STATE, JSON.stringify({
+        variant: state.variant,
+        screen: state.screen,
+        studentName: state.studentName,
+        studentClass: state.studentClass,
+        started: state.started,
+        startedAt: state.startedAt,
+        finishedAt: state.finishedAt,
+        notesChecked: state.notesChecked,
+        answers: state.answers,
+        locked: state.locked
+      }));
+    } catch (e) {}
+  }
+
+  function initialVariant() {
+    try {
+      const p = new URLSearchParams(window.location.search).get('v');
+      if (p === '1') return 0;
+      if (p === '2') return 1;
+    } catch (e) {}
+    return Math.random() < 0.5 ? 0 : 1;
+  }
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function fmtDate(ts) { const d = new Date(ts); return `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}.${d.getFullYear()}`; }
+  function fmtTime(ts) { const d = new Date(ts); return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`; }
+  function fmtDuration(a, b) {
+    const sec = Math.max(0, Math.round((b - a) / 1000));
+    const min = Math.floor(sec / 60), rem = sec % 60;
+    return min === 0 ? `${rem} сек` : `${min} мин ${pad2(rem)} с`;
+  }
+  function escHtml(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function shortHash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return ((h >>> 0).toString(36).toUpperCase()).padStart(6, '0').slice(0, 6);
+  }
+
+  // Exact hotspot coordinates strictly ON each part of img/ak_02_profile.jpg — zero overlap at 360px
+  const PROFILE_PINS = [
+    { id: 'stock',     n: 1,  x: 13, y: 50, name: 'Приклад (складной, полиамид)', desc: 'Упор в плечо; у АК-74М складывается влево до фиксации, внутри расположено гнездо для пенала.' },
+    { id: 'grip',      n: 2,  x: 29, y: 63, name: 'Пистолетная рукоятка', desc: 'Удержание автомата правой рукой и контроль спускового крючка.' },
+    { id: 'cover',     n: 3,  x: 34, y: 40, name: 'Крышка ствольной коробки', desc: 'Защищает внутренние механизмы сверху от грязи и ударов; у АК-74М гладкая (усиленная), запирается пяткой возвратного механизма.' },
+    { id: 'selector',  n: 4,  x: 41, y: 48, name: 'Переводчик огня', desc: 'Сверху вниз: Предохранитель (закрывает паз рукоятки) → АВ (автоматический) → ОД (одиночный).' },
+    { id: 'magazine',  n: 5,  x: 49, y: 70, name: 'Магазин (30 патронов 5,45×39)', desc: 'Секторный коробчатый магазин из полиамида; двухрядное (шахматное) расположение патронов.' },
+    { id: 'sight',     n: 6,  x: 54, y: 39, name: 'Секторный прицел (до 1000 м)', desc: 'Открытый регулируемый прицел с делениями от 1 до 10 (сотни метров) и положением «П» (постоянный — 440 м).' },
+    { id: 'handguard', n: 7,  x: 61, y: 49, name: 'Цевьё (полиамид с экраном)', desc: 'Защищает левую кисть снизу от ожога о горячий ствол и обеспечивает удобный хват.' },
+    { id: 'gastube',   n: 8,  x: 69, y: 42, name: 'Газовая трубка со ствольной накладкой', desc: 'Направляет движение газового поршня и защищает руку сверху.' },
+    { id: 'rod',       n: 9,  x: 78, y: 49, name: 'Шомпол', desc: 'Стальной стержень под стволом для чистки и смазки канала ствола и деталей.' },
+    { id: 'frontsight',n: 10, x: 86, y: 41, name: 'Мушка с основанием', desc: 'Передняя часть прицела; в основании расположены подпружиненный фиксатор ДТК и упор шомпола.' },
+    { id: 'dtk',       n: 11, x: 93, y: 47, name: 'ДТК (дульный тормоз-компенсатор)', desc: 'Две камеры и компенсационные отверстия снижают отдачу и увод ствола, повышая кучность.' }
+  ];
+
+  // Exact hotspot coordinates strictly ON each part of img/ak_03_disassembled.jpg — zero overlap at 360px
+  const DIS_PINS = [
+    { id: 'cover',    n: 1,  x: 18, y: 14, name: 'Крышка ствольной коробки', desc: 'Снимается после утапливания выступа направляющего стержня возвратного механизма.' },
+    { id: 'recoil',   n: 2,  x: 33, y: 23, name: 'Возвратный механизм', desc: 'Возвращает раму с затвором вперёд; отделяется СРАЗУ после крышки ствольной коробки.' },
+    { id: 'carrier',  n: 3,  x: 55, y: 30, name: 'Затворная рама с газовым поршнем', desc: 'Воспринимает давление пороховых газов через поршень и приводит в движение затвор и УСМ.' },
+    { id: 'bolt',     n: 4,  x: 45, y: 40, name: 'Затвор', desc: 'Досылает патрон, запирает ствол поворотом на 2 боевых упора, разбивает капсюль, извлекает гильзу.' },
+    { id: 'gastube',  n: 5,  x: 77, y: 32, name: 'Газовая трубка со ствольной накладкой', desc: 'Снимается после поворота замыкателя вверх с помощью прямоугольного окна корпуса пенала.' },
+    { id: 'dtk',      n: 6,  x: 91, y: 32, name: 'ДТК', desc: 'Свинчивается против часовой стрелки после утапливания подпружиненного фиксатора на основании мушки.' },
+    { id: 'receiver', n: 7,  x: 20, y: 55, name: 'Ствол со ствольной коробкой, цевьём и прикладом', desc: 'Неразъёмная база при неполной разборке; внутри размещён ударно-спусковой механизм (УСМ).' },
+    { id: 'magazine', n: 8,  x: 50, y: 74, name: 'Магазин (5,45×39)', desc: 'Отделяется САМЫМ ПЕРВЫМ действием — строго до проверки патронника и контрольного спуска!' },
+    { id: 'rod',      n: 9,  x: 75, y: 64, name: 'Шомпол', desc: 'Оттягивается вниз от ствола до выхода головки из-под упора мушки и выдвигается вперёд.' },
+    { id: 'penal',    n: 10, x: 17, y: 78, name: 'Пенал с принадлежностью', desc: 'Внутри: протирка, ёршик, отвёртка, выколотка, шпилька; корпус пенала — ключ для замыкателя газовой трубки.' }
+  ];
+
+  // Full 40-min lesson notebook: 4 blocks, 22 detailed items (~2 full handwritten notebook pages, ~20-24 min copy+explore)
+  const BLOCKS = [
+    {
+      id: 1, title: 'Блок 1 · Назначение, ТТХ, автоматика и переводчик АК-74М', est: '~5–6 мин записи',
+      img: 'img/ak_01_cover.jpg', mode: 'static',
+      captionLeft: 'АК-74М: чёрный полиамид, складной влево приклад, гладкая крышка, двухкамерный ДТК',
+      captionRight: 'В тетрадь · 5 полных пунктов (~0,5 стр.)',
+      terms: [
+        ['1. Назначение и индекс', '5,45-мм автомат Калашникова модернизированный (АК-74М, принят в 1991 г.) — индивидуальное автоматическое оружие для поражения живой силы и огневых средств противника.'],
+        ['2. Основные ТТХ (учебник §37)', 'калибр — 5,45 мм (патрон 5,45×39); ёмкость магазина — 30 патронов; масса без патронов / со снаряжённым магазином — 3,3 / 3,6 кг; длина с разложенным / сложенным прикладом — 943 / 705 мм; начальная скорость пули — 900 м/с.'],
+        ['3. Дальность и скорострельность', 'прицельная дальность — 1000 м; дальность прямого выстрела по грудной фигуре — 440 м (прицел «П»), по ростовой — 625 м; темп стрельбы — ~600 выстр./мин; боевая скорострельность — до 40 выстр./мин одиночными и до 100 выстр./мин очередями.'],
+        ['4. Отличия АК-74М от АК-74', 'фурнитура из чёрного ударопрочного стеклонаполненного полиамида (вместо дерева), складной влево приклад с гнездом под пенал, усиленная гладкая крышка ствольной коробки и штатная боковая планка для оптики.'],
+        ['5. Автоматика, ДТК и переводчик', 'автоматика работает за счёт отвода части пороховых газов из канала ствола на поршень затворной рамы; двухкамерный ДТК гасит отдачу и подброс. Переводчик огня (сверху вниз): Предохранитель (закрывает паз рукоятки) → АВ (автоматический) → ОД (одиночный внизу до упора, чтобы в стрессе не расстрелять магазин).']
+      ]
+    },
+    {
+      id: 2, title: 'Блок 2 · Устройство и работа главных узлов АК-74М', est: '~6 мин изучения и записи',
+      img: 'img/ak_02_profile.jpg', mode: 'explore_profile',
+      captionLeft: 'Кликните по каждой цифре 1–11 прямо на деталях АК-74М, затем перепишите конспект',
+      captionRight: 'В тетрадь · 6 полных пунктов (~0,5 стр.)',
+      terms: [
+        ['1. Ствол и ствольная коробка', 'ствол направляет полёт пули; внутри — патронник и 4 правых хромированных нареза (придают пуле вращение для устойчивости). Ствольная коробка объединяет все узлы, направляет раму и размещает УСМ.'],
+        ['2. Затворная рама с газовым поршнем', 'главный «двигатель» автоматики: поршень принимает давление пороховых газов в газовой трубке, откатывает раму назад, поворачивает и ведёт затвор, взводит курок УСМ.'],
+        ['3. Затвор (4 функции)', '1) досылает очередной патрон из магазина в патронник; 2) запирает канал ствола поворотом на 2 боевых упора; 3) разбивает капсюль ударником; 4) извлекает и выбрасывает стреляную гильзу (выбрасывателем и выступом отражателя).'],
+        ['4. Возвратный механизм', 'состоит из возвратной пружины, направляющего стержня с пяткой и подвижного стержня. Возвращает затворную раму с затвором вперёд; выступ пятки запирает крышку ствольной коробки.'],
+        ['5. Газовая трубка, цевьё и крышка', 'газовая трубка направляет газовый поршень, ствольная накладка и цевьё с металлическим тепловым экраном защищают левую кисть от ожога о ствол; крышка закрывает механизмы от грязи и пыли.'],
+        ['6. Прицел и ДТК', 'секторный прицел (деления 1–10 = 100–1000 м, «П» = 440 м) + мушка; ДТК навинчен на резьбу и удерживается подпружиненным фиксатором на основании мушки (откручивается только после утапливания фиксатора).']
+      ]
+    },
+    {
+      id: 3, title: 'Блок 3 · Меры безопасности, осмотр, магазин и уход', est: '~5 мин записи',
+      img: 'img/ak_04_internals.jpg', mode: 'static',
+      captionLeft: 'Ключевые узлы: ДТК с фиксатором, затворная рама и затвор, возвратный механизм, переводчик',
+      captionRight: 'В тетрадь · 5 полных пунктов (~0,5 стр.)',
+      terms: [
+        ['1. Четыре незыблемых правила ТБ', '1) обращаться с любым оружием (даже учебным макетом) как с заряженным; 2) всегда направлять ствол в безопасную сторону; 3) держать указательный палец строго вне спусковой скобы до момента спуска; 4) перед любыми действиями первым снять магазин и лично осмотреть патронник.'],
+        ['2. Алгоритм разряжания и контрольного спуска', 'отделить магазин → перевести переводчик вниз → отвести затворную раму назад и ВИЗУАЛЬНО проверить пустой патронник → отпустить раму → направить ствол вверх под 45° и нажать спуск (контрольный спуск) → поставить на предохранитель (вверх).'],
+        ['3. Снаряжение магазина 5,45×39', 'держать магазин в левой руке горловиной вверх, выпуклой передней стенкой вперёд; утапливать патроны под загибы строго ПУЛЕЙ к выпуклой передней стенке (шахматная укладка в 2 ряда); полноту 30 шт. проверять через контрольное отверстие внизу задней стенки.'],
+        ['4. Принадлежность в пенале (в прикладе АК-74М)', 'в пенале хранятся: протирка, ёршик, отвёртка, выколотка и шпилька. Сам корпус пенала служит рукояткой для отвёртки/шомпола и ключом для поворота замыкателя газовой трубки (прямоугольное отверстие).'],
+        ['5. Правила чистки и ухода', 'не применять силу и удары металлом при разборке; после чистки протереть канал ствола и патронник насухо (избыток масла в патроннике и стволе вызывает раздутие ствола, нагар и задержки).']
+      ]
+    },
+    {
+      id: 4, title: 'Блок 4 · Неполная разборка и сборка АК-74М (пошагово)', est: '~6 мин изучения и записи',
+      img: 'img/ak_03_disassembled.jpg', mode: 'explore_dis',
+      captionLeft: 'Кликните по каждой цифре 1–10 на разложенных частях, затем перепишите алгоритм в тетрадь',
+      captionRight: 'В тетрадь · 6 полных пунктов (~0,5 стр.)',
+      terms: [
+        ['1. Виды разборки', 'неполная — для чистки, смазки и осмотра (выполняется регулярно); полная — только при сильном загрязнении (дождь/грязь), смене смазки или ремонте. Чрезмерно частая разборка вредна: ускоряет износ трущихся деталей.'],
+        ['2. Неполная разборка (шаги 1–4)', '1) Отделить магазин; 2) Снять с предохранителя, проверить патронник и сделать контрольный спуск; 3) Вынуть пенал с принадлежностью из гнезда приклада АК-74М; 4) Отделить шомпол (оттянуть от ствола, вывести из-под упора мушки).'],
+        ['3. Неполная разборка (шаги 5–9)', '5) (При чистке) утопить фиксатор и скрутить ДТК против часовой стрелки; 6) Утопить выступ пятки возвратного механизма и снять крышку ствольной коробки; 7) Подать вперёд и вынуть возвратный механизм; 8) Отвести назад и снять затворную раму с затвором; 9) Отделить затвор от рамы (повернуть, вывести вперёд) и снять газовую трубку (повернув замыкатель пеналом вверх).'],
+        ['4. Правила раскладки и заводские номера', 'детали раскладывать на чистом коврике строго в порядке снятия, не наваливать друг на друга; на основных узлах (коробка, крышка, рама, затвор, газовая трубка) выбит единый заводской номер — переставлять затвор с другого автомата ЗАПРЕЩЕНО (нарушится зеркальный зазор).'],
+        ['5. Сборка в обратном порядке', 'Газовая трубка (замыкатель вниз) → Затвор в раму (до упора вперёд!) → Рама с затвором в коробку → Возвратный механизм (пятка в паз) → Крышка ствольной коробки (нажать до щелчка выступа пятки) → ДТК (до щелчка фиксатора) → Шомпол → Пенал.'],
+        ['6. Обязательная проверка после сборки', 'ДО присоединения магазина: перевести переводчик вниз, энергично отвести раму назад и отпустить (проверить плавный ход) → сделать контрольный спуск → поставить на предохранитель (вверх) → и только последним шагом примкнуть магазин.']
+      ]
+    }
+  ];
+
+  // 12 HARD, non-obvious tasks (3 per block), mirrored V1 / V2, shuffled ORDER_MAPS
+  const QUESTIONS = [
+    {
+      id: 'q1', block: 1, num: 1, kind: 'choice', img: 'img/crop_dtk.jpg',
+      title: 'Задание 1 · ДТК и его фиксатор',
+      v: [
+        {
+          caseText: 'Зачем на дульной части АК-74М установлен двухкамерный ДТК и какую критическую функцию выполняет подпружиненный фиксатор в основании мушки?',
+          opts: [
+            { id: 'ok', text: 'ДТК перенаправляет часть пороховых газов, снижая отдачу и подброс ствола для кучности; фиксатор запирает ДТК в строго ориентированном положении и не даёт ему откручиваться.' },
+            { id: 'gas', text: 'ДТК создаёт обратное давление газов, без которого не сработает газовый поршень автоматики; фиксатор регулирует объём отводимых газов.' },
+            { id: 'spin', text: 'Внутри ДТК находятся последние два витка нарезов, докручивающие пулю 5,45 мм; фиксатор удерживает резьбу от перегрева.' },
+            { id: 'sound', text: 'ДТК снижает звук выстрела до уровня бесшумной стрельбы, а фиксатор служит только защёлкой для крепления штык-ножа.' }
+          ]
+        },
+        {
+          caseText: 'Ученик при сборке АК-74М навинтил ДТК не до конца — он не дошёл до щелчка фиксатора и немного проворачивается на резьбе. Что произойдёт при реальной стрельбе?',
+          opts: [
+            { id: 'ok', text: 'Газы будут сбивать и раскручивать ДТК, отверстия компенсатора встанут под неверным углом — резко упадёт кучность и вырастет увод ствола (вплоть до касания пулей перегородки).' },
+            { id: 'jam', text: 'Автоматика перестанет выбрасывать гильзы, так как давление пороховых газов стравится раньше, чем пуля пройдёт газоотводное отверстие.' },
+            { id: 'speed', text: 'Начальная скорость пули упадёт с 900 до 500 м/с, но на направление подброса и кучность это не повлияет.' },
+            { id: 'none', text: 'Ничего опасного не случится: при первом же выстреле реактивная сила газов сама докрутит ДТК по часовой стрелке до упора.' }
+          ]
+        }
+      ],
+      explain: 'ДТК строго ориентирован по компенсационным отверстиям и снижает отдачу/подброс; фиксатор на основании мушки не даёт ему смещаться при стрельбе.'
+    },
+    {
+      id: 'q2', block: 1, num: 2, kind: 'choice', img: 'img/crop_selector.jpg',
+      title: 'Задание 2 · Переводчик огня и эргономика',
+      v: [
+        {
+          caseText: 'В каком точном порядке расположены положения переводчика огня АК-74М сверху вниз и почему конструкторы поместили одиночный огонь (ОД) именно в нижний упор?',
+          opts: [
+            { id: 'ok', text: 'Предохранитель → АВ → ОД: при резком сбросе флажка в стрессе рука бьёт до упора вниз и включает одиночный огонь, не давая случайно расстрелять весь магазин одной очередью.' },
+            { id: 'rev', text: 'Предохранитель → ОД → АВ: в стрессе рука сбрасывает флажок вниз до упора, чтобы сразу открыть максимальный автоматический огонь на подавление.' },
+            { id: 'mid', text: 'АВ → Предохранитель → ОД: среднее положение закрывает паз затворной рамы от грязи и одновременно блокирует спусковой крючок.' },
+            { id: 'cover', text: 'Предохранитель → ОД → Разборка: нижнее положение снимает блокировку пятки возвратного механизма для снятия крышки.' }
+          ]
+        },
+        {
+          caseText: 'Стрелок в положении «Предохранитель» (флажок поднят вверх) резко опустил переводчик АК-74М до упора вниз. Какой режим включён и какую вторую функцию выполняет флажок в верхнем положении?',
+          opts: [
+            { id: 'ok', text: 'Включён одиночный огонь (ОД), так как АВ находится посередине; в верхнем положении флажок дополнительно закрывает вырез для рукоятки рамы от грязи и не даёт взвести затвор.' },
+            { id: 'auto', text: 'Включён автоматический огонь (АВ); в верхнем положении флажок позволяет спокойно отвести затворную раму назад для осмотра патронника.' },
+            { id: 'safe', text: 'Нижнее положение блокирует спуск на случай падения оружия; верхнее положение включает стрельбу короткими очередями по 3 патрона.' },
+            { id: 'mid', text: 'Включён одиночный огонь, но в верхнем положении флажок блокирует только спусковой крючок — паз ствольной коробки он не прикрывает.' }
+          ]
+        }
+      ],
+      explain: 'Сверху вниз: Предохранитель (закрывает паз и стопорит раму) → АВ → ОД (одиночный в самом низу до упора).'
+    },
+    {
+      id: 'q3', block: 1, num: 3, kind: 'choice', img: 'img/ak_01_cover.jpg',
+      title: 'Задание 3 · ТТХ, скорострельность и АК-74М',
+      v: [
+        {
+          caseText: 'В таблице ТТХ АК-74М указаны две разные цифры: темп стрельбы ~600 выстр./мин и боевая скорострельность до 100 выстр./мин очередями (до 40 одиночными). Почему боевая скорострельность в 6 раз ниже темпа?',
+          opts: [
+            { id: 'ok', text: 'Темп — чисто техническая скорость работы автоматики без пауз; боевая скорострельность учитывает реальное прицеливание, смену магазинов по 30 патронов и перенос огня по целям.' },
+            { id: 'limit', text: 'В УСМ АК-74М встроен механический замедлитель, который после 100 выстрелов принудительно переключает автомат с автоматического режима на одиночный.' },
+            { id: 'heat', text: 'При 600 выстр./мин стреляют только трассирующими патронами, а стандартный боеприпас 7Н6 даёт давление, достаточное лишь для 100 выстр./мин.' },
+            { id: 'typo', text: '600 выстр./мин — это показатель при стрельбе со станка, а 100 выстр./мин — суммарный ресурс одного нехромированного ствола без чистки.' }
+          ]
+        },
+        {
+          caseText: 'Какое сочетание признаков ТОЧНО отличает модернизированный АК-74М от раннего деревянного АК-74 и задаёт его дальность прямого выстрела по грудной фигуре (прицел «П»)?',
+          opts: [
+            { id: 'ok', text: 'Чёрный полиамид, складной влево приклад (с пеналом внутри), гладкая усиленная крышка, боковая планка под оптику; прямой выстрел по грудной фигуре — 440 м.' },
+            { id: 'wood', text: 'Калибр увеличен с 5,45 до 7,62 мм, приклад складывается вправо под рукоятку рамы, крышка ребристая; прямой выстрел по грудной фигуре — 1000 м.' },
+            { id: 'frame', text: 'Складной рамочный металлический приклад (как у АКС-74), отсутствие ДТК, прицельная дальность 600 м; прямой выстрел по грудной фигуре — 200 м.' },
+            { id: 'mass', text: 'Масса снижена вдвое (до 1,8 кг), пенал убран из конструкции, а прямой выстрел по грудной фигуре равен прицельной дальности — 1000 м.' }
+          ]
+        }
+      ],
+      explain: 'Темп ~600 выстр./мин — техническая скорость цикла; боевая (40/100) учитывает прицеливание и перезарядку. АК-74М — чёрный полиамид, складной влево приклад с пеналом, гладкая крышка, прямой выстрел по грудной 440 м.'
+    },
+    {
+      id: 'q4', block: 2, num: 4, kind: 'hotspot', img: 'img/ak_02_profile.jpg', pinsKey: 'profile',
+      title: 'Задание 4 · Укажи узел на профиле АК-74М',
+      v: [
+        {
+          caseText: 'Кликните по цифре прямо на детали: какой узел из чёрного полиамида с внутренним металлическим тепловым экраном защищает левую кисть снизу от ожога о горячий ствол?',
+          correctPin: 'handguard',
+          explain: 'Точка №7 — цевьё: защищает левую кисть снизу и даёт опору при удержании автомата.'
+        },
+        {
+          caseText: 'Кликните по цифре прямо на детали: какой узел у АК-74М выполнен гладким (усиленным), закрывает механизмы сверху от грязи и запирается пяткой возвратного механизма?',
+          correctPin: 'cover',
+          explain: 'Точка №3 — крышка ствольной коробки: у АК-74М гладкая, снимается после утапливания выступа пятки возвратного механизма.'
+        }
+      ]
+    },
+    {
+      id: 'q5', block: 2, num: 5, kind: 'choice', img: 'img/crop_bolt.jpg',
+      title: 'Задание 5 · Затворная рама vs Затвор',
+      v: [
+        {
+          caseText: 'На крупном плане — затворная рама с газовым поршнем (сверху) и затвор (снизу). Какой набор функций выполняет именно ЗАТВОР (нижняя деталь)?',
+          opts: [
+            { id: 'ok', text: 'Досылает патрон в патронник, запирает канал ствола поворотом на 2 боевых упора, разбивает капсюль ударником и извлекает стреляную гильзу.' },
+            { id: 'gas', text: 'Воспринимает давление пороховых газов в газовой трубке, взводит курок УСМ и сжимает возвратную пружину при откате назад.' },
+            { id: 'lock', text: 'Удерживает крышку ствольной коробки своей пяткой, а при движении вперёд подаёт патроны вверх внутри магазина.' },
+            { id: 'clean', text: 'Служит направляющей втулкой для шомпола и запирает замыкатель газовой трубки при стрельбе очередями.' }
+          ]
+        },
+        {
+          caseText: 'Какая из двух деталей на крупном плане является «двигателем» автоматики от давления пороховых газов и как именно она взаимодействует со второй деталью?',
+          opts: [
+            { id: 'ok', text: 'Верхняя деталь — затворная рама с поршнем: приняв импульс газов, она откатывается назад, фигурным вырезом поворачивает затвор (отпирая ствол) и ведёт его с собой.' },
+            { id: 'boltgas', text: 'Нижняя деталь — затвор: его передний стержень входит в газовую трубку, а верхняя деталь служит только рукояткой ручного перезаряжания.' },
+            { id: 'sep', text: 'Обе детали работают независимо: верхняя отвечает за одиночный огонь, а нижняя подключается только в положении переводчика «АВ».' },
+            { id: 'recoil', text: 'Верхняя деталь — это направляющий стержень возвратного механизма, а нижняя — газовый поршень, толкающий раму вперёд.' }
+          ]
+        }
+      ],
+      explain: 'Затворная рама с поршнем (сверху) — «двигатель» от пороховых газов; затвор (снизу) — рабочий узел у патронника (досылание, запирание, накол, выброс).'
+    },
+    {
+      id: 'q6', block: 2, num: 6, kind: 'choice', img: 'img/crop_recoil.jpg',
+      title: 'Задание 6 · Возвратный механизм и цикл автоматики',
+      v: [
+        {
+          caseText: 'Какую двойную роль выполняет возвратный механизм АК-74М и почему его направляющий стержень нельзя вставлять в паз ствольной коробки не до конца?',
+          opts: [
+            { id: 'ok', text: 'Он возвращает раму с затвором вперёд (досылая следующий патрон и запирая ствол), а выступ его пятки запирает крышку ствольной коробки — при неполной посадке крышка сорвётся при стрельбе.' },
+            { id: 'fire', text: 'Он разбивает капсюль патрона при нажатии спуска и гасит отдачу вместо ДТК; при неполной посадке пуля не выйдет из патронника.' },
+            { id: 'gas', text: 'Он перекрывает газоотводное отверстие при переходе на одиночный огонь и удерживает магазин от выпадения из коробки.' },
+            { id: 'rod', text: 'Он работает только при ручном передергивании рукоятки рамы; при автоматической стрельбе раму вперёд толкают пороховые газы.' }
+          ]
+        },
+        {
+          caseText: 'Проследите цикл автоматики АК-74М после выстрела. В какой момент пороховые газы начинают толкать газовый поршень затворной рамы назад?',
+          opts: [
+            { id: 'ok', text: 'После того как пуля прошла газоотводное отверстие в стенке ствола: часть газов устремляется в газовую камеру, давит на поршень и отбрасывает раму назад (сжимая возвратную пружину).' },
+            { id: 'before', text: 'Ещё до начала движения пули по нарезам: газы прорываются назад через капсюль гильзы и сразу толкают затворную раму.' },
+            { id: 'dtk', text: 'Только после вылета пули из ДТК: газы отражаются от камер ДТК и по трубке шомпола возвращаются назад к раме.' },
+            { id: 'spring', text: 'Пороховые газы в АК-74М вообще не используются для отката — раму отбрасывает назад исключительно отдача приклада в плечо.' }
+          ]
+        }
+      ],
+      explain: 'Пуля проходит газоотводное отверстие → газы бьют в поршень → рама откатывается, сжимая возвратную пружину → возвратный механизм толкает раму вперёд, а его пятка запирает крышку.'
+    },
+    {
+      id: 'q7', block: 3, num: 7, kind: 'choice', img: 'img/ak_05_mag_error.jpg',
+      title: 'Задание 7 · Найди ошибку на кадре (магазин)',
+      v: [
+        {
+          caseText: 'Внимательно сравните уже уложенные патроны и патрон в правой руке. Какая ошибка допущена на иллюстрации и к чему она приведёт?',
+          opts: [
+            { id: 'ok', text: 'Верхний патрон подают задом наперёд (пулей к задней стенке с опорным выступом вместо выпуклой передней) — гарантированы клин в горловине и задержка при досылании.' },
+            { id: 'hand', text: 'Патрон направлен правильно для перекладки во второй шахматный ряд, но магазин запрещено удерживать левой рукой горловиной вверх.' },
+            { id: 'mat', text: 'Направление патрона верно, но грубо нарушена ТБ: патроны нельзя выкладывать на резиновый коврик, их положено подавать строго из картонной пачки.' },
+            { id: 'color', text: 'В кадре нет ошибки снаряжения — единственное нарушение в том, что магазин АК-74М чёрный, а не штатный оранжевый бакелитовый.' }
+          ]
+        },
+        {
+          caseText: 'Почему на этой иллюстрации патрон в правой руке категорически нельзя утапливать под загибы магазина в таком положении?',
+          opts: [
+            { id: 'ok', text: 'Он развёрнут пулей влево (против уже уложенных патронов и выпуклой передней стенки): все 30 патронов в секторном магазине обязаны смотреть пулями строго к выпуклой передней стенке.' },
+            { id: 'five', text: 'Патроны 5,45×39 запрещено снаряжать по одному пальцами — их допускается вдавливать только обоймой по 15 штук сразу.' },
+            { id: 'row', text: 'В горловине уже видны две пули рядом, а в магазине АК-74М патроны должны идти строго в один вертикальный ряд без шахматного смещения.' },
+            { id: 'tilt', text: 'Положение патрона правильное, но корпус магазина нужно положить плашмя на стол, чтобы не перекосить подаватель.' }
+          ]
+        }
+      ],
+      explain: 'На кадре все нижние патроны лежат пулями вправо (к выпуклой передней стенке), а верхний подают пулей влево — задом наперёд!'
+    },
+    {
+      id: 'q8', block: 3, num: 8, kind: 'choice', img: 'img/ak_04_internals.jpg',
+      title: 'Задание 8 · Смертельная ошибка при разряжании',
+      v: [
+        {
+          caseText: 'На тренировке ученик перевёл переводчик вниз, отвёл раму назад (убедился, что патронник пуст), отпустил раму, сделал контрольный спуск — и только ПОТОМ отделил магазин. Почему на боевом оружии это приводит к случайному выстрелу?',
+          opts: [
+            { id: 'ok', text: 'Когда раму отпустили вперёд при ПРИМКНУТОМ магазине, затвор подхватил верхний патрон и дослал его в патронник — последующий контрольный спуск произвёл бы боевой выстрел!' },
+            { id: 'spring', text: 'Случайного выстрела не будет, потому что патронник уже проверили пустым, но от удара рамы погнётся подаватель магазина.' },
+            { id: 'bolt', text: 'Выстрел произойдёт только в положении переводчика «АВ», а на одиночном огне «ОД» досылание при ручном отводе рамы не происходит.' },
+            { id: 'safe', text: 'Ошибки нет, если ствол в момент контрольного спуска направлен вверх под углом 45° — порядок отделения магазина значения не имеет.' }
+          ]
+        },
+        {
+          caseText: 'Какой точный порядок действий при проверке оружия перед разборкой гарантирует, что в патроннике нет патрона, а ударно-спусковой механизм разгружен безопасно?',
+          opts: [
+            { id: 'ok', text: 'Ствол в безопасную сторону → ПЕРВЫМ отделить магазин → переводчик вниз → отвести раму и визуально осмотреть патронник → отпустить раму → контрольный спуск под 45° вверх → предохранитель вверх.' },
+            { id: 'rev', text: 'Контрольный спуск на предохранителе → отделить магазин → снять крышку ствольной коробки → осмотреть патронник сверху.' },
+            { id: 'mid', text: 'Отвести раму и осмотреть патронник → сделать контрольный спуск → поставить на предохранитель → отделить магазин последним шагом.' },
+            { id: 'skip', text: 'Если магазин пуст по весу, его достаточно отстегнуть и сразу снимать крышку ствольной коробки без отвода рамы и контрольного спуска.' }
+          ]
+        }
+      ],
+      explain: 'Железное правило: магазин ВСЕГДА отделяется первым! Иначе при возврате рамы вперёд затвор дошлёт новый патрон в патронник прямо перед контрольным спуском.'
+    },
+    {
+      id: 'q9', block: 3, num: 9, kind: 'choice', img: 'img/ak_01_cover.jpg',
+      title: 'Задание 9 · Пенал, принадлежность и смазка',
+      v: [
+        {
+          caseText: 'После чистки автомата ученик оставил в канале ствола и патроннике густой слой оружейного масла «для лучшего скольжения пули». Чем опасна такая ошибка перед стрельбой?',
+          opts: [
+            { id: 'ok', text: 'Избыток масла в патроннике и канале ствола собирает нагар, нарушает обтюрацию гильзы (повышая нагрузку на затвор) и может вызвать раздутие ствола; перед стрельбой канал и патронник протирают насухо.' },
+            { id: 'fast', text: 'Густое масло безопасно и даже полезно: оно повышает начальную скорость пули на 50–70 м/с и защищает нарезы от износа при очередях.' },
+            { id: 'rust', text: 'Масло в стволе опасно только тем, что при выстреле вылетает в глаза стрелку через окно выброса гильз.' },
+            { id: 'gas', text: 'Масло в патроннике никак не влияет на стрельбу — протирать насухо требуется исключительно деревянные или пластиковые детали.' }
+          ]
+        },
+        {
+          caseText: 'Где штатно хранится пенал с принадлежностью у АК-74М и для какой операции при неполной разборке используют сам металлический корпус пенала?',
+          opts: [
+            { id: 'ok', text: 'В гнезде внутри складного полиамидного приклада; прямоугольное окно в корпусе пенала надевают на выступ замыкателя газовой трубки, чтобы повернуть его вверх.' },
+            { id: 'grip', text: 'Внутри пистолетной рукоятки; корпус пенала используют как молоток для выбивания крышки ствольной коробки.' },
+            { id: 'mag', text: 'В подсумке рядом с магазинами (в складном прикладе АК-74М гнезда нет); корпус служит воронкой для заливки масла в газовую трубку.' },
+            { id: 'hand', text: 'Внутри цевья под стволом; корпус пенала используют для утапливания фиксатора ДТК вместо пальцев.' }
+          ]
+        }
+      ],
+      explain: 'Перед стрельбой канал ствола и патронник протирают насухо. У АК-74М пенал хранится в гнезде приклада, а его корпус служит ключом для замыкателя газовой трубки и рукояткой к шомполу/отвёртке.'
+    },
+    {
+      id: 'q10', block: 4, num: 10, kind: 'order', img: 'img/ak_03_disassembled.jpg',
+      title: 'Задание 10 · Собери порядок разборки (1 → 5)',
+      v: [
+        {
+          caseText: 'Кликайте по шагам в правильном порядке ПЕРВЫХ 5 ЭТАПОВ неполной разборки АК-74М (номера деталей на столе помогут свериться):',
+          steps: [
+            { id: 's1', text: 'Отделить магазин (№8)' },
+            { id: 's2', text: 'Проверить патронник и сделать контрольный спуск' },
+            { id: 's3', text: 'Вынуть пенал с принадлежностью из приклада (№10)' },
+            { id: 's4', text: 'Отделить шомпол (№9)' },
+            { id: 's5', text: 'Отделить крышку ствольной коробки (№1, после ДТК при чистке)' }
+          ],
+          shuffledIdx: [2, 0, 4, 1, 3],
+          explain: 'Магазин №8 ВСЕГДА отделяется первым до проверки патронника и контрольного спуска: Магазин → Патронник/спуск → Пенал → Шомпол → Крышка.'
+        },
+        {
+          caseText: 'Кликайте по шагам в правильном порядке ВНУТРЕННИХ 5 ЭТАПОВ разборки АК-74М (от крышки №1 до газовой трубки №5):',
+          steps: [
+            { id: 's1', text: 'Отделить крышку ствольной коробки (№1)' },
+            { id: 's2', text: 'Отделить возвратный механизм (№2)' },
+            { id: 's3', text: 'Отделить затворную раму с затвором (№3 + №4)' },
+            { id: 's4', text: 'Отделить затвор (№4) от затворной рамы (№3)' },
+            { id: 's5', text: 'Отделить газовую трубку со ствольной накладкой (№5)' }
+          ],
+          shuffledIdx: [3, 1, 4, 0, 2],
+          explain: 'Крышка (№1) → Возвратный механизм (№2) → Рама с затвором (№3+4) → Затвор (№4) → Газовая трубка (№5).'
+        }
+      ]
+    },
+    {
+      id: 'q11', block: 4, num: 11, kind: 'hotspot', img: 'img/ak_03_disassembled.jpg', pinsKey: 'dis',
+      title: 'Задание 11 · Укажи деталь на раскладке',
+      v: [
+        {
+          caseText: 'Кликните по цифре прямо на детали: что снимают СРАЗУ ПОСЛЕ крышки ствольной коробки (иначе затворная рама не выйдет из пазов)?',
+          correctPin: 'recoil',
+          explain: 'Точка №2 — возвратный механизм: его стержень входит в канал затворной рамы, поэтому он снимается сразу после крышки.'
+        },
+        {
+          caseText: 'Кликните по цифре прямо на детали: какую деталь отделяют САМОЙ ПЕРВОЙ — строго до проверки патронника и контрольного спуска?',
+          correctPin: 'magazine',
+          explain: 'Точка №8 — магазин: всегда отделяется самым первым шагом.'
+        }
+      ]
+    },
+    {
+      id: 'q12', block: 4, num: 12, kind: 'choice', img: 'img/ak_03_disassembled.jpg',
+      title: 'Задание 12 · Заводские номера и проверка сборки',
+      v: [
+        {
+          caseText: 'Два ученика одновременно чистили два одинаковых АК-74М и случайно поменяли местами затворы (деталь №4), не сверив заводские номера. Чем это опасно на боевом оружии?',
+          opts: [
+            { id: 'ok', text: 'Каждый затвор индивидуально подогнан к своему стволу: чужой затвор нарушает зеркальный зазор и запирание, что грозит клином, поперечным разрывом гильзы или прорывом газов.' },
+            { id: 'same', text: 'Все АК-74М на 100% взаимозаменяемы без подгонки — номера на затворе №4 и раме №3 нужны только для инвентарного учёта в оружейной комнате.' },
+            { id: 'fit', text: 'Чужой затвор просто не влезет в фигурный вырез затворной рамы №3, поэтому перепутать их физически невозможно.' },
+            { id: 'rate', text: 'Автомат будет стрелять безопасно, но темп стрельбы снизится вдвое из-за другой жёсткости пружины выбрасывателя.' }
+          ]
+        },
+        {
+          caseText: 'После обратной сборки АК-74М ученик сразу примкнул магазин №8 и решил, что работа окончена. Какой обязательный блок проверки он пропустил ДО присоединения магазина?',
+          opts: [
+            { id: 'ok', text: 'Переводчик вниз → энергично отвести раму назад и отпустить (проверить плавный ход механизмов) → контрольный спуск → поставить на предохранитель (вверх) — и лишь после этого примкнуть магазин.' },
+            { id: 'dtk', text: 'Достаточно потянуть за ДТК №6 и газовую трубку №5 — отводить раму и делать контрольный спуск вхолостую запрещено, чтобы не сломать ударник.' },
+            { id: 'cover', text: 'Нужно сначала примкнуть магазин №8, а затем трижды дёрнуть затворную раму назад, чтобы проверить подачу подавателя.' },
+            { id: 'penal', text: 'Ничего проверять не нужно: если крышка ствольной коробки №1 защёлкнулась на выступ возвратного механизма №2, значит все узлы внутри стоят правильно.' }
+          ]
+        }
+      ],
+      explain: 'Номера на узлах (особенно на затворе №4!) обязательно сверяют. После сборки ДО магазина: переводчик вниз → ход рамы → контрольный спуск → предохранитель вверх → магазин.'
+    }
+  ];
+
+  const ORDER_MAPS = {
+    0: { q1: [1,0,2,3], q2: [2,0,3,1], q3: [3,1,0,2], q5: [2,3,0,1], q6: [1,0,3,2], q7: [2,0,1,3], q8: [3,0,1,2], q9: [1,2,0,3], q12: [3,1,2,0] },
+    1: { q1: [2,3,0,1], q2: [1,2,0,3], q3: [0,2,3,1], q5: [0,3,2,1], q6: [2,1,0,3], q7: [1,3,2,0], q8: [2,3,1,0], q9: [3,0,2,1], q12: [1,0,3,2] }
+  };
+
+  // Full 17-screen 40-min lesson flow
+  const SCREENS = [
+    { type: 'start' },
+    { type: 'note', blockIndex: 0 },
+    { type: 'question', qIndex: 0 },
+    { type: 'question', qIndex: 1 },
+    { type: 'question', qIndex: 2 },
+    { type: 'note', blockIndex: 1 },
+    { type: 'question', qIndex: 3 },
+    { type: 'question', qIndex: 4 },
+    { type: 'question', qIndex: 5 },
+    { type: 'note', blockIndex: 2 },
+    { type: 'question', qIndex: 6 },
+    { type: 'question', qIndex: 7 },
+    { type: 'question', qIndex: 8 },
+    { type: 'note', blockIndex: 3 },
+    { type: 'question', qIndex: 9 },
+    { type: 'question', qIndex: 10 },
+    { type: 'question', qIndex: 11 },
+    { type: 'summary' }
+  ];
+
+  const saved = loadSession();
+  const state = {
+    variant: saved ? saved.variant : initialVariant(),
+    screen: saved ? (saved.finishedAt ? SCREENS.length - 1 : Math.min(saved.screen || 1, SCREENS.length - 1)) : 0,
+    studentName: saved ? (saved.studentName || '') : '',
+    studentClass: saved ? (saved.studentClass || '8А') : '8А',
+    started: saved ? !!saved.started : false,
+    startedAt: saved ? (saved.startedAt || null) : null,
+    finishedAt: saved ? (saved.finishedAt || null) : null,
+    exploreProfilePin: 'dtk',
+    exploreDisPin: 'magazine',
+    notesChecked: saved && saved.notesChecked ? saved.notesChecked : { 1: false, 2: false, 3: false, 4: false },
+    draft: {},
+    orderDraft: [],
+    answers: saved && saved.answers ? saved.answers : {},
+    locked: saved && saved.locked ? saved.locked : {}
+  };
+
+  function getOrderedOpts(q) {
+    const base = q.v[state.variant].opts;
+    return ORDER_MAPS[state.variant][q.id].map((i) => base[i]);
+  }
+
+  function isQCorrect(q) {
+    const vData = q.v[state.variant];
+    const ans = state.answers[q.id];
+    if (q.kind === 'choice') return ans === 'ok';
+    if (q.kind === 'hotspot') return ans === vData.correctPin;
+    if (q.kind === 'order') return Array.isArray(ans) && ans.join(',') === vData.steps.map((s) => s.id).join(',');
+    return false;
+  }
+
+  function computeScore() {
+    const list = QUESTIONS.map((q) => isQCorrect(q));
+    return { list, total: list.filter(Boolean).length };
+  }
+
+  function gradeMeta(score) {
+    if (score >= 11) return { label: '«5»', cls: 'grade-5' };
+    if (score >= 9) return { label: '«4»', cls: 'grade-4' };
+    if (score >= 7) return { label: '«3»', cls: 'grade-3' };
+    return { label: '«2»', cls: 'grade-2' };
+  }
+
+  function renderNavRow(showBack, nextLabel, nextAction, nextDisabled) {
+    return `<div class="nav-row">
+      ${showBack ? '<button type="button" class="btn" id="backBtn">← Назад</button>' : '<span></span>'}
+      <button type="button" class="btn primary" id="nextBtn" data-action="${nextAction}" ${nextDisabled ? 'disabled' : ''}>${nextLabel}</button>
+    </div>`;
+  }
+
+  let lastRenderedScreen = -1;
+
+  function render() {
+    const app = document.getElementById('app');
+    const screenChanged = state.screen !== lastRenderedScreen;
+    const savedY = screenChanged ? 0 : (window.scrollY || window.pageYOffset || 0);
+    const totalScreens = SCREENS.length;
+    const scr = SCREENS[state.screen];
+
+    document.getElementById('stepLabel').textContent = `Экран ${state.screen + 1} из ${totalScreens}`;
+    document.getElementById('progressFill').style.width = `${Math.round(((state.screen + 1) / totalScreens) * 100)}%`;
+
+    let html = '';
+
+    if (scr.type === 'start') {
+      const classes = ['8А','8Б','8В','8Г','8Д','9А','9Б','9В','9Г','10А','10Б','11А','11Б'];
+      const canStart = state.studentName.trim().length >= 2;
+      html = `<section class="splash">
+        <div class="stage-card">
+          <div class="media-box"><img src="img/ak_01_cover.jpg" alt="Учебный стол ОБЗР с автоматом АК-74М"></div>
+          <div class="stage-caption">
+            <span>Полный конспект в тетрадь (~2 стр., 4 блока) + 12 сложных заданий</span>
+            <span>~40 мин (полный урок) · 1 вкладка · 0 ₽ · без звука и таймеров</span>
+          </div>
+        </div>
+        <div class="side-card">
+          <div class="kicker accent">ОБЗР · 8–11 классы · Полный урок и допуск к практике с макетом</div>
+          <h1>Устройство АК-74М и порядок неполной разборки</h1>
+          <p><strong>Порядок работы на урок:</strong> изучите схемы (кликайте по цифрам прямо на деталях), перепишите в тетрадь все 4 блока конспекта (~2 страницы), выполните 12 непростых заданий и покажите учителю итоговый цветной экран рядом с открытой тетрадью.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="studentNameInput">Фамилия и имя</label>
+              <input id="studentNameInput" class="input" type="text" maxlength="40" placeholder="Например: Соколов Артём" value="${escHtml(state.studentName)}" ${state.started ? 'disabled' : ''}>
+            </div>
+            <div class="field">
+              <label for="studentClassSelect">Класс</label>
+              <select id="studentClassSelect" class="select" ${state.started ? 'disabled' : ''}>
+                ${classes.map((c) => `<option value="${c}" ${state.studentClass === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="privacy-note">
+            <strong>Приватность (ФЗ-152):</strong> имя и класс никуда в сеть не отправляются — остаются только на вашем экране для показа учителю. Вариант назначается автоматически.
+          </div>
+          ${renderNavRow(false, state.started ? 'Продолжить урок →' : 'Начать урок →', 'startLesson', !canStart)}
+        </div>
+      </section>`;
+    } else if (scr.type === 'note') {
+      const b = BLOCKS[scr.blockIndex];
+      const checked = !!state.notesChecked[b.id];
+      let pinsHtml = '', pinInfoHtml = '';
+      if (b.mode === 'explore_profile' || b.mode === 'explore_dis') {
+        const pins = b.mode === 'explore_profile' ? PROFILE_PINS : DIS_PINS;
+        const activeId = b.mode === 'explore_profile' ? state.exploreProfilePin : state.exploreDisPin;
+        const activePin = pins.find((p) => p.id === activeId) || pins[0];
+        pinsHtml = pins.map((p) => `<button type="button" class="pin ${p.id === activePin.id ? 'active' : ''}" style="left:${p.x}%;top:${p.y}%" data-explore="${b.mode}:${p.id}" title="${escHtml(p.name)}">${p.n}</button>`).join('');
+        pinInfoHtml = `<div class="pin-info"><strong>${activePin.n}. ${activePin.name}</strong><span>${activePin.desc}</span></div>`;
+      }
+      html = `<section class="spread">
+        <div class="stage-card">
+          <div class="media-box"><img src="${b.img}" alt="${escHtml(b.title)}">${pinsHtml}</div>
+          ${pinInfoHtml}
+          <div class="stage-caption"><span>${b.captionLeft}</span><span>${b.captionRight}</span></div>
+        </div>
+        <div class="side-card">
+          <div class="kicker accent">Конспект в тетрадь · ${b.est}</div>
+          <h2>${b.title}</h2>
+          <div class="notebook-box">
+            <div class="notebook-head">
+              <span class="notebook-title">Записать в тетрадь полностью</span>
+              <span class="badge accent">Блок ${b.id} из 4</span>
+            </div>
+            <ul class="term-list">
+              ${b.terms.map(([t, d]) => `<li class="term-item"><strong>${t}</strong> — ${d}</li>`).join('')}
+            </ul>
+          </div>
+          <label class="check-copy ${checked ? 'checked' : ''}">
+            <input type="checkbox" id="noteCheck" data-block="${b.id}" ${checked ? 'checked' : ''}>
+            <span>Записал(а) все пункты Блока ${b.id} в тетрадь</span>
+          </label>
+          ${renderNavRow(true, `К заданиям Блока ${b.id} →`, 'goNext', !checked)}
+        </div>
+      </section>`;
+    } else if (scr.type === 'question') {
+      const q = QUESTIONS[scr.qIndex];
+      const vData = q.v[state.variant];
+      const locked = !!state.locked[q.id];
+      const isOk = locked && isQCorrect(q);
+      const isLastQ = scr.qIndex === QUESTIONS.length - 1;
+      const explainText = vData.explain || q.explain;
+
+      let stageExtra = '', rightBody = '', canConfirm = false;
+
+      if (q.kind === 'choice') {
+        const cur = locked ? state.answers[q.id] : state.draft[q.id];
+        const opts = getOrderedOpts(q);
+        canConfirm = !!cur;
+        if (q.id === 'q12') {
+          stageExtra = DIS_PINS.map((p) => `<span class="pin static" style="left:${p.x}%;top:${p.y}%">${p.n}</span>`).join('');
+        }
+        rightBody = `<div class="choices">
+          ${opts.map((o, i) => {
+            let cls = '';
+            if (locked) { if (o.id === 'ok') cls = 'revealed-ok'; else if (o.id === cur) cls = 'revealed-bad'; }
+            else if (cur === o.id) cls = 'selected';
+            return `<button type="button" class="choice-btn ${cls}" data-pick="${q.id}:${o.id}" ${locked ? 'disabled' : ''}>
+              <span class="choice-mark">${String.fromCharCode(1040 + i)}</span><span>${o.text}</span>
+            </button>`;
+          }).join('')}
+        </div>`;
+      } else if (q.kind === 'hotspot') {
+        const pins = q.pinsKey === 'profile' ? PROFILE_PINS : DIS_PINS;
+        const cur = locked ? state.answers[q.id] : state.draft[q.id];
+        canConfirm = !!cur;
+        const chosenPin = pins.find((p) => p.id === cur);
+        stageExtra = pins.map((p) => {
+          let cls = '';
+          if (locked) { if (p.id === vData.correctPin) cls = 'ok'; else if (p.id === cur) cls = 'bad'; }
+          else if (p.id === cur) cls = 'active';
+          return `<button type="button" class="pin ${cls}" style="left:${p.x}%;top:${p.y}%" data-pinpick="${q.id}:${p.id}" ${locked ? 'disabled' : ''}>${p.n}</button>`;
+        }).join('');
+        rightBody = `<div class="rule-strip"><strong>Выбрано на схеме:</strong> ${chosenPin ? `точка №${chosenPin.n}` : 'кликните по цифре прямо на детали слева (или ниже).'}</div>
+        <div class="variants">
+          ${pins.map((p) => {
+            let cls = '';
+            if (locked) { if (p.id === vData.correctPin) cls = 'ok'; else if (p.id === cur) cls = 'bad'; }
+            else if (p.id === cur) cls = 'selected';
+            return `<button type="button" class="btn small-btn ${cls}" style="${cls==='ok'?'background:var(--ok-bg);border-color:var(--ok-line)':cls==='bad'?'background:var(--warn-bg);border-color:var(--warn-line)':''}" data-pinpick="${q.id}:${p.id}" ${locked ? 'disabled' : ''}>№${p.n}</button>`;
+          }).join('')}
+        </div>`;
+      } else if (q.kind === 'order') {
+        const picked = locked ? state.answers[q.id] : state.orderDraft;
+        const allSteps = vData.steps;
+        const shuffled = vData.shuffledIdx.map((i) => allSteps[i]);
+        canConfirm = picked.length === allSteps.length;
+        stageExtra = DIS_PINS.map((p) => `<span class="pin static" style="left:${p.x}%;top:${p.y}%">${p.n}</span>`).join('');
+        rightBody = `<div class="order-slots">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span class="small" style="font-weight:700;color:#ffd285">Ваш порядок (${picked.length} из ${allSteps.length}):</span>
+            ${!locked && picked.length > 0 ? '<button type="button" class="btn small-btn" id="clearOrderBtn">Сбросить</button>' : ''}
+          </div>
+          ${picked.length === 0 ? '<div class="small">Нажимайте этапы ниже в порядке 1 → 5.</div>' : picked.map((sid, idx) => {
+            const st = allSteps.find((s) => s.id === sid);
+            const rowCls = locked ? (allSteps[idx].id === sid ? 'ok' : 'bad') : '';
+            return `<div class="order-row ${rowCls}"><span class="order-num">${idx + 1}</span><span>${st ? st.text : sid}</span></div>`;
+          }).join('')}
+        </div>
+        <div class="choices">
+          ${shuffled.map((st) => {
+            const used = picked.includes(st.id);
+            return `<button type="button" class="choice-btn ${used ? 'selected' : ''}" data-orderadd="${st.id}" ${locked || used ? 'disabled' : ''}>
+              <span class="choice-mark">${used ? picked.indexOf(st.id) + 1 : '+'}</span><span>${st.text}</span>
+            </button>`;
+          }).join('')}
+        </div>`;
+      }
+
+      html = `<section class="spread">
+        <div class="stage-card">
+          <div class="media-box ${q.img.includes('crop_') ? 'contain' : ''}"><img src="${q.img}" alt="${escHtml(q.title)}">${stageExtra}</div>
+          <div class="stage-caption">
+            <span>Блок ${q.block} из 4 · Задание ${q.num} из ${QUESTIONS.length}</span>
+            <span>${locked ? 'Ответ зафиксирован' : (q.kind === 'hotspot' ? 'Кликните точку на схеме' : q.kind === 'order' ? 'Соберите порядок 1 → 5' : 'Выберите 1 точный ответ из 4')}</span>
+          </div>
+        </div>
+        <div class="side-card">
+          <div class="kicker">Проверка по карточке · ${q.num} / ${QUESTIONS.length}</div>
+          <h2>${q.title}</h2>
+          <div class="case-box">${vData.caseText}</div>
+          ${rightBody}
+          ${locked ? `<div class="outcome-box ${isOk ? 'ok' : 'bad'}">
+            <strong>${isOk ? 'Верно (+1 балл)' : 'Ошибка (0 баллов)'}</strong>
+            <p class="small" style="color:var(--ink)">${explainText}</p>
+          </div>` : ''}
+          ${renderNavRow(true, locked ? (isLastQ ? 'Показать итог →' : 'Дальше →') : 'Подтвердить', locked ? 'goNext' : `confirmQ:${q.id}`, !locked && !canConfirm)}
+        </div>
+      </section>`;
+    } else {
+      const { list, total } = computeScore();
+      const gm = gradeMeta(total);
+      const notesDone = Object.values(state.notesChecked).filter(Boolean).length;
+      const startTs = state.startedAt || Date.now();
+      const finishTs = state.finishedAt || Date.now();
+      const bits = list.map((x) => (x ? '1' : '0')).join('');
+      const code = `AK74M-V${state.variant + 1}-${shortHash(`${state.studentName}|${state.studentClass}|${bits}|${fmtTime(startTs)}|${fmtTime(finishTs)}`)}`;
+
+      html = `<section class="splash" style="max-width:1000px">
+        <div class="traffic-card ${gm.cls}" id="screenshotCard">
+          <div class="traffic-hero">
+            <div>
+              <div class="kicker" style="color:rgba(255,255,255,.82)">ОБЗР · АК-74М (40 МИН) · ЭКРАН-СВЕТОФОР</div>
+              <div class="traffic-student" id="studentSummaryName">${escHtml(state.studentName)} · ${escHtml(state.studentClass)}</div>
+              <div class="traffic-meta">
+                <span class="traffic-pill" id="attemptBadge">Зафиксировано (1 попытка)</span>
+                <span class="traffic-pill">Время: ${fmtDuration(startTs, finishTs)}</span>
+                <span class="traffic-pill">Конспект: ${notesDone}/4</span>
+                <span class="traffic-pill">В${state.variant + 1}</span>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div class="traffic-grade" id="scoreBig">${gm.label}</div>
+              <div class="traffic-score-sub">${total} из ${QUESTIONS.length}</div>
+            </div>
+          </div>
+
+          <div class="q-strip" aria-label="Результаты 1-12">
+            ${list.map((ok, i) => `<div class="q-pill ${ok ? 'ok' : 'bad'}">${i + 1}${ok ? '✓' : '✗'}</div>`).join('')}
+          </div>
+
+          <div class="traffic-action">
+            <span>Откройте тетрадь (~2 стр. конспекта) рядом с экраном (или сделайте 1 скриншот)</span>
+            <span>${fmtDate(finishTs)} ${fmtTime(startTs)}→${fmtTime(finishTs)} · <span class="check-code">${code}</span></span>
+          </div>
+        </div>
+
+        <div class="oral-box">
+          <strong>Устный вопрос у макета (20 сек):</strong>
+          <p class="small" style="margin-top:4px;color:var(--ink)">«Почему переводчик огня АК-74М в нижнем положении включает одиночный огонь, что будет при контрольном спуске до снятия магазина, и зачем сверять заводские номера на затворе?»</p>
+        </div>
+
+        <details class="cheat-details">
+          <summary>Открыть полный сводный конспект (если нужно дописать в тетрадь)</summary>
+          <div class="cheat-grid">
+            ${BLOCKS.map((b) => `<div style="background:#101927;border:1px solid var(--line);border-radius:10px;padding:8px 10px">
+              <strong style="color:#ffd285">${b.title}</strong>
+              <ul style="margin:5px 0 0 16px;padding:0;font-size:12.4px;color:var(--ink)">
+                ${b.terms.map(([t, d]) => `<li style="margin-bottom:3px"><strong>${t}</strong> — ${d}</li>`).join('')}
+              </ul>
+            </div>`).join('')}
+          </div>
+        </details>
+
+        <div class="review-list">
+          ${QUESTIONS.map((q, i) => {
+            const ok = list[i];
+            const vData = q.v[state.variant];
+            let mine = '—', right = '—';
+            if (q.kind === 'choice') {
+              mine = (vData.opts.find((x) => x.id === state.answers[q.id]) || {}).text || '—';
+              right = vData.opts[0].text;
+            } else if (q.kind === 'hotspot') {
+              const pins = q.pinsKey === 'profile' ? PROFILE_PINS : DIS_PINS;
+              const mp = pins.find((p) => p.id === state.answers[q.id]);
+              const rp = pins.find((p) => p.id === vData.correctPin);
+              mine = mp ? `№${mp.n} · ${mp.name}` : '—';
+              right = rp ? `№${rp.n} · ${rp.name}` : '—';
+            } else if (q.kind === 'order') {
+              mine = (state.answers[q.id] || []).map((id) => (vData.steps.find((s) => s.id === id) || {}).text).join(' → ');
+              right = vData.steps.map((s) => s.text).join(' → ');
+            }
+            return `<article class="review-card ${ok ? 'ok' : 'bad'}">
+              <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+                <strong>${q.num}. ${q.title.replace(/^Задание \d+ · /, '')}</strong>
+                <span class="badge ${ok ? 'ok' : 'bad'}">${ok ? '1 балл' : '0 баллов'}</span>
+              </div>
+              <p class="small" style="color:var(--ink)"><strong>Ваш ответ:</strong> ${mine}</p>
+              ${ok ? '' : `<p class="small"><strong>Верно:</strong> ${right}</p>`}
+            </article>`;
+          }).join('')}
+        </div>
+
+        <div class="nav-row">
+          <button type="button" class="btn" id="backBtn">← Вернуться к конспекту и разбору</button>
+          <span class="badge accent">Результат зафиксирован · повторное прохождение отключено</span>
+        </div>
+      </section>`;
+    }
+
+    if (!screenChanged) app.style.minHeight = `${app.offsetHeight}px`;
+    app.innerHTML = html;
+    bindEvents();
+    if (screenChanged) {
+      lastRenderedScreen = state.screen;
+      window.scrollTo(0, 0);
+    } else {
+      window.scrollTo(0, savedY);
+      app.style.minHeight = '';
+    }
+  }
+
+  function bindEvents() {
+    const app = document.getElementById('app');
+
+    const nameInp = document.getElementById('studentNameInput');
+    if (nameInp) {
+      nameInp.addEventListener('input', () => {
+        state.studentName = nameInp.value;
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = state.studentName.trim().length < 2;
+      });
+    }
+    const clsSel = document.getElementById('studentClassSelect');
+    if (clsSel) clsSel.addEventListener('change', () => { state.studentClass = clsSel.value; });
+
+    app.querySelectorAll('[data-explore]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [mode, pid] = btn.getAttribute('data-explore').split(':');
+        if (mode === 'explore_profile') state.exploreProfilePin = pid;
+        else state.exploreDisPin = pid;
+        render();
+      });
+    });
+
+    const noteCheck = document.getElementById('noteCheck');
+    if (noteCheck) {
+      noteCheck.addEventListener('change', () => {
+        state.notesChecked[parseInt(noteCheck.getAttribute('data-block'), 10)] = noteCheck.checked;
+        saveSession();
+        const lbl = noteCheck.closest('.check-copy');
+        if (lbl) lbl.classList.toggle('checked', noteCheck.checked);
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = !noteCheck.checked;
+      });
+    }
+
+    app.querySelectorAll('[data-pick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [qid, val] = btn.getAttribute('data-pick').split(':');
+        if (state.locked[qid]) return;
+        state.draft[qid] = val;
+        app.querySelectorAll('[data-pick]').forEach((b) => {
+          b.classList.toggle('selected', b === btn);
+        });
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = false;
+      });
+    });
+
+    app.querySelectorAll('[data-pinpick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [qid, val] = btn.getAttribute('data-pinpick').split(':');
+        if (state.locked[qid]) return;
+        state.draft[qid] = val;
+        render();
+      });
+    });
+
+    app.querySelectorAll('[data-orderadd]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (state.locked.q10) return;
+        const sid = btn.getAttribute('data-orderadd');
+        if (!state.orderDraft.includes(sid)) { state.orderDraft.push(sid); render(); }
+      });
+    });
+
+    const clrOrder = document.getElementById('clearOrderBtn');
+    if (clrOrder) {
+      clrOrder.addEventListener('click', () => {
+        if (state.locked.q10) return;
+        state.orderDraft = [];
+        render();
+      });
+    }
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => { if (state.screen > 0) { state.screen -= 1; render(); } });
+    }
+
+    const nextBtn = document.getElementById('nextBtn');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        const act = nextBtn.getAttribute('data-action');
+        if (act === 'startLesson') {
+          if (state.studentName.trim().length < 2) return;
+          if (!state.started) { state.started = true; state.startedAt = Date.now(); }
+          state.screen = 1;
+          saveSession();
+          render();
+        } else if (act === 'goNext') {
+          if (state.screen < SCREENS.length - 1) { state.screen += 1; saveSession(); render(); }
+        } else if (act && act.startsWith('confirmQ:')) {
+          const qid = act.split(':')[1];
+          const q = QUESTIONS.find((x) => x.id === qid);
+          if (!q) return;
+          if (q.kind === 'order') {
+            if (state.orderDraft.length !== q.v[state.variant].steps.length) return;
+            state.answers[qid] = [...state.orderDraft];
+          } else {
+            if (!state.draft[qid]) return;
+            state.answers[qid] = state.draft[qid];
+          }
+          state.locked[qid] = true;
+          if (Object.keys(state.locked).length === QUESTIONS.length) state.finishedAt = Date.now();
+          saveSession();
+          render();
+        }
+      });
+    }
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

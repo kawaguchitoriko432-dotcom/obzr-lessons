@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ОБЗР · 8–11 классы · Пожар и огнетушители ОП vs ОУ (урок 40 мин)</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#0d131d;
+  --panel:#162030;
+  --panel-alt:#1d2a3d;
+  --ink:#f4efe4;
+  --muted:#b4c3d6;
+  --line:#364a66;
+  --line-strong:#7892b0;
+  --select-bg:#2a3c55;
+  --select-line:#f4efe4;
+  --accent:#e59a28;
+  --accent-ink:#141820;
+  --note-bg:#142235;
+  --ok-bg:#153629;
+  --ok-line:#5ed1a2;
+  --warn-bg:#3b2320;
+  --warn-line:#f08875;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;max-width:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.4;overflow-x:clip;-webkit-text-size-adjust:100%;touch-action:manipulation}
+button,label,input,select{touch-action:manipulation}
+body{min-height:100dvh;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:#0a1019;border-bottom:1px solid var(--line);
+  padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;flex-wrap:wrap}
+.badge{
+  display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);font-size:12px;font-weight:700;white-space:nowrap;
+}
+.badge.accent{border-color:var(--accent);color:#ffd894;background:#261f14}
+.badge.ok{border-color:var(--ok-line);background:var(--ok-bg);color:#d7ffef}
+.badge.bad{border-color:var(--warn-line);background:var(--warn-bg);color:#ffe1db}
+.progress-wrap{display:flex;align-items:center;gap:10px;margin-left:auto}
+.step-label{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+.progress-track{width:136px;height:7px;background:#1e2a3b;border-radius:999px;overflow:hidden;border:1px solid #304157}
+.progress-fill{height:100%;background:var(--accent);transition:width .2s ease}
+.app{width:min(1260px,100%);margin:0 auto;padding:12px 16px 24px;flex:1;display:flex;flex-direction:column;gap:12px}
+.spread{display:grid;grid-template-columns:1.12fr 1fr;gap:14px;align-items:start}
+.splash{max-width:880px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.stage-card{
+  background:#111926;border:2px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.42);
+}
+.media-box{position:relative;width:100%;aspect-ratio:16/9;background:#0b111b;overflow:hidden}
+.media-box img{display:block;width:100%;height:100%;object-fit:cover}
+.stage-caption{
+  padding:8px 12px;border-top:1px solid var(--line);background:#141e2c;
+  font-size:12.6px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+
+/* Interactive Pins strictly ON parts */
+.pin{
+  position:absolute;transform:translate(-50%,-50%);
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid #f4efe4;background:rgba(22,32,48,.92);color:#f4efe4;
+  font:inherit;font-size:12px;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 10px rgba(0,0,0,.65);transition:transform .15s,background-color .15s,border-color .15s;
+}
+.pin:hover:not(:disabled),.pin:focus-visible:not(:disabled){transform:translate(-50%,-50%) scale(1.16);border-color:var(--accent);background:#2a3c55;outline:none}
+.pin.active{background:var(--accent);color:var(--accent-ink);border-color:#fff5dc;transform:translate(-50%,-50%) scale(1.18);z-index:4}
+.pin.ok{background:var(--ok-line);color:#092117;border-color:#e9fff5;transform:translate(-50%,-50%) scale(1.18);z-index:5}
+.pin.bad{background:var(--warn-line);color:#2b110d;border-color:#ffe1db;transform:translate(-50%,-50%) scale(1.14);z-index:5}
+.pin.static{cursor:default;pointer-events:none}
+.pin:disabled{cursor:default}
+.pin-info{padding:9px 12px;background:#101927;border-top:1.5px solid var(--line);font-size:13.4px;line-height:1.36;display:flex;flex-direction:column;gap:3px}
+.pin-info strong{color:#ffd285;font-size:14.2px}
+
+.side-card{
+  background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);
+  padding:13px 15px;display:flex;flex-direction:column;gap:10px;
+}
+.kicker{font-size:11.6px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kicker.accent{color:#ffd285}
+h1{font-size:clamp(20px,2.2vw,27px);line-height:1.16;margin:0}
+h2{font-size:clamp(16px,1.45vw,19.5px);line-height:1.24;margin:0}
+p{margin:0;font-size:clamp(14px,1.1vw,15.2px)}
+.small{font-size:12.6px;color:var(--muted)}
+
+/* Full 40-min Notebook Box (~2-2.5 full handwritten pages) */
+.notebook-box{
+  background:var(--note-bg);border:2px solid var(--accent);border-radius:12px;
+  padding:10px 12px;display:flex;flex-direction:column;gap:7px;
+}
+.notebook-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding-bottom:5px;border-bottom:1px dashed rgba(229,154,40,.45);
+}
+.notebook-title{font-size:12.2px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#ffd285}
+.term-list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.term-item{
+  background:#0f1a29;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:6px 10px;font-size:13.3px;line-height:1.36;
+}
+.term-item strong{color:#ffe0a3}
+.rule-strip{background:#111c2b;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.2px;line-height:1.35}
+.check-copy{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:11px;
+  background:var(--panel-alt);border:2px solid var(--line-strong);cursor:pointer;font-size:14px;font-weight:700;
+}
+.check-copy input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:0 0 20px;cursor:pointer}
+.check-copy.checked{background:var(--ok-bg);border-color:var(--ok-line)}
+
+/* Form */
+.form-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;align-items:end}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12.8px;font-weight:700;color:var(--muted)}
+.input,.select{
+  width:100%;min-height:44px;padding:9px 12px;border-radius:10px;
+  border:2px solid var(--line-strong);background:#0f1826;color:var(--ink);
+  font:inherit;font-size:16px;font-weight:600;
+}
+.input:focus,.select:focus{outline:none;border-color:var(--accent);background:#121e30}
+.input:disabled,.select:disabled{opacity:.72;cursor:not-allowed}
+.privacy-note{font-size:12.2px;color:var(--muted);background:#101927;border:1px solid var(--line);border-radius:9px;padding:6px 10px;line-height:1.34}
+
+/* Buttons & Choices */
+.variants{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.btn{
+  appearance:none;border:2px solid var(--line-strong);background:var(--panel-alt);color:var(--ink);
+  font:inherit;font-size:14.5px;font-weight:600;padding:8px 14px;border-radius:11px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;text-align:center;
+  transition:border-color .15s,background-color .15s;
+}
+.btn:hover:not(:disabled),.btn:focus-visible:not(:disabled){border-color:var(--ink);background:#263750;outline:none}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:#f6bd60;font-weight:800}
+.btn.primary:hover:not(:disabled),.btn.primary:focus-visible:not(:disabled){background:#f2ae3d;border-color:#fff2d6}
+.btn.small-btn{min-height:34px;padding:5px 10px;font-size:12.8px}
+.btn.selected{background:var(--select-bg);border-color:var(--select-line);box-shadow:inset 0 0 0 1px var(--select-line)}
+
+.choices{display:flex;flex-direction:column;gap:7px}
+.choice-btn{
+  appearance:none;width:100%;text-align:left;background:var(--panel-alt);color:var(--ink);
+  border:2px solid var(--line-strong);border-radius:11px;padding:9px 11px;font:inherit;
+  font-size:clamp(13.2px,1.02vw,14.3px);line-height:1.32;cursor:pointer;min-height:44px;
+  display:flex;align-items:flex-start;gap:9px;transition:border-color .15s,background-color .15s;
+}
+.choice-btn:hover:not(:disabled),.choice-btn:focus-visible:not(:disabled){border-color:var(--ink);background:#263750;outline:none}
+.choice-btn.selected{background:var(--select-bg);border-color:var(--select-line);box-shadow:inset 0 0 0 1px var(--select-line)}
+.choice-btn.revealed-ok{background:var(--ok-bg);border-color:var(--ok-line);opacity:1}
+.choice-btn.revealed-bad{background:var(--warn-bg);border-color:var(--warn-line);opacity:1}
+.choice-btn:disabled{cursor:default;opacity:.82}
+.choice-btn.revealed-ok:disabled,.choice-btn.revealed-bad:disabled{opacity:1}
+.choice-mark{
+  flex:0 0 22px;height:22px;margin-top:1px;border-radius:50%;border:2px solid var(--line-strong);
+  display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;
+}
+.choice-btn.selected .choice-mark{background:var(--ink);color:#101722;border-color:var(--ink)}
+.choice-btn.revealed-ok .choice-mark{background:var(--ok-line);color:#0b2118;border-color:var(--ok-line)}
+.choice-btn.revealed-bad .choice-mark{background:var(--warn-line);color:#2b110d;border-color:var(--warn-line)}
+
+/* Order builder */
+.order-slots{display:flex;flex-direction:column;gap:5px;background:#101927;border:1.5px solid var(--line);border-radius:11px;padding:9px 10px}
+.order-row{display:flex;align-items:center;gap:8px;font-size:13.4px;padding:5px 8px;border-radius:8px;background:#162233;border:1px solid var(--line)}
+.order-row.ok{background:var(--ok-bg);border-color:var(--ok-line)}
+.order-row.bad{background:var(--warn-bg);border-color:var(--warn-line)}
+.order-num{width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px}
+
+.case-box{background:#111a28;border:1.5px solid var(--line-strong);border-radius:10px;padding:9px 11px;font-size:13.8px;line-height:1.36}
+.outcome-box{border-radius:11px;padding:9px 11px;border:2px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.outcome-box.ok{background:var(--ok-bg);border-color:var(--ok-line)}
+.outcome-box.bad{background:var(--warn-bg);border-color:var(--warn-line)}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+
+/* TRAFFIC-LIGHT SCREEN ("Светофор" — 12 tasks) */
+.traffic-card{
+  border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:11px;
+  border:3.5px solid var(--line-strong);box-shadow:0 16px 38px rgba(0,0,0,.5);
+}
+.traffic-card.grade-5{background:linear-gradient(155deg,#104a33 0%,#0b2b1e 100%);border-color:#4ade80}
+.traffic-card.grade-4{background:linear-gradient(155deg,#133b60 0%,#0d2238 100%);border-color:#60a5fa}
+.traffic-card.grade-3{background:linear-gradient(155deg,#4f3612 0%,#2c1d09 100%);border-color:#fbbf24}
+.traffic-card.grade-2{background:linear-gradient(155deg,#591d1d 0%,#301010 100%);border-color:#f87171}
+
+.traffic-hero{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.traffic-grade{
+  font-size:clamp(44px,7vw,66px);font-weight:900;line-height:1;letter-spacing:-.02em;color:#fff;
+  text-shadow:0 3px 14px rgba(0,0,0,.35);
+}
+.traffic-score-sub{font-size:clamp(18px,2.4vw,24px);font-weight:800;color:rgba(255,255,255,.92)}
+.traffic-student{
+  font-size:clamp(20px,2.8vw,28px);font-weight:900;line-height:1.15;color:#fff;
+  text-transform:uppercase;letter-spacing:.02em;
+}
+.traffic-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.traffic-pill{
+  display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;
+  background:rgba(10,16,25,.65);border:1.5px solid rgba(255,255,255,.32);
+  color:#fff;font-size:13px;font-weight:800;white-space:nowrap;
+}
+.q-strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
+.q-pill{
+  display:flex;align-items:center;justify-content:center;gap:1px;padding:6px 2px;border-radius:9px;
+  font-size:12.2px;font-weight:800;border:1.5px solid rgba(255,255,255,.28);background:rgba(10,16,25,.55);color:#fff;
+}
+.q-pill.ok{background:rgba(34,197,94,.26);border-color:#86efac}
+.q-pill.bad{background:rgba(248,113,113,.28);border-color:#fca5a5}
+.traffic-action{
+  background:rgba(10,16,25,.58);border:1.5px dashed rgba(255,255,255,.45);border-radius:11px;
+  padding:8px 12px;font-size:13.4px;font-weight:700;color:#fff;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.check-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#fde68a;font-weight:800;letter-spacing:.05em}
+
+.review-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.review-card{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:5px}
+.review-card.ok{border-color:var(--ok-line)}
+.review-card.bad{border-color:var(--warn-line)}
+.oral-box{background:#142031;border:2px solid var(--line-strong);border-radius:12px;padding:11px 14px}
+details.cheat-details{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:10px 13px}
+details.cheat-details summary{cursor:pointer;font-weight:700;font-size:14.2px;color:#ffd285}
+.cheat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+
+.app,.spread,.splash,.stage-card,.side-card,.notebook-box,.term-item,.case-box,.outcome-box,.choice-btn,.review-card,.traffic-card,.oral-box,details.cheat-details{min-width:0;max-width:100%;overflow-wrap:break-word}
+.choice-btn>span:last-child{min-width:0;flex:1}
+.nav-row .badge{white-space:normal;text-align:center;line-height:1.25;max-width:100%}
+@media (max-width:920px){
+  .spread{grid-template-columns:minmax(0,1fr)}
+  .review-list,.cheat-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .app{padding:9px 10px 18px;gap:10px}
+  .topbar{padding:6px 10px;gap:6px;max-width:100%}
+  .brand{font-size:13.2px;gap:5px;min-width:0;max-width:100%}
+  .badge{font-size:11px;padding:2px 7px}
+  .progress-wrap{width:100%;justify-content:space-between;margin-left:0}
+  .progress-track{flex:1;max-width:165px}
+  .form-grid{grid-template-columns:minmax(0,1fr)}
+  .side-card{padding:11px 12px;gap:8px}
+  .choice-btn{padding:9px 10px;min-height:46px;font-size:13.6px;line-height:1.3}
+  .btn{width:100%;min-height:46px}
+  .btn.small-btn{width:auto;min-height:36px}
+  .nav-row{flex-direction:column-reverse;align-items:stretch}
+  .traffic-card{padding:13px 13px;gap:9px}
+  .traffic-pill{font-size:12px;padding:3px 8px;white-space:normal}
+  .q-strip{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+  .q-pill{font-size:11.5px;padding:5px 1px}
+  .pin{width:21px;height:21px;font-size:10.5px;border-width:1.5px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="badge accent">ОБЗР · 8–11 кл.</span>
+    <span>Пожар и огнетушители: ОП vs ОУ (урок 40 мин)</span>
+  </div>
+  <div class="progress-wrap">
+    <span class="step-label" id="stepLabel">Экран 1 из 18</span>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</header>
+
+<main class="app" id="app" aria-live="polite"></main>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_STATE = 'obzr_fire_ext_session_v1';
+
+  function hasResetFlag() {
+    try { return new URLSearchParams(window.location.search).get('reset') === '1'; } catch (e) { return false; }
+  }
+  function loadSession() {
+    try {
+      if (hasResetFlag()) { localStorage.removeItem(STORAGE_STATE); return null; }
+      const raw = localStorage.getItem(STORAGE_STATE);
+      if (!raw) return null;
+      const d = JSON.parse(raw);
+      return (d && typeof d === 'object' && d.started) ? d : null;
+    } catch (e) { return null; }
+  }
+  function saveSession() {
+    try {
+      localStorage.setItem(STORAGE_STATE, JSON.stringify({
+        variant: state.variant,
+        screen: state.screen,
+        studentName: state.studentName,
+        studentClass: state.studentClass,
+        started: state.started,
+        startedAt: state.startedAt,
+        finishedAt: state.finishedAt,
+        notesChecked: state.notesChecked,
+        answers: state.answers,
+        locked: state.locked
+      }));
+    } catch (e) {}
+  }
+
+  function initialVariant() {
+    try {
+      const p = new URLSearchParams(window.location.search).get('v');
+      if (p === '1') return 0;
+      if (p === '2') return 1;
+    } catch (e) {}
+    return Math.random() < 0.5 ? 0 : 1;
+  }
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function fmtDate(ts) { const d = new Date(ts); return `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}.${d.getFullYear()}`; }
+  function fmtTime(ts) { const d = new Date(ts); return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`; }
+  function fmtDuration(a, b) {
+    const sec = Math.max(0, Math.round((b - a) / 1000));
+    const min = Math.floor(sec / 60), rem = sec % 60;
+    return min === 0 ? `${rem} сек` : `${min} мин ${pad2(rem)} с`;
+  }
+  function escHtml(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function shortHash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return ((h >>> 0).toString(36).toUpperCase()).padStart(6, '0').slice(0, 6);
+  }
+
+  // Card 1: 4 fire classes (fe_02_fire_classes.jpg) — pins strictly ON each quadrant scene
+  const CLASSES_PINS = [
+    { id: 'class_a', n: 1, x: 24, y: 29, name: 'Класс A · Твёрдые горючие вещества', desc: 'Древесина, бумага, картон, текстиль, уголь (ст. 8 ФЗ-123). Сопровождается тлением. Эффективны порошковые ОП (ABCE) и вода/пена; углекислотный ОУ на тлеющих углях слаб.' },
+    { id: 'class_b', n: 2, x: 71, y: 31, name: 'Класс B · Горючие жидкости и плавящиеся твёрдые', desc: 'Бензин, масло, краски, спирты, парафин. ВОДОЙ ТУШИТЬ ЗАПРЕЩЕНО (вода проваливается вниз, вскипает и разбрасывает огонь)! Применяют ОП, ОУ или плотное перекрытие кислорода (кошма/крышка).' },
+    { id: 'class_c', n: 3, x: 33, y: 74, name: 'Класс C · Горючие газы', desc: 'Природный газ, пропан, бутан, ацетилен. Главное — перекрыть подачу газа вентилем; при сбивании факела ОП/ОУ без перекрытия газа в помещении может скопиться взрывоопасная смесь!' },
+    { id: 'class_e', n: 4, x: 73, y: 74, name: 'Класс E · Электроустановки под напряжением', desc: 'Щитки, провода, серверы, оргтехника под током. ВОДОЙ И ПЕНОЙ ТУШИТЬ СМЕРТЕЛЬНО ОПАСНО! По ГОСТ Р 59641-2021 применяют ОУ (с диэлектрическим раструбом) или ОП (до 1000 В) на дистанции не менее 1 м.' }
+  ];
+
+  // Card 2: OP-4 anatomy (fe_03_op_anatomy.jpg) — 6 pins strictly ON each distinct part
+  const OP_PINS = [
+    { id: 'lever',    n: 1, x: 32, y: 11, name: 'Верхний нажимной рычаг ЗПУ', desc: 'Запорно-пусковое устройство: нажимается только ПОСЛЕ снятия чеки №2 и наведения сопла №4 в основание пламени. При переноске на рычаг не давить!' },
+    { id: 'pin_seal', n: 2, x: 45, y: 14, name: 'Кольцо чеки с пломбой', desc: 'Механический предохранитель от случайного нажатия рычага. Пломба подтверждает, что огнетушитель не вскрывался; перед применением пломбу срывают и чеку выдёргивают.' },
+    { id: 'gauge',    n: 3, x: 42, y: 28, name: 'Манометр (индикатор давления)', desc: 'Зелёная зона — давление в норме (готов); красная слева — утечка газа, НЕИСПРАВЕН (применять нельзя!); жёлтая/красная справа — избыточное давление (убрать от нагрева, сдать на проверку).' },
+    { id: 'hose',     n: 4, x: 70, y: 57, name: 'Гибкий шланг с соплом', desc: 'Позволяет направлять порошковую струю точно в основание пламени с безопасной дистанции 2–3 м, удерживая сопло второй рукой.' },
+    { id: 'body',     n: 5, x: 39, y: 58, name: 'Красный цилиндрический корпус', desc: 'Стальной баллон, заполненный огнетушащим порошком (обычно ABCE) и вытесняющим газом под давлением (~1,4–1,6 МПа в закачных ОП).' },
+    { id: 'handle',   n: 6, x: 28, y: 25, name: 'Нижняя неподвижная ручка переноски', desc: 'Служит для переноски и удержания огнетушителя одной рукой при приведении в действие — при переноске держат именно за неё, не сжимая верхний рычаг №1.' }
+  ];
+
+  // Card 3: OU specifics & upwind aim (fe_04_ou_compare.jpg) — 4 pins strictly ON details
+  const OU_PINS = [
+    { id: 'ou_valve',   n: 1, x: 17, y: 25, name: 'Толстостенный баллон ОУ и ЗПУ БЕЗ манометра', desc: 'Внутри сжиженная углекислота (CO₂) под высоким давлением. Манометра нет: готовность и утечку заряда контролируют регулярным ВЗВЕШИВАНИЕМ баллона (перезарядка и освидетельствование — не реже 1 раза в 5 лет).' },
+    { id: 'ou_horn',    n: 2, x: 38, y: 53, name: 'Диэлектрический раструб (−70 °C) и хват за рукоятку', desc: 'При выходе CO₂ раструб мгновенно покрывается инеем и охлаждается до −70 °C! Запрещено касаться раструба голой рукой (тяжёлое обморожение) — держаться строго за изолированную рукоятку (желательно в перчатке).' },
+    { id: 'upwind',     n: 3, x: 64, y: 52, name: 'Позиция с наветренной стороны (2–3 м)', desc: 'Ветер дует в спину тушащему и уносит дым, жар и облако порошка/газа прочь от лица. В закрытом помещении после работы ОУ необходимо срочно проветривание (CO₂ вытесняет кислород!).' },
+    { id: 'flame_base', n: 4, x: 86, y: 78, name: 'Струя в ОСНОВАНИЕ пламени', desc: 'Огнетушащую струю направляют на горящую поверхность (в основание очага), а не в верхние языки пламени и дым — только так перекрывается зона горения.' }
+  ];
+
+  // Card 4: 4 use steps (fe_05_use_steps.jpg) — pins strictly ON each quadrant
+  const STEPS_PINS = [
+    { id: 'step_pin',   n: 1, x: 31, y: 26, name: 'Сорвать пломбу и выдернуть чеку', desc: 'Не нажимая верхний рычаг, провернуть/сорвать пломбу и вытянуть металлическое кольцо чеки прямо из ЗПУ.' },
+    { id: 'step_gauge', n: 2, x: 74, y: 27, name: 'Проверить манометр (у ОП — зелёная зона)', desc: 'Стрелка должна быть строго в зелёном секторе. Если стрелка в левой красной зоне — давления нет, сразу берите другой исправный огнетушитель.' },
+    { id: 'step_aim',   n: 3, x: 27, y: 76, name: 'Занять позицию с наветренной стороны и навести в основание', desc: 'Дистанция 2–3 м (к электроустановкам — не ближе 1 м), ветер в спину, путь к выходу свободен, сопло направлено в основание огня.' },
+    { id: 'step_press', n: 4, x: 74, y: 74, name: 'Нажать рычаг ЗПУ и гасить очаг', desc: 'Широкими движениями сбивать пламя с ближней кромки вглубь; после тушения следить за возможным повторным воспламенением и сдать огнетушитель на перезарядку.' }
+  ];
+
+  // Card 5: 5 mistakes scene (fe_06_errors_trap.jpg) — pins strictly ON each error
+  const ERROR_PINS = [
+    { id: 'bare_horn',  n: 1, x: 45, y: 45, name: 'Голая рука на обледеневшем раструбе ОУ', desc: 'Грубая ошибка: температура раструба при выходе CO₂ падает до −70 °C — касание голой кожей ведёт к тяжелому обморожению.' },
+    { id: 'water_elec', n: 2, x: 88, y: 44, name: 'Ведро воды в искрящийся электрощиток', desc: 'Смертельно опасная ошибка: вода проводит ток — тушить электроустановки под напряжением (класс E) водой категорически запрещено!' },
+    { id: 'red_gauge',  n: 3, x: 14, y: 65, name: 'Манометр ОП в левой красной зоне', desc: 'Огнетушитель неисправен (утечка вытесняющего газа, рабочего давления нет) — применять его нельзя, нужна перезарядка.' },
+    { id: 'downwind',   n: 4, x: 41, y: 20, name: 'Подветренная позиция (дым и жар в лицо)', desc: 'Тушащий встал против ветра: дым, токсичные газы и искры бьют прямо в лицо, мешая дышать и видеть очаг.' },
+    { id: 'aim_high',   n: 5, x: 59, y: 27, name: 'Струя бьёт вверх в дым мимо основания огня', desc: 'Заряд расходуется впустую в воздух: струю нужно направлять строго вниз — в основание пламени (на горящую поверхность).' }
+  ];
+
+  const Q_REF_PINS = {
+    q2: CLASSES_PINS,
+    q3: CLASSES_PINS,
+    q5: OP_PINS,
+    q6: OP_PINS,
+    q8: OU_PINS,
+    q9: OU_PINS,
+    q10: STEPS_PINS,
+    q11: STEPS_PINS,
+    q12: ERROR_PINS
+  };
+
+  // Full 40-min lesson notebook: 4 blocks, 22 detailed items (~850-950 words, aligned to ФЗ-123 & ГОСТ Р 59641-2021)
+  const BLOCKS = [
+    {
+      id: 1, title: 'Блок 1 · Классы пожаров (ФЗ-123), смертельные запреты и эвакуация', est: '~5 мин изучения и записи',
+      img: 'img/fe_02_fire_classes.jpg', mode: 'explore_classes',
+      captionLeft: 'Кликните по цифрам 1–4 на схеме, затем полностью запишите Блок 1 в тетрадь',
+      captionRight: 'В тетрадь · 5 полных пунктов (~0,5 стр.)',
+      terms: [
+        ['1. Классы пожаров по ст. 8 ФЗ-123 (№1–4)', 'A (№1) — твёрдые горючие (дерево, бумага, ткань); B (№2) — горючие жидкости и плавящиеся твёрдые (бензин, масло, спирт); C (№3) — горючие газы (метан, пропан); D — горючие металлы (магний, алюминий, натрий — тушат только спецпорошками класса D!); E (№4) — электроустановки под напряжением; F — радиоактивные материалы.'],
+        ['2. Запрет воды по классу E (№4)', 'электроустановки под напряжением категорически НЕЛЬЗЯ тушить водой и пенными средствами — риск смертельного поражения током! При возможности сначала обесточить щиток, при тушении под напряжением применять только ОУ или ОП (до 1000 В) с дистанции ≥1 м.'],
+        ['3. Запрет воды по горящему маслу и бензину (№2)', 'горящие ЛВЖ/ГЖ и масло на сковороде нельзя заливать водой: вода тяжелее, проваливается под горючее, мгновенно вскипает и разбрасывает пылающее топливо огненным облаком. Перекрыть доступ кислорода крышкой, кошмой или применить ОП/ОУ.'],
+        ['4. Когда НЕЛЬЗЯ тушить самому', 'если в помещении сильное задымление, пламя выше роста человека, быстро распространяется или отрезан путь к выходу — тушение запрещено! Немедленно покинуть помещение (при дыме — пригнувшись к полу, прикрыв рот и нос тканью) и закрыть за собой дверь без замка.'],
+        ['5. Вызов пожарной охраны (101 / 112)', 'сообщить диспетчеру точный адрес и ориентир, что и на каком этаже горит, есть ли угроза людям, свои фамилию и номер телефона. Телефонную трубку класть строго ПОСЛЕДНИМ — после подтверждения диспетчера.']
+      ]
+    },
+    {
+      id: 2, title: 'Блок 2 · Порошковый огнетушитель (ОП): устройство, манометр, плюсы и минусы', est: '~6 мин изучения и записи',
+      img: 'img/fe_03_op_anatomy.jpg', mode: 'explore_op',
+      captionLeft: 'Кликните по каждой цифре 1–6 на схеме ОП-4, затем запишите Блок 2 в тетрадь',
+      captionRight: 'В тетрадь · 6 полных пунктов (~0,6 стр.)',
+      terms: [
+        ['1. Устройство закачного ОП (№1–6)', 'верхний нажимной рычаг ЗПУ (№1), кольцо чеки с пломбой (№2), круглый манометр (№3), гибкий шланг с соплом (№4), красный стальной корпус с порошком и вытесняющим газом (№5), нижняя неподвижная ручка переноски (№6).'],
+        ['2. Принцип действия ОП', 'при нажатии рычага вытесняющий газ выбрасывает облако мелкодисперсного порошка, которое изолирует горящую поверхность от кислорода и химически тормозит реакцию горения.'],
+        ['3. Классы пожаров и напряжение (ГОСТ Р 59641-2021)', 'универсальные ОП с маркировкой ABCE тушат классы A, B, C и электроустановки класса E под напряжением до 1000 В (по паспорту и ГОСТ Р 59641-2021, заменившему СП 9.13130.2009). Для металлов (класс D) обычные ОП ABCE НЕ подходят!'],
+        ['4. Три зоны манометра ОП (№3)', 'ЗЕЛЁНАЯ — рабочее давление в норме, готов к работе; КРАСНАЯ слева — утечка газа, давления нет (НЕИСПРАВЕН, применять нельзя!); ЖЁЛТАЯ/красная справа — избыточное давление (часто от перегрева на солнце или у батареи) → убрать в прохладу и сдать на проверку.'],
+        ['5. Плюсы порошкового ОП', 'главный плюс — универсальность (перекрывает сразу классы A, B, C и E до 1000 В), широкий рабочий диапазон температур (обычно от −40 °C до +50 °C) и высокая эффективность на начальной стадии пожара.'],
+        ['6. Минусы порошкового ОП', 'сильное запыление и потеря видимости в помещении, порча электроники и точных механизмов (порошок проникает в платы и контакты), а главное — порошок почти НЕ охлаждает очаг, поэтому после сбивания пламени возможно повторное воспламенение!']
+      ]
+    },
+    {
+      id: 3, title: 'Блок 3 · Углекислотный огнетушитель (ОУ): CO₂, −70 °C, взвешивание и запреты', est: '~6 мин изучения и записи',
+      img: 'img/fe_04_ou_compare.jpg', mode: 'explore_ou',
+      captionLeft: 'Кликните по цифрам 1–4 на карточке ОУ и позиции тушения, затем запишите Блок 3',
+      captionRight: 'В тетрадь · 5 полных пунктов (~0,6 стр.)',
+      terms: [
+        ['1. Устройство ОУ и отсутствие манометра (№1–2)', 'толстостенный стальной баллон высокого давления со сжиженным CO₂, ЗПУ с чекой и пломбой БЕЗ манометра (№1), шланг/трубка и широкий раструб (№2). По ГОСТ Р 59641-2021 (Изм. № 1) для электроустановок запрещён металлический раструб — только диэлектрический!'],
+        ['2. Контроль заряда ОУ — взвешиванием', 'так как манометра на ОУ нет, наличие заряда проверяют регулярным ВЗВЕШИВАНИЕМ баллона (сравнивая реальную массу с паспортной/указанной на корпусе). Полная перезарядка и освидетельствование баллона — не реже 1 раза в 5 лет.'],
+        ['3. Температура струи −70 °C и защита рук (№2)', 'при резком расширении CO₂ раструб мгновенно обмерзает до −70 °C (снег/сухой лёд). КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО браться голой рукой за раструб — риск тяжёлого обморожения! Держать строго за специальную рукоятку (желательно в перчатке).'],
+        ['4. Классы пожаров и главный плюс ОУ', 'эффективен для классов B, C и E (электроустановки до 1000 В, а отдельные модели по паспорту — до 10 кВ на дистанции ≥1 м). Главный плюс: CO₂ испаряется бесследно и НЕ портит электронику, серверы, компьютеры, архивы и музейные ценности.'],
+        ['5. Три критичных ограничения ОУ', '1) слаб на тлеющем классе A (дерево/бумага вспыхивают снова); 2) вытесняет кислород в тесных/замкнутых помещениях (риск удушья — после тушения срочно проветрить!); 3) КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО тушить ОУ горящую одежду на человеке (обморожение −70 °C + удушье; человека повалить, не давать бежать, накрыть плотной тканью/кошмой без закрытия головы или залить водой).']
+      ]
+    },
+    {
+      id: 4, title: 'Блок 4 · Алгоритм применения, тактика тушения, кошма и действия после', est: '~6 мин изучения и записи',
+      img: 'img/fe_05_use_steps.jpg', mode: 'explore_steps',
+      captionLeft: 'Кликните по шагам 1–4 на карточке алгоритма, затем перепишите Блок 4 в тетрадь',
+      captionRight: 'В тетрадь · 6 полных пунктов (~0,6 стр.)',
+      terms: [
+        ['1. Подготовка и снятие чеки (№1–2)', 'оценить угрозу и свободный путь к выходу; выбрать подходящий тип огнетушителя (у ОП проверить зелёную зону манометра №2); сорвать пломбу и выдернуть кольцо чеки (№1), НЕ сжимая в этот момент верхний рычаг!'],
+        ['2. Дистанция и наветренная сторона (№3)', 'подойти к очагу строго с НАВЕТРЕННОЙ стороны (ветер дует в спину, унося дым, жар и порошок прочь от лица) на безопасную дистанцию 2–3 м (к электроустановкам под напряжением — не ближе 1 м).'],
+        ['3. Направление струи — в основание пламени (№3–4)', 'направить сопло/раструб точно в ОСНОВАНИЕ пламени (на горящую поверхность), а не вверх в языки пламени и дым! Нажать на рычаг ЗПУ (№4) и широкими движениями перекрывать очаг до ликвидации огня.'],
+        ['4. Пролив жидкости и вертикальная поверхность', 'разлившуюся горючую жидкость (класс B) тушат с передней (ближней) кромки широкими движениями вглубь, не разбрызгивая топливо; горящую СТЕКАЮЩУЮ жидкость — СВЕРХУ ВНИЗ (перекрывая источник); твёрдую вертикальную стену — снизу вверх.'],
+        ['5. Противопожарное полотно (кошма)', 'негорючее полотно перекрывает доступ кислорода к небольшим очагам (масло на сковороде, электроприбор, горящая одежда на человеке). Разворачивать и набрасывать его нужно, держа перед собой как щит для защиты рук и лица.'],
+        ['6. После тушения — контроль и перезарядка', 'не отворачиваться сразу от очага (после ОП возможно повторное воспламенение!); после ОУ в закрытом помещении — немедленно проветрить! Даже после короткого нажатия (1–2 с) огнетушитель считается использованным и подлежит обязательной перезарядке.']
+      ]
+    }
+  ];
+
+  // 12 HARD, normatively verified tasks (3 per block), mirrored V1 / V2
+  const QUESTIONS = [
+    {
+      id: 'q1', block: 1, num: 1, kind: 'hotspot', img: 'img/fe_02_fire_classes.jpg', pinsKey: 'classes',
+      title: 'Задание 1 · Определи класс пожара по карточке (ФЗ-123)',
+      v: [
+        {
+          caseText: 'Кликните по цифре на карточке: при каком классе пожара попытка залить очаг водой или пеной создаёт СМЕРТЕЛЬНЫЙ риск поражения электрическим током?',
+          correctPin: 'class_e',
+          explain: 'Точка №4 — класс E (электроустановки под напряжением по ст. 8 ФЗ-123): вода и пена проводят ток; тушить допускается только ОУ (с диэлектрическим раструбом) или ОП до 1000 В с дистанции ≥1 м.'
+        },
+        {
+          caseText: 'Кликните по цифре на карточке: при каком классе пожара вода не гасит пламя, а проваливается под горящее вещество, мгновенно вскипает и разбрасывает огонь вокруг?',
+          correctPin: 'class_b',
+          explain: 'Точка №2 — класс B (горючие жидкости: бензин, масло, растворители): вода тяжелее топлива и при вскипании выбрасывает горящие капли; нужны ОП, ОУ или перекрытие кислорода (кошма/крышка).'
+        }
+      ]
+    },
+    {
+      id: 'q2', block: 1, num: 2, kind: 'choice', img: 'img/fe_02_fire_classes.jpg',
+      title: 'Задание 2 · Сложные классы: металлы (D) и горящее масло (B)',
+      v: [
+        {
+          caseText: 'В школьной или производственной мастерской загорелась магниевая стружка (класс D по ст. 8 ФЗ-123). Чем из перечисленного её можно безопасно потушить?',
+          opts: [
+            { id: 'ok', text: 'Только специальным огнетушителем со спецпорошком класса D (или сухим песком/флюсом) — обычные порошковые ОП (ABCE), углекислотные ОУ и вода для горящих металлов не подходят и опасны.' },
+            { id: 'op', text: 'Любым универсальным порошковым огнетушителем ОП-4 (ABCE), поскольку слово «универсальный» включает все металлы.' },
+            { id: 'ou', text: 'Углекислотным огнетушителем ОУ: его струя температурой −70 °C мгновенно заморозит горящий магний.' },
+            { id: 'water', text: 'Мощной струёй холодной воды из пожарного крана, чтобы быстро охладить металл ниже температуры горения.' }
+          ]
+        },
+        {
+          caseText: 'На кухне вспыхнуло раскалённое масло в глубокой сковороде (класс B, карточка №2). Какая последовательность действий является безопасной и правильной?',
+          opts: [
+            { id: 'ok', text: 'Выключить нагрев (если безопасно дотянуться) и плотно накрыть сковороду металлической крышкой или противопожарным полотном (кошмой), перекрыв доступ кислорода — воду НЕ лить!' },
+            { id: 'water', text: 'Срочно выплеснуть в сковороду большую кружку холодной воды из-под крана, чтобы мгновенно сбить температуру масла.' },
+            { id: 'carry', text: 'Схватить горящую сковороду за ручку и бежать с ней к открытому окну или в ванную комнату под душ.' },
+            { id: 'fan', text: 'Попытаться сбить пламя, энергично помахав сверху влажным кухонным полотенцем, создав поток воздуха.' }
+          ]
+        }
+      ],
+      explain: 'Горящие металлы (класс D) тушат только спецпорошками класса D (вода и ОУ опасны). Горящее масло (класс B) никогда не заливают водой — перекрывают доступ кислорода крышкой или кошмой и отключают нагрев.'
+    },
+    {
+      id: 'q3', block: 1, num: 3, kind: 'choice', img: 'img/fe_02_fire_classes.jpg',
+      title: 'Задание 3 · Граница безопасности, эвакуация и вызов 101 / 112',
+      v: [
+        {
+          caseText: 'В школьном кабинете загорелся шкаф с бумагами (№1): пламя уже поднялось до потолка, помещение быстро заполнилось густым едким дымом, а огонь подступает к двери. Как поступить правильно?',
+          opts: [
+            { id: 'ok', text: 'Не пытаться тушить такой очаг самостоятельно: немедленно эвакуироваться пригнувшись ниже слоя дыма (прикрыв нос и рот тканью), плотно прикрыть за собой дверь без замка и вызвать 101 / 112.' },
+            { id: 'fight', text: 'Остаться внутри и израсходовать три огнетушителя подряд, даже если видимость упала до нуля и трудно дышать.' },
+            { id: 'window', text: 'Распахнуть все окна настежь для проветривания и оставить входную дверь открытой, чтобы дым быстрее вышел в коридор.' },
+            { id: 'stand', text: 'Бежать через задымлённый коридор строго во весь рост и как можно глубже вдыхать воздух, чтобы не потерять темп.' }
+          ]
+        },
+        {
+          caseText: 'Вы заметили возгорание на втором этаже здания и звоните по номеру 101 / 112. Какой порядок передачи информации диспетчеру является точным?',
+          opts: [
+            { id: 'ok', text: 'Чётко назвать точный адрес и ориентир, что и на каком этаже горит, есть ли угроза людям, свои фамилию и номер телефона; положить трубку строго ПОСЛЕДНИМ (после диспетчера).' },
+            { id: 'short', text: 'Быстро крикнуть «У нас пожар!», назвать только улицу без номера дома и сразу сбросить звонок, чтобы не тратить время.' },
+            { id: 'after', text: 'Звонить в 101 / 112 разрешено только после того, как вы полностью израсходовали все огнетушители и убедились, что огонь не погас.' },
+            { id: 'silent', text: 'Не называть свою фамилию и телефон, чтобы не привлекать к себе внимание, а просто сообщить район города.' }
+          ]
+        }
+      ],
+      explain: 'При сильном задымлении, пламени выше роста человека или угрозе отрезания выхода тушить нельзя — немедленная эвакуация ниже дыма (прикрыв дверь) и звонок 101/112. Трубку всегда кладут последним.'
+    },
+    {
+      id: 'q4', block: 2, num: 4, kind: 'hotspot', img: 'img/fe_03_op_anatomy.jpg', pinsKey: 'op',
+      title: 'Задание 4 · Устройство порошкового огнетушителя ОП-4',
+      v: [
+        {
+          caseText: 'Кликните по цифре на схеме ОП-4: какая деталь позволяет ещё ДО срыва пломбы визуально проверить, сохранилось ли рабочее давление вытесняющего газа внутри баллона?',
+          correctPin: 'gauge',
+          explain: 'Точка №3 — манометр (индикатор давления): зелёная зона подтверждает рабочее давление, левая красная — утечку газа и неисправность.'
+        },
+        {
+          caseText: 'Кликните по цифре на схеме ОП-4: какая деталь механически блокирует верхний нажимной рычаг от случайного срабатывания при хранении и переноске?',
+          correctPin: 'pin_seal',
+          explain: 'Точка №2 — кольцо чеки с пломбой: блокирует ход верхнего рычага ЗПУ; пломбу срывают и чеку выдёргивают непосредственно перед тушением.'
+        }
+      ]
+    },
+    {
+      id: 'q5', block: 2, num: 5, kind: 'choice', img: 'img/fe_03_op_anatomy.jpg',
+      title: 'Задание 5 · Диагностика по манометру ОП (красная и жёлтая зоны)',
+      v: [
+        {
+          caseText: 'Вы взяли со щита порошковый огнетушитель ОП-4 и перед применением взглянули на манометр (№3): стрелка лежит в левой КРАСНОЙ зоне (около нуля). Что это означает и как действовать?',
+          opts: [
+            { id: 'ok', text: 'Произошла утечка вытесняющего газа — давления нет, огнетушитель НЕИСПРАВЕН и не выбросит порошок! Применять его нельзя: немедленно взять другой исправный (стрелка в зелёной зоне), а этот сдать на перезарядку.' },
+            { id: 'shake', text: 'Порошок просто слежался на дне: достаточно сильно потрясти и перевернуть баллон три раза, после чего он сработает штатно.' },
+            { id: 'reserve', text: 'Левая красная зона означает экономичный режим на 50% заряда — этого хватит для тушения небольшого очага.' },
+            { id: 'pull', text: 'Стрелка поднимется в зелёную зону автоматически сразу после того, как вы сорвёте пломбу и выдернете чеку №2.' }
+          ]
+        },
+        {
+          caseText: 'Порошковый огнетушитель ОП-4 всё лето простоял на подоконнике под прямыми солнечными лучами; стрелка его манометра (№3) сместилась в правую ЖЁЛТУЮ зону. В чём причина и что нужно сделать?',
+          opts: [
+            { id: 'ok', text: 'Избыточное давление внутри корпуса из-за перегрева: убрать огнетушитель в тень/прохладное штатное место вдали от солнца и батарей; если после остывания стрелка не вернётся в зелёную зону — сдать на техобслуживание.' },
+            { id: 'bleed', text: 'Сорвать пломбу №2 и кратковременно нажать рычаг №1 на 1–2 секунды, чтобы аккуратно стравить лишний газ до зелёной зоны.' },
+            { id: 'better', text: 'Жёлтая зона справа означает повышенную дальность струи — такой огнетушитель работает ещё эффективнее, трогать его не нужно.' },
+            { id: 'empty', text: 'Жёлтая зона справа означает полную утечку газа — баллон пуст и его нужно немедленно выбросить.' }
+          ]
+        }
+      ],
+      explain: 'На манометре ОП рабочая зона — только зелёная. Красная слева = нет давления (неисправен, нельзя применять). Жёлтая/красная справа = избыточное давление (часто от нагрева → убрать от тепла, при невозврате стрелки — на проверку; «стравливать» нажатием рычага запрещено!).'
+    },
+    {
+      id: 'q6', block: 2, num: 6, kind: 'choice', img: 'img/fe_03_op_anatomy.jpg',
+      title: 'Задание 6 · Возможности и опасные минусы порошкового ОП',
+      v: [
+        {
+          caseText: 'Почему после тушения тлеющей мебели или проводки порошковым огнетушителем ОП (№1–6) нельзя сразу оставлять место возгорания, а в серверной его стараются заменять на ОУ?',
+          opts: [
+            { id: 'ok', text: 'Порошок почти НЕ охлаждает раскалённые материалы (высок риск повторного воспламенения), создаёт сильное запыление с потерей видимости и портит электронику/точные механизмы, забивая контакты.' },
+            { id: 'conduct', text: 'Огнетушащий порошок хорошо проводит электрический ток уже при 220 В и взрывается при контакте с горячим пластиком.' },
+            { id: 'freeze', text: 'Струя порошкового ОП имеет температуру −70 °C и раскалывает корпуса компьютеров из-за резкого переохлаждения.' },
+            { id: 'classa', text: 'Порошковый ОП (ABCE) вообще не предназначен для тушения твёрдых горючих веществ класса A и горючих жидкостей класса B.' }
+          ]
+        },
+        {
+          caseText: 'Какие классы пожаров и какое ограничение по напряжению электроустановок относятся к стандартному переносному порошковому огнетушителю с маркировкой ABCE по ГОСТ Р 59641-2021?',
+          opts: [
+            { id: 'ok', text: 'Универсален для классов A (твёрдые), B (жидкости), C (газы) и E (электроустановки под напряжением ДО 1000 В); для горючих металлов класса D обычные ОП ABCE не применяются.' },
+            { id: 'onlyb', text: 'Только классы B и C; тушить твёрдые материалы класса A и любые электроустановки под напряжением порошковым ОП запрещено.' },
+            { id: 'all10k', text: 'Все классы без исключения, включая горящие металлы класса D, радиоактивные материалы F и линии электропередачи до 110 000 В.' },
+            { id: 'no_e', text: 'Только классы A, B, D; электроустановки класса E запрещены даже при напряжении 12 В.' }
+          ]
+        }
+      ],
+      explain: 'Порошковый ОП (ABCE) универсален для A/B/C/E (до 1000 В), но не подходит для класса D (металлы). Его главные минусы — сильное запыление, порча электроники и отсутствие охлаждающего эффекта (риск повторного воспламенения).'
+    },
+    {
+      id: 'q7', block: 3, num: 7, kind: 'hotspot', img: 'img/fe_04_ou_compare.jpg', pinsKey: 'ou',
+      title: 'Задание 7 · Ключевые особенности углекислотного ОУ на карточке',
+      v: [
+        {
+          caseText: 'Кликните по цифре на карточке: какая деталь показывает главное конструктивное отличие ОУ от закачного ОП (отсутствие манометра — заряд контролируется только взвешиванием)?',
+          correctPin: 'ou_valve',
+          explain: 'Точка №1 — толстостенный баллон и ЗПУ ОУ БЕЗ манометра: из-за свойств сжиженного CO₂ давление долго держится постоянным, поэтому утечку выявляют регулярным взвешиванием.'
+        },
+        {
+          caseText: 'Кликните по цифре на карточке: какая часть ОУ при срабатывании охлаждается до −70 °C и требует хвата строго за изолированную рукоятку (желательно в перчатке)?',
+          correctPin: 'ou_horn',
+          explain: 'Точка №2 — широкий диэлектрический раструб: при выходе CO₂ он покрывается инеем (−70 °C), поэтому браться за сам раструб голой рукой категорически запрещено!'
+        }
+      ]
+    },
+    {
+      id: 'q8', block: 3, num: 8, kind: 'choice', img: 'img/fe_04_ou_compare.jpg',
+      title: 'Задание 8 · Выбор ОП vs ОУ в реальной ситуации',
+      v: [
+        {
+          caseText: 'В школьном кабинете информатики задымился и вспыхнул блок питания сервера под напряжением 220 В (класс E). На стене висят исправные ОП-4 и ОУ-3. Какой огнетушитель предпочтительнее и почему?',
+          opts: [
+            { id: 'ok', text: 'Углекислотный ОУ-3 (с диэлектрическим раструбом по ГОСТ Р 59641-2021): CO₂ не проводит ток (до 1000 В и выше по паспорту, дистанция ≥1 м), бесследно испаряется и не портит соседние компьютеры; после тушения кабинет проветрить.' },
+            { id: 'op', text: 'Порошковый ОП-4: он не вытесняет кислород и совершенно не вредит открытым электронным платам и оптике.' },
+            { id: 'water', text: 'Ни один из них не подходит — нужно дождаться, пока сервер сгорит, либо аккуратно сбить огонь из ведра водой.' },
+            { id: 'metal', text: 'Только ОУ со стальным металлическим раструбом, держа его голой рукой максимально вплотную (10 см) к платам.' }
+          ]
+        },
+        {
+          caseText: 'Почему углекислотный огнетушитель ОУ считается СЛАБЫМ выбором для тушения тлеющих деревянных стеллажей (класс A) в тесной кладовой без окон?',
+          opts: [
+            { id: 'ok', text: 'Струя CO₂ плохо гасит глубокое тление твёрдых материалов класса A (они легко вспыхивают снова), а в тесном замкнутом помещении углекислота быстро вытесняет кислород, создавая опасность удушья.' },
+            { id: 'spark', text: 'Углекислота при контакте с древесиной вступает в бурную химическую реакцию с выделением горючего водорода.' },
+            { id: 'stain', text: 'ОУ оставляет на дереве несмываемый маслянистый налёт и густое непрозрачное облако пыли на несколько часов.' },
+            { id: 'lowp', text: 'У ОУ отсутствует высокое давление в баллоне, поэтому струя не долетает даже на 50 см до очага.' }
+          ]
+        }
+      ],
+      explain: 'Для электроники и электроустановок класса E предпочтителен ОУ (не портит технику, диэлектрический раструб, проветрить после!). Для тлеющего класса A и тесных помещений ОУ слаб и опасен снижением кислорода.'
+    },
+    {
+      id: 'q9', block: 3, num: 9, kind: 'choice', img: 'img/fe_04_ou_compare.jpg',
+      title: 'Задание 9 · Запрет ОУ на человеке и требования ГОСТ Р 59641-2021',
+      v: [
+        {
+          caseText: 'В гараже на одежде человека вспыхнул рукав и спина куртки; рядом стоит исправный углекислотный огнетушитель ОУ. Можно ли направить струю ОУ на горящую одежду человека?',
+          opts: [
+            { id: 'ok', text: 'КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО (струя −70 °C вызовет глубокое обморожение поверх ожогов + риск удушья CO₂)! Не давать человеку бежать, повалить на землю и накрыть плотной тканью/кошмой (не закрывая голову!) или залить водой/снегом.' },
+            { id: 'yesou', text: 'Да, это лучший и самый быстрый способ: холодная струя −70 °C одновременно погасит огонь и сразу охладит ожоги.' },
+            { id: 'run', text: 'ОУ применять нельзя, поэтому нужно заставить человека быстро бежать против ветра, чтобы поток воздуха сдул пламя.' },
+            { id: 'head', text: 'Нужно набросить плотное покрывало целиком с головой и держать его на лице пострадавшего 5 минут без доступа воздуха.' }
+          ]
+        },
+        {
+          caseText: 'Как проверяют исправность углекислотного ОУ (№1), если на нём нет манометра, и какое требование к раструбу (№2) действует по ГОСТ Р 59641-2021 (Изм. № 1) при тушении электроустановок?',
+          opts: [
+            { id: 'ok', text: 'Наличие заряда ОУ контролируют регулярным взвешиванием баллона (перезарядка и освидетельствование — не реже 1 раза в 5 лет); для тушения электрооборудования запрещён металлический раструб — допускается только диэлектрический.' },
+            { id: 'tap', text: 'Заряд ОУ проверяют коротким пробным нажатием рычага раз в месяц, а для электроустановок обязателен именно цельнометаллический раструб.' },
+            { id: 'shake', text: 'Достаточно потрясти баллон на слух; материал раструба значения не имеет, так как углекислота сама является диэлектриком.' },
+            { id: 'never', text: 'ОУ вообще не требуют проверок и перезарядки в течение всего срока службы баллона (10 лет).' }
+          ]
+        }
+      ],
+      explain: 'Направлять ОУ на человека категорически запрещено (−70 °C обморожение + удушье): не давать бежать, повалить, накрыть плотной тканью/кошмой без закрытия головы или залить водой. ОУ проверяют взвешиванием; для электрооборудования по ГОСТ Р 59641-2021 нужен только диэлектрический раструб.'
+    },
+    {
+      id: 'q10', block: 4, num: 10, kind: 'order', img: 'img/fe_05_use_steps.jpg',
+      title: 'Задание 10 · Собери точный алгоритм тушения (1 → 5)',
+      v: [
+        {
+          caseText: 'Кликайте по шагам в правильном порядке 5 этапов тушения небольшого возгорания порошковым ОП на открытой площадке (подсказка — на схеме №1–4):',
+          steps: [
+            { id: 's1', text: 'Оценить безопасность и проверить зелёную зону манометра (№2)' },
+            { id: 's2', text: 'Сорвать пломбу и выдернуть кольцо чеки (№1), не сжимая рычаг' },
+            { id: 's3', text: 'Встать с наветренной стороны на дистанции 2–3 м (№3)' },
+            { id: 's4', text: 'Направить сопло шланга точно в основание пламени (№3)' },
+            { id: 's5', text: 'Нажать рычаг ЗПУ и широкими движениями погасить очаг (№4)' }
+          ],
+          shuffledIdx: [3, 0, 4, 1, 2],
+          explain: 'Правильный алгоритм ОП: Проверка безопасности и манометра (№2) → Сорвать пломбу и выдернуть чеку (№1) → Позиция с наветренной стороны 2–3 м (№3) → Навести в основание пламени (№3) → Нажать рычаг и гасить очаг (№4).'
+        },
+        {
+          caseText: 'Кликайте по шагам в правильном порядке 5 этапов тушения загоревшегося электроприбора углекислотным ОУ в помещении (до 1000 В):',
+          steps: [
+            { id: 's1', text: 'Оценить путь эвакуации и при возможности обесточить прибор' },
+            { id: 's2', text: 'Сорвать пломбу и выдернуть чеку (№1), держа раструб за рукоятку' },
+            { id: 's3', text: 'Занять безопасную позицию (не ближе 1 м, вне потока дыма)' },
+            { id: 's4', text: 'Направить диэлектрический раструб в основание пламени и нажать рычаг (№4)' },
+            { id: 's5', text: 'После тушения срочно проветрить помещение и сдать ОУ на перезарядку' }
+          ],
+          shuffledIdx: [2, 4, 0, 3, 1],
+          explain: 'Правильный алгоритм ОУ в помещении: Путь отхода / обесточивание → Пломба и чека (хват за рукоятку!) → Безопасная дистанция ≥1 м → Раструб в основание пламени + рычаг → Проветривание и обязательная перезарядка ОУ.'
+        }
+      ]
+    },
+    {
+      id: 'q11', block: 4, num: 11, kind: 'choice', img: 'img/fe_05_use_steps.jpg',
+      title: 'Задание 11 · Тактика пролива / вертикали и правило после нажатия',
+      v: [
+        {
+          caseText: 'На полу гаража горит пролив бензина (класс B), а рядом огонь стекает по вертикальной стенке бочки. В каком направлении правильно подавать струю огнетушителя?',
+          opts: [
+            { id: 'ok', text: 'Пролив на полу тушат в основание пламени с ПЕРЕДНЕЙ (ближней) кромки широкими движениями вглубь, не разбрызгивая топливо; стекающую горящую жидкость — СВЕРХУ ВНИЗ (перекрывая источник).' },
+            { id: 'center', text: 'Направить струю в упор (20 см) строго в центр горящей лужи, чтобы разбить её на мелкие брызги, а стекающую жидкость гасить строго снизу вверх.' },
+            { id: 'top', text: 'Подавать струю строго вверх в самую высокую точку языков пламени и облако дыма, не касаясь самой поверхности топлива.' },
+            { id: 'far', text: 'Перешагнуть через огонь и начать тушить пролив с дальней стороны к себе, стоя с подветренной стороны.' }
+          ]
+        },
+        {
+          caseText: 'При тушении небольшой загоревшейся урны на улице дежурный кратко (на 2 секунды) нажал рычаг порошкового ОП-4 — огонь погас, а стрелка манометра (№2) визуально ещё держится у края зелёной зоны. Можно ли просто вернуть ОП на стенд?',
+          opts: [
+            { id: 'ok', text: 'НЕЛЬЗЯ! После любого (даже 1–2-секундного) срабатывания пломба сорвана, клапан загрязняется частицами порошка и перестаёт держать герметичность — газ стравится, поэтому огнетушитель подлежит обязательной перезарядке!' },
+            { id: 'hang', text: 'Можно: достаточно вставить чеку №1 обратно, привязать новую нитку и повесить ОП на стенд до следующей ежегодной проверки.' },
+            { id: 'half', text: 'Можно, если израсходовано меньше половины массы — ОП рассчитан на многократное хранение после частичного использования.' },
+            { id: 'waterfill', text: 'Нужно просто открутить головку ЗПУ, досыпать сухой соды до верха и закрутить обратно.' }
+          ]
+        }
+      ],
+      explain: 'Пролив тушат с ближней кромки вглубь, не разбрызгивая; стекающую жидкость — сверху вниз. После ЛЮБОГО, даже секундного срабатывания огнетушитель считается использованным и подлежит обязательной перезарядке!'
+    },
+    {
+      id: 'q12', block: 4, num: 12, kind: 'choice', img: 'img/fe_06_errors_trap.jpg',
+      title: 'Задание 12 · Разбор 5 грубых ошибок на сцене тушения',
+      v: [
+        {
+          caseText: 'Внимательно рассмотрите сцену тушения (точки №1–5). Какой вариант наиболее точно перечисляет ВСЕ ПЯТЬ опасных ошибок, показанных на иллюстрации?',
+          opts: [
+            { id: 'ok', text: '№1 — голая рука на обледеневшем раструбе ОУ (−70 °C, обморожение); №2 — тушение водой искрящегося электрощитка под напряжением (удар током); №3 — манометр ОП в красной зоне (нет давления); №4 — позиция против ветра (дым в лицо); №5 — струя бьёт вверх в дым вместо основания пламени.' },
+            { id: 'three', text: 'На рисунке только две ошибки — ведро воды на электрощиток №2 и красная зона манометра №3; держать обледеневший раструб №1 голой рукой и бить струёй вверх в дым №5 допустимо.' },
+            { id: 'windok', text: 'Главная ошибка — использование ОУ на улице; при тушении электрощитка водой №2 достаточно стоять в резиновых кроссовках, а дым в лицо №4 не мешает тушению.' },
+            { id: 'gaugeok', text: 'Манометр №3 в красной зоне означает готовность, а струя вверх №5 правильно охлаждает дым; опасны только голая рука №1 и подветренная позиция №4.' }
+          ]
+        },
+        {
+          caseText: 'Как нужно правильно исправить ВСЕ ПЯТЬ нарушений (№1–5) на сцене тушения в мастерской по правилам пожарной безопасности РФ?',
+          opts: [
+            { id: 'ok', text: 'Держать раструб ОУ только за рукоятку/в перчатке (№1); электрощиток НЕ лить водой — обесточить или тушить ОУ/ОП до 1000 В с ≥1 м (№2); не брать ОП с красным манометром (№3); зайти с наветренной стороны ветер в спину (№4); направить струю в основание пламени (№5).' },
+            { id: 'swap1', text: 'Поменять местами людей: подростку в жёлтой куртке дать ведро воды №2 для тушения щитка, а второму — неисправный ОП с красным манометром №3, оставив струю вверх №5.' },
+            { id: 'close', text: 'Подойти к костру вплотную на 30 см против ветра №4, снять иней с раструба №1 голой ладонью и полить щиток №2 из шланга с большего расстояния.' },
+            { id: 'only5', text: 'Исправлять нужно только направление струи №5 — остальные действия (№1–4) при учебном тушении на открытом воздухе допустимы.' }
+          ]
+        }
+      ],
+      explain: 'Все 5 ошибок на карточке: №1 — голая рука на раструбе ОУ (−70 °C); №2 — вода по электрощитку под напряжением; №3 — манометр ОП в красной зоне (неисправен); №4 — подветренная позиция (дым в лицо); №5 — струя вверх в дым вместо основания огня.'
+    }
+  ];
+
+  const ORDER_MAPS = {
+    0: { q2:[2,0,3,1], q3:[1,2,0,3], q5:[3,1,0,2], q6:[1,0,2,3], q8:[2,3,0,1], q9:[0,2,3,1], q11:[3,0,1,2], q12:[1,3,0,2] },
+    1: { q2:[1,3,2,0], q3:[2,0,1,3], q5:[0,3,1,2], q6:[2,1,3,0], q8:[3,0,2,1], q9:[1,2,0,3], q11:[2,1,3,0], q12:[3,0,2,1] }
+  };
+
+  // Full 18-screen 40-min lesson flow
+  const SCREENS = [
+    { type: 'start' },
+    { type: 'note', blockIndex: 0 },
+    { type: 'question', qIndex: 0 },
+    { type: 'question', qIndex: 1 },
+    { type: 'question', qIndex: 2 },
+    { type: 'note', blockIndex: 1 },
+    { type: 'question', qIndex: 3 },
+    { type: 'question', qIndex: 4 },
+    { type: 'question', qIndex: 5 },
+    { type: 'note', blockIndex: 2 },
+    { type: 'question', qIndex: 6 },
+    { type: 'question', qIndex: 7 },
+    { type: 'question', qIndex: 8 },
+    { type: 'note', blockIndex: 3 },
+    { type: 'question', qIndex: 9 },
+    { type: 'question', qIndex: 10 },
+    { type: 'question', qIndex: 11 },
+    { type: 'summary' }
+  ];
+
+  const saved = loadSession();
+  const state = {
+    variant: saved ? saved.variant : initialVariant(),
+    screen: saved ? (saved.finishedAt ? SCREENS.length - 1 : Math.min(saved.screen || 1, SCREENS.length - 1)) : 0,
+    studentName: saved ? (saved.studentName || '') : '',
+    studentClass: saved ? (saved.studentClass || '8А') : '8А',
+    started: saved ? !!saved.started : false,
+    startedAt: saved ? (saved.startedAt || null) : null,
+    finishedAt: saved ? (saved.finishedAt || null) : null,
+    exploreClassesPin: 'class_a',
+    exploreOpPin: 'gauge',
+    exploreOuPin: 'ou_horn',
+    exploreStepsPin: 'step_pin',
+    notesChecked: saved && saved.notesChecked ? saved.notesChecked : { 1: false, 2: false, 3: false, 4: false },
+    draft: {},
+    orderDraft: [],
+    answers: saved && saved.answers ? saved.answers : {},
+    locked: saved && saved.locked ? saved.locked : {}
+  };
+
+  function getPinsByKey(key) {
+    if (key === 'classes') return CLASSES_PINS;
+    if (key === 'op') return OP_PINS;
+    if (key === 'ou') return OU_PINS;
+    if (key === 'steps') return STEPS_PINS;
+    return ERROR_PINS;
+  }
+
+  function getOrderedOpts(q) {
+    const base = q.v[state.variant].opts;
+    return ORDER_MAPS[state.variant][q.id].map((i) => base[i]);
+  }
+
+  function isQCorrect(q) {
+    const vData = q.v[state.variant];
+    const ans = state.answers[q.id];
+    if (q.kind === 'choice') return ans === 'ok';
+    if (q.kind === 'hotspot') return ans === vData.correctPin;
+    if (q.kind === 'order') return Array.isArray(ans) && ans.join(',') === vData.steps.map((s) => s.id).join(',');
+    return false;
+  }
+
+  function computeScore() {
+    const list = QUESTIONS.map((q) => isQCorrect(q));
+    return { list, total: list.filter(Boolean).length };
+  }
+
+  function gradeMeta(score) {
+    if (score >= 11) return { label: '«5»', cls: 'grade-5' };
+    if (score >= 9) return { label: '«4»', cls: 'grade-4' };
+    if (score >= 7) return { label: '«3»', cls: 'grade-3' };
+    return { label: '«2»', cls: 'grade-2' };
+  }
+
+  function renderNavRow(showBack, nextLabel, nextAction, nextDisabled) {
+    return `<div class="nav-row">
+      ${showBack ? '<button type="button" class="btn" id="backBtn">← Назад</button>' : '<span></span>'}
+      <button type="button" class="btn primary" id="nextBtn" data-action="${nextAction}" ${nextDisabled ? 'disabled' : ''}>${nextLabel}</button>
+    </div>`;
+  }
+
+  let lastRenderedScreen = -1;
+
+  function render() {
+    const app = document.getElementById('app');
+    const screenChanged = state.screen !== lastRenderedScreen;
+    const savedY = screenChanged ? 0 : (window.scrollY || window.pageYOffset || 0);
+    const totalScreens = SCREENS.length;
+    const scr = SCREENS[state.screen];
+
+    document.getElementById('stepLabel').textContent = `Экран ${state.screen + 1} из ${totalScreens}`;
+    document.getElementById('progressFill').style.width = `${Math.round(((state.screen + 1) / totalScreens) * 100)}%`;
+
+    let html = '';
+
+    if (scr.type === 'start') {
+      const classes = ['8А','8Б','8В','8Г','8Д','9А','9Б','9В','9Г','10А','10Б','11А','11Б'];
+      const canStart = state.studentName.trim().length >= 2;
+      html = `<section class="splash">
+        <div class="stage-card">
+          <div class="media-box"><img src="img/fe_01_cover.jpg" alt="Учебный стенд ОБЗР: порошковый ОП, углекислотный ОУ, противопожарное полотно и перчатки"></div>
+          <div class="stage-caption">
+            <span>Полный конспект в тетрадь (~2–2,5 стр., 4 блока) + 12 сложных заданий</span>
+            <span>~40 мин (полный урок) · 1 вкладка · 0 ₽ · ФЗ-123 и ГОСТ Р 59641-2021</span>
+          </div>
+        </div>
+        <div class="side-card">
+          <div class="kicker accent">ОБЗР · 8–11 классы и «112» · Пожарная безопасность и допуск к практике</div>
+          <h1>Пожар и огнетушители (ОП vs ОУ), классы пожаров и правила тушения</h1>
+          <p><strong>Порядок работы на урок:</strong> изучите схемы (кликайте по цифрам прямо на деталях), перепишите в тетрадь все 4 блока конспекта (~2–2,5 страницы), выполните 12 непростых заданий и покажите учителю итоговый цветной экран рядом с открытой тетрадью.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="studentNameInput">Фамилия и имя</label>
+              <input id="studentNameInput" class="input" type="text" maxlength="40" placeholder="Например: Соколов Артём" value="${escHtml(state.studentName)}" ${state.started ? 'disabled' : ''}>
+            </div>
+            <div class="field">
+              <label for="studentClassSelect">Класс</label>
+              <select id="studentClassSelect" class="select" ${state.started ? 'disabled' : ''}>
+                ${classes.map((c) => `<option value="${c}" ${state.studentClass === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="privacy-note">
+            <strong>Приватность (ФЗ-152):</strong> имя и класс никуда в сеть не отправляются — остаются только на вашем экране для показа учителю. Вариант назначается автоматически.
+          </div>
+          ${renderNavRow(false, state.started ? 'Продолжить урок →' : 'Начать урок →', 'startLesson', !canStart)}
+        </div>
+      </section>`;
+    } else if (scr.type === 'note') {
+      const b = BLOCKS[scr.blockIndex];
+      const checked = !!state.notesChecked[b.id];
+      let pins = CLASSES_PINS, activeId = state.exploreClassesPin;
+      if (b.mode === 'explore_op') { pins = OP_PINS; activeId = state.exploreOpPin; }
+      else if (b.mode === 'explore_ou') { pins = OU_PINS; activeId = state.exploreOuPin; }
+      else if (b.mode === 'explore_steps') { pins = STEPS_PINS; activeId = state.exploreStepsPin; }
+      const activePin = pins.find((p) => p.id === activeId) || pins[0];
+      const pinsHtml = pins.map((p) => `<button type="button" class="pin ${p.id === activePin.id ? 'active' : ''}" style="left:${p.x}%;top:${p.y}%" data-explore="${b.mode}:${p.id}" title="${escHtml(p.name)}">${p.n}</button>`).join('');
+      const pinInfoHtml = `<div class="pin-info"><strong>${activePin.n}. ${activePin.name}</strong><span>${activePin.desc}</span></div>`;
+
+      html = `<section class="spread">
+        <div class="stage-card">
+          <div class="media-box"><img src="${b.img}" alt="${escHtml(b.title)}">${pinsHtml}</div>
+          ${pinInfoHtml}
+          <div class="stage-caption"><span>${b.captionLeft}</span><span>${b.captionRight}</span></div>
+        </div>
+        <div class="side-card">
+          <div class="kicker accent">Конспект в тетрадь · ${b.est}</div>
+          <h2>${b.title}</h2>
+          <div class="notebook-box">
+            <div class="notebook-head">
+              <span class="notebook-title">Записать в тетрадь полностью</span>
+              <span class="badge accent">Блок ${b.id} из 4</span>
+            </div>
+            <ul class="term-list">
+              ${b.terms.map(([t, d]) => `<li class="term-item"><strong>${t}</strong> — ${d}</li>`).join('')}
+            </ul>
+          </div>
+          <label class="check-copy ${checked ? 'checked' : ''}">
+            <input type="checkbox" id="noteCheck" data-block="${b.id}" ${checked ? 'checked' : ''}>
+            <span>Записал(а) все пункты Блока ${b.id} в тетрадь</span>
+          </label>
+          ${renderNavRow(true, `К заданиям Блока ${b.id} →`, 'goNext', !checked)}
+        </div>
+      </section>`;
+    } else if (scr.type === 'question') {
+      const q = QUESTIONS[scr.qIndex];
+      const vData = q.v[state.variant];
+      const locked = !!state.locked[q.id];
+      const isOk = locked && isQCorrect(q);
+      const isLastQ = scr.qIndex === QUESTIONS.length - 1;
+      const explainText = vData.explain || q.explain;
+
+      let stageExtra = '', rightBody = '', canConfirm = false;
+
+      if (q.kind === 'choice') {
+        const cur = locked ? state.answers[q.id] : state.draft[q.id];
+        const opts = getOrderedOpts(q);
+        canConfirm = !!cur;
+        if (Q_REF_PINS[q.id]) {
+          stageExtra = Q_REF_PINS[q.id].map((p) => `<span class="pin static" style="left:${p.x}%;top:${p.y}%">${p.n}</span>`).join('');
+        }
+        rightBody = `<div class="choices">
+          ${opts.map((o, i) => {
+            let cls = '';
+            if (locked) { if (o.id === 'ok') cls = 'revealed-ok'; else if (o.id === cur) cls = 'revealed-bad'; }
+            else if (cur === o.id) cls = 'selected';
+            return `<button type="button" class="choice-btn ${cls}" data-pick="${q.id}:${o.id}" ${locked ? 'disabled' : ''}>
+              <span class="choice-mark">${String.fromCharCode(1040 + i)}</span><span>${o.text}</span>
+            </button>`;
+          }).join('')}
+        </div>`;
+      } else if (q.kind === 'hotspot') {
+        const pins = getPinsByKey(q.pinsKey);
+        const cur = locked ? state.answers[q.id] : state.draft[q.id];
+        canConfirm = !!cur;
+        const chosenPin = pins.find((p) => p.id === cur);
+        stageExtra = pins.map((p) => {
+          let cls = '';
+          if (locked) { if (p.id === vData.correctPin) cls = 'ok'; else if (p.id === cur) cls = 'bad'; }
+          else if (p.id === cur) cls = 'active';
+          return `<button type="button" class="pin ${cls}" style="left:${p.x}%;top:${p.y}%" data-pinpick="${q.id}:${p.id}" ${locked ? 'disabled' : ''}>${p.n}</button>`;
+        }).join('');
+        rightBody = `<div class="rule-strip"><strong>Выбрано на карточке:</strong> ${chosenPin ? `точка №${chosenPin.n}` : 'кликните по цифре прямо на рисунке слева (или ниже).'}</div>
+        <div class="variants">
+          ${pins.map((p) => {
+            let cls = '';
+            if (locked) { if (p.id === vData.correctPin) cls = 'ok'; else if (p.id === cur) cls = 'bad'; }
+            else if (p.id === cur) cls = 'selected';
+            return `<button type="button" class="btn small-btn ${cls}" style="${cls==='ok'?'background:var(--ok-bg);border-color:var(--ok-line)':cls==='bad'?'background:var(--warn-bg);border-color:var(--warn-line)':''}" data-pinpick="${q.id}:${p.id}" ${locked ? 'disabled' : ''}>№${p.n}</button>`;
+          }).join('')}
+        </div>`;
+      } else if (q.kind === 'order') {
+        const picked = locked ? (state.answers[q.id] || []) : state.orderDraft;
+        const allSteps = vData.steps;
+        const shuffled = vData.shuffledIdx.map((i) => allSteps[i]);
+        canConfirm = picked.length === allSteps.length;
+        if (Q_REF_PINS[q.id]) {
+          stageExtra = Q_REF_PINS[q.id].map((p) => `<span class="pin static" style="left:${p.x}%;top:${p.y}%">${p.n}</span>`).join('');
+        }
+        rightBody = `<div class="order-slots">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span class="small" style="font-weight:700;color:#ffd285">Ваш порядок (${picked.length} из ${allSteps.length}):</span>
+            ${!locked && picked.length > 0 ? '<button type="button" class="btn small-btn" id="clearOrderBtn">Сбросить</button>' : ''}
+          </div>
+          ${picked.length === 0 ? '<div class="small">Нажимайте этапы ниже в порядке 1 → 5.</div>' : picked.map((sid, idx) => {
+            const st = allSteps.find((s) => s.id === sid);
+            const rowCls = locked ? (allSteps[idx].id === sid ? 'ok' : 'bad') : '';
+            return `<div class="order-row ${rowCls}"><span class="order-num">${idx + 1}</span><span>${st ? st.text : sid}</span></div>`;
+          }).join('')}
+        </div>
+        <div class="choices">
+          ${shuffled.map((st) => {
+            const used = picked.includes(st.id);
+            return `<button type="button" class="choice-btn ${used ? 'selected' : ''}" data-orderadd="${q.id}:${st.id}" ${locked || used ? 'disabled' : ''}>
+              <span class="choice-mark">${used ? picked.indexOf(st.id) + 1 : '+'}</span><span>${st.text}</span>
+            </button>`;
+          }).join('')}
+        </div>`;
+      }
+
+      html = `<section class="spread">
+        <div class="stage-card">
+          <div class="media-box"><img src="${q.img}" alt="${escHtml(q.title)}">${stageExtra}</div>
+          <div class="stage-caption">
+            <span>Блок ${q.block} из 4 · Задание ${q.num} из ${QUESTIONS.length}</span>
+            <span>${locked ? 'Ответ зафиксирован' : (q.kind === 'hotspot' ? 'Кликните точку на карточке' : q.kind === 'order' ? 'Соберите порядок 1 → 5' : 'Выберите 1 точный ответ из 4')}</span>
+          </div>
+        </div>
+        <div class="side-card">
+          <div class="kicker">Проверка по карточке · ${q.num} / ${QUESTIONS.length}</div>
+          <h2>${q.title}</h2>
+          <div class="case-box">${vData.caseText}</div>
+          ${rightBody}
+          ${locked ? `<div class="outcome-box ${isOk ? 'ok' : 'bad'}">
+            <strong>${isOk ? 'Верно (+1 балл)' : 'Ошибка (0 баллов)'}</strong>
+            <p class="small" style="color:var(--ink)">${explainText}</p>
+          </div>` : ''}
+          ${renderNavRow(true, locked ? (isLastQ ? 'Показать итог →' : 'Дальше →') : 'Подтвердить', locked ? 'goNext' : `confirmQ:${q.id}`, !locked && !canConfirm)}
+        </div>
+      </section>`;
+    } else {
+      const { list, total } = computeScore();
+      const gm = gradeMeta(total);
+      const notesDone = Object.values(state.notesChecked).filter(Boolean).length;
+      const startTs = state.startedAt || Date.now();
+      const finishTs = state.finishedAt || Date.now();
+      const bits = list.map((x) => (x ? '1' : '0')).join('');
+      const code = `FIRE-V${state.variant + 1}-${shortHash(`${state.studentName}|${state.studentClass}|${bits}|${fmtTime(startTs)}|${fmtTime(finishTs)}`)}`;
+
+      html = `<section class="splash" style="max-width:1000px">
+        <div class="traffic-card ${gm.cls}" id="screenshotCard">
+          <div class="traffic-hero">
+            <div>
+              <div class="kicker" style="color:rgba(255,255,255,.82)">ОБЗР · ПОЖАР И ОГНЕТУШИТЕЛИ (40 МИН) · СВЕТОФОР</div>
+              <div class="traffic-student" id="studentSummaryName">${escHtml(state.studentName)} · ${escHtml(state.studentClass)}</div>
+              <div class="traffic-meta">
+                <span class="traffic-pill" id="attemptBadge">Зафиксировано (1 попытка)</span>
+                <span class="traffic-pill">Время: ${fmtDuration(startTs, finishTs)}</span>
+                <span class="traffic-pill">Конспект: ${notesDone}/4</span>
+                <span class="traffic-pill">В${state.variant + 1}</span>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div class="traffic-grade" id="scoreBig">${gm.label}</div>
+              <div class="traffic-score-sub">${total} из ${QUESTIONS.length}</div>
+            </div>
+          </div>
+
+          <div class="q-strip" aria-label="Результаты 1-12">
+            ${list.map((ok, i) => `<div class="q-pill ${ok ? 'ok' : 'bad'}">${i + 1}${ok ? '✓' : '✗'}</div>`).join('')}
+          </div>
+
+          <div class="traffic-action">
+            <span>Откройте тетрадь (~2–2,5 стр. конспекта) рядом с экраном (или сделайте 1 скриншот)</span>
+            <span>${fmtDate(finishTs)} ${fmtTime(startTs)}→${fmtTime(finishTs)} · <span class="check-code">${code}</span></span>
+          </div>
+        </div>
+
+        <div class="oral-box">
+          <strong>Устный вопрос у учебного стенда (20 сек):</strong>
+          <p class="small" style="margin-top:4px;color:var(--ink)">«Чем по конструкции и проверке исправности отличаются ОП и ОУ, почему нельзя браться голой рукой за раструб ОУ и направлять его на горящую одежду человека, и с какой стороны тушат очаг?»</p>
+        </div>
+
+        <details class="cheat-details">
+          <summary>Открыть полный сводный конспект (если нужно дописать в тетрадь)</summary>
+          <div class="cheat-grid">
+            ${BLOCKS.map((b) => `<div style="background:#101927;border:1px solid var(--line);border-radius:10px;padding:8px 10px">
+              <strong style="color:#ffd285">${b.title}</strong>
+              <ul style="margin:5px 0 0 16px;padding:0;font-size:12.4px;color:var(--ink)">
+                ${b.terms.map(([t, d]) => `<li style="margin-bottom:3px"><strong>${t}</strong> — ${d}</li>`).join('')}
+              </ul>
+            </div>`).join('')}
+          </div>
+        </details>
+
+        <div class="review-list">
+          ${QUESTIONS.map((q, i) => {
+            const ok = list[i];
+            const vData = q.v[state.variant];
+            let mine = '—', right = '—';
+            if (q.kind === 'choice') {
+              mine = (vData.opts.find((x) => x.id === state.answers[q.id]) || {}).text || '—';
+              right = vData.opts[0].text;
+            } else if (q.kind === 'hotspot') {
+              const pins = getPinsByKey(q.pinsKey);
+              const mp = pins.find((p) => p.id === state.answers[q.id]);
+              const rp = pins.find((p) => p.id === vData.correctPin);
+              mine = mp ? `№${mp.n} · ${mp.name}` : '—';
+              right = rp ? `№${rp.n} · ${rp.name}` : '—';
+            } else if (q.kind === 'order') {
+              mine = (state.answers[q.id] || []).map((id) => (vData.steps.find((s) => s.id === id) || {}).text).join(' → ');
+              right = vData.steps.map((s) => s.text).join(' → ');
+            }
+            return `<article class="review-card ${ok ? 'ok' : 'bad'}">
+              <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+                <strong>${q.num}. ${q.title.replace(/^Задание \d+ · /, '')}</strong>
+                <span class="badge ${ok ? 'ok' : 'bad'}">${ok ? '1 балл' : '0 баллов'}</span>
+              </div>
+              <p class="small" style="color:var(--ink)"><strong>Ваш ответ:</strong> ${mine}</p>
+              ${ok ? '' : `<p class="small"><strong>Верно:</strong> ${right}</p>`}
+            </article>`;
+          }).join('')}
+        </div>
+
+        <div class="nav-row">
+          <button type="button" class="btn" id="backBtn">← Вернуться к конспекту и разбору</button>
+          <span class="badge accent">Результат зафиксирован · повторное прохождение отключено</span>
+        </div>
+      </section>`;
+    }
+
+    if (!screenChanged) app.style.minHeight = `${app.offsetHeight}px`;
+    app.innerHTML = html;
+    bindEvents();
+    if (screenChanged) {
+      lastRenderedScreen = state.screen;
+      window.scrollTo(0, 0);
+    } else {
+      window.scrollTo(0, savedY);
+      app.style.minHeight = '';
+    }
+  }
+
+  function bindEvents() {
+    const app = document.getElementById('app');
+
+    const nameInp = document.getElementById('studentNameInput');
+    if (nameInp) {
+      nameInp.addEventListener('input', () => {
+        state.studentName = nameInp.value;
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = state.studentName.trim().length < 2;
+      });
+    }
+    const clsSel = document.getElementById('studentClassSelect');
+    if (clsSel) clsSel.addEventListener('change', () => { state.studentClass = clsSel.value; });
+
+    app.querySelectorAll('[data-explore]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [mode, pid] = btn.getAttribute('data-explore').split(':');
+        if (mode === 'explore_classes') state.exploreClassesPin = pid;
+        else if (mode === 'explore_op') state.exploreOpPin = pid;
+        else if (mode === 'explore_ou') state.exploreOuPin = pid;
+        else state.exploreStepsPin = pid;
+        render();
+      });
+    });
+
+    const noteCheck = document.getElementById('noteCheck');
+    if (noteCheck) {
+      noteCheck.addEventListener('change', () => {
+        state.notesChecked[parseInt(noteCheck.getAttribute('data-block'), 10)] = noteCheck.checked;
+        saveSession();
+        const lbl = noteCheck.closest('.check-copy');
+        if (lbl) lbl.classList.toggle('checked', noteCheck.checked);
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = !noteCheck.checked;
+      });
+    }
+
+    app.querySelectorAll('[data-pick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [qid, val] = btn.getAttribute('data-pick').split(':');
+        if (state.locked[qid]) return;
+        state.draft[qid] = val;
+        app.querySelectorAll('[data-pick]').forEach((b) => {
+          b.classList.toggle('selected', b === btn);
+        });
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = false;
+      });
+    });
+
+    app.querySelectorAll('[data-pinpick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [qid, val] = btn.getAttribute('data-pinpick').split(':');
+        if (state.locked[qid]) return;
+        state.draft[qid] = val;
+        render();
+      });
+    });
+
+    app.querySelectorAll('[data-orderadd]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [qid, sid] = btn.getAttribute('data-orderadd').split(':');
+        if (state.locked[qid]) return;
+        if (!state.orderDraft.includes(sid)) { state.orderDraft.push(sid); render(); }
+      });
+    });
+
+    const clrOrder = document.getElementById('clearOrderBtn');
+    if (clrOrder) {
+      clrOrder.addEventListener('click', () => {
+        const scr = SCREENS[state.screen];
+        const q = scr && scr.type === 'question' ? QUESTIONS[scr.qIndex] : null;
+        if (q && state.locked[q.id]) return;
+        state.orderDraft = [];
+        render();
+      });
+    }
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => { if (state.screen > 0) { state.screen -= 1; render(); } });
+    }
+
+    const nextBtn = document.getElementById('nextBtn');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        const act = nextBtn.getAttribute('data-action');
+        if (act === 'startLesson') {
+          if (state.studentName.trim().length < 2) return;
+          if (!state.started) { state.started = true; state.startedAt = Date.now(); }
+          state.screen = 1;
+          saveSession();
+          render();
+        } else if (act === 'goNext') {
+          if (state.screen < SCREENS.length - 1) { state.screen += 1; saveSession(); render(); }
+        } else if (act && act.startsWith('confirmQ:')) {
+          const qid = act.split(':')[1];
+          const q = QUESTIONS.find((x) => x.id === qid);
+          if (!q) return;
+          if (q.kind === 'order') {
+            if (state.orderDraft.length !== q.v[state.variant].steps.length) return;
+            state.answers[qid] = [...state.orderDraft];
+          } else {
+            if (!state.draft[qid]) return;
+            state.answers[qid] = state.draft[qid];
+          }
+          state.locked[qid] = true;
+          if (Object.keys(state.locked).length === QUESTIONS.length) state.finishedAt = Date.now();
+          saveSession();
+          render();
+        }
+      });
+    }
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ОБЗР · 8–11 классы · Первая помощь: остановка кровотечений (урок 40 мин)</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#0d131d;
+  --panel:#162030;
+  --panel-alt:#1d2a3d;
+  --ink:#f4efe4;
+  --muted:#b4c3d6;
+  --line:#364a66;
+  --line-strong:#7892b0;
+  --select-bg:#2a3c55;
+  --select-line:#f4efe4;
+  --accent:#e59a28;
+  --accent-ink:#141820;
+  --note-bg:#142235;
+  --ok-bg:#153629;
+  --ok-line:#5ed1a2;
+  --warn-bg:#3b2320;
+  --warn-line:#f08875;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;max-width:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.4;overflow-x:clip;-webkit-text-size-adjust:100%;touch-action:manipulation}
+button,label,input,select{touch-action:manipulation}
+body{min-height:100dvh;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:#0a1019;border-bottom:1px solid var(--line);
+  padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;flex-wrap:wrap}
+.badge{
+  display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);font-size:12px;font-weight:700;white-space:nowrap;
+}
+.badge.accent{border-color:var(--accent);color:#ffd894;background:#261f14}
+.badge.ok{border-color:var(--ok-line);background:var(--ok-bg);color:#d7ffef}
+.badge.bad{border-color:var(--warn-line);background:var(--warn-bg);color:#ffe1db}
+.progress-wrap{display:flex;align-items:center;gap:10px;margin-left:auto}
+.step-label{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+.progress-track{width:136px;height:7px;background:#1e2a3b;border-radius:999px;overflow:hidden;border:1px solid #304157}
+.progress-fill{height:100%;background:var(--accent);transition:width .2s ease}
+.app{width:min(1260px,100%);margin:0 auto;padding:12px 16px 24px;flex:1;display:flex;flex-direction:column;gap:12px}
+.spread{display:grid;grid-template-columns:1.12fr 1fr;gap:14px;align-items:start}
+.splash{max-width:880px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.stage-card{
+  background:#111926;border:2px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.42);
+}
+.media-box{position:relative;width:100%;aspect-ratio:16/9;background:#0b111b;overflow:hidden}
+.media-box img{display:block;width:100%;height:100%;object-fit:cover}
+.stage-caption{
+  padding:8px 12px;border-top:1px solid var(--line);background:#141e2c;
+  font-size:12.6px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+
+/* Interactive Pins strictly ON parts */
+.pin{
+  position:absolute;transform:translate(-50%,-50%);
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid #f4efe4;background:rgba(22,32,48,.92);color:#f4efe4;
+  font:inherit;font-size:12px;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 10px rgba(0,0,0,.65);transition:transform .15s,background-color .15s,border-color .15s;
+}
+.pin:hover:not(:disabled),.pin:focus-visible:not(:disabled){transform:translate(-50%,-50%) scale(1.16);border-color:var(--accent);background:#2a3c55;outline:none}
+.pin.active{background:var(--accent);color:var(--accent-ink);border-color:#fff5dc;transform:translate(-50%,-50%) scale(1.18);z-index:4}
+.pin.ok{background:var(--ok-line);color:#092117;border-color:#e9fff5;transform:translate(-50%,-50%) scale(1.18);z-index:5}
+.pin.bad{background:var(--warn-line);color:#2b110d;border-color:#ffe1db;transform:translate(-50%,-50%) scale(1.14);z-index:5}
+.pin.static{cursor:default;pointer-events:none}
+.pin:disabled{cursor:default}
+.pin-info{padding:9px 12px;background:#101927;border-top:1.5px solid var(--line);font-size:13.4px;line-height:1.36;display:flex;flex-direction:column;gap:3px}
+.pin-info strong{color:#ffd285;font-size:14.2px}
+
+.side-card{
+  background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);
+  padding:13px 15px;display:flex;flex-direction:column;gap:10px;
+}
+.kicker{font-size:11.6px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kicker.accent{color:#ffd285}
+h1{font-size:clamp(20px,2.2vw,27px);line-height:1.16;margin:0}
+h2{font-size:clamp(16px,1.45vw,19.5px);line-height:1.24;margin:0}
+p{margin:0;font-size:clamp(14px,1.1vw,15.2px)}
+.small{font-size:12.6px;color:var(--muted)}
+
+/* Full 40-min Notebook Box (~2 full handwritten pages) */
+.notebook-box{
+  background:var(--note-bg);border:2px solid var(--accent);border-radius:12px;
+  padding:10px 12px;display:flex;flex-direction:column;gap:7px;
+}
+.notebook-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding-bottom:5px;border-bottom:1px dashed rgba(229,154,40,.45);
+}
+.notebook-title{font-size:12.2px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#ffd285}
+.term-list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.term-item{
+  background:#0f1a29;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:6px 10px;font-size:13.3px;line-height:1.36;
+}
+.term-item strong{color:#ffe0a3}
+.rule-strip{background:#111c2b;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.2px;line-height:1.35}
+.check-copy{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:11px;
+  background:var(--panel-alt);border:2px solid var(--line-strong);cursor:pointer;font-size:14px;font-weight:700;
+}
+.check-copy input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:0 0 20px;cursor:pointer}
+.check-copy.checked{background:var(--ok-bg);border-color:var(--ok-line)}
+
+/* Form */
+.form-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;align-items:end}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12.8px;font-weight:700;color:var(--muted)}
+.input,.select{
+  width:100%;min-height:44px;padding:9px 12px;border-radius:10px;
+  border:2px solid var(--line-strong);background:#0f1826;color:var(--ink);
+  font:inherit;font-size:16px;font-weight:600;
+}
+.input:focus,.select:focus{outline:none;border-color:var(--accent);background:#121e30}
+.input:disabled,.select:disabled{opacity:.72;cursor:not-allowed}
+.privacy-note{font-size:12.2px;color:var(--muted);background:#101927;border:1px solid var(--line);border-radius:9px;padding:6px 10px;line-height:1.34}
+
+/* Buttons & Choices */
+.variants{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.btn{
+  appearance:none;border:2px solid var(--line-strong);background:var(--panel-alt);color:var(--ink);
+  font:inherit;font-size:14.5px;font-weight:600;padding:8px 14px;border-radius:11px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;text-align:center;
+  transition:border-color .15s,background-color .15s;
+}
+.btn:hover:not(:disabled),.btn:focus-visible:not(:disabled){border-color:var(--ink);background:#263750;outline:none}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:#f6bd60;font-weight:800}
+.btn.primary:hover:not(:disabled),.btn.primary:focus-visible:not(:disabled){background:#f2ae3d;border-color:#fff2d6}
+.btn.small-btn{min-height:34px;padding:5px 10px;font-size:12.8px}
+.btn.selected{background:var(--select-bg);border-color:var(--select-line);box-shadow:inset 0 0 0 1px var(--select-line)}
+
+.choices{display:flex;flex-direction:column;gap:7px}
+.choice-btn{
+  appearance:none;width:100%;text-align:left;background:var(--panel-alt);color:var(--ink);
+  border:2px solid var(--line-strong);border-radius:11px;padding:9px 11px;font:inherit;
+  font-size:clamp(13.2px,1.02vw,14.3px);line-height:1.32;cursor:pointer;min-height:44px;
+  display:flex;align-items:flex-start;gap:9px;transition:border-color .15s,background-color .15s;
+}
+.choice-btn:hover:not(:disabled),.choice-btn:focus-visible:not(:disabled){border-color:var(--ink);background:#263750;outline:none}
+.choice-btn.selected{background:var(--select-bg);border-color:var(--select-line);box-shadow:inset 0 0 0 1px var(--select-line)}
+.choice-btn.revealed-ok{background:var(--ok-bg);border-color:var(--ok-line);opacity:1}
+.choice-btn.revealed-bad{background:var(--warn-bg);border-color:var(--warn-line);opacity:1}
+.choice-btn:disabled{cursor:default;opacity:.82}
+.choice-btn.revealed-ok:disabled,.choice-btn.revealed-bad:disabled{opacity:1}
+.choice-mark{
+  flex:0 0 22px;height:22px;margin-top:1px;border-radius:50%;border:2px solid var(--line-strong);
+  display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;
+}
+.choice-btn.selected .choice-mark{background:var(--ink);color:#101722;border-color:var(--ink)}
+.choice-btn.revealed-ok .choice-mark{background:var(--ok-line);color:#0b2118;border-color:var(--ok-line)}
+.choice-btn.revealed-bad .choice-mark{background:var(--warn-line);color:#2b110d;border-color:var(--warn-line)}
+
+.case-box{background:#111a28;border:1.5px solid var(--line-strong);border-radius:10px;padding:9px 11px;font-size:13.8px;line-height:1.36}
+.outcome-box{border-radius:11px;padding:9px 11px;border:2px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.outcome-box.ok{background:var(--ok-bg);border-color:var(--ok-line)}
+.outcome-box.bad{background:var(--warn-bg);border-color:var(--warn-line)}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+
+/* TRAFFIC-LIGHT SCREEN ("Светофор" — 12 tasks) */
+.traffic-card{
+  border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:11px;
+  border:3.5px solid var(--line-strong);box-shadow:0 16px 38px rgba(0,0,0,.5);
+}
+.traffic-card.grade-5{background:linear-gradient(155deg,#104a33 0%,#0b2b1e 100%);border-color:#4ade80}
+.traffic-card.grade-4{background:linear-gradient(155deg,#133b60 0%,#0d2238 100%);border-color:#60a5fa}
+.traffic-card.grade-3{background:linear-gradient(155deg,#4f3612 0%,#2c1d09 100%);border-color:#fbbf24}
+.traffic-card.grade-2{background:linear-gradient(155deg,#591d1d 0%,#301010 100%);border-color:#f87171}
+
+.traffic-hero{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.traffic-grade{
+  font-size:clamp(44px,7vw,66px);font-weight:900;line-height:1;letter-spacing:-.02em;color:#fff;
+  text-shadow:0 3px 14px rgba(0,0,0,.35);
+}
+.traffic-score-sub{font-size:clamp(18px,2.4vw,24px);font-weight:800;color:rgba(255,255,255,.92)}
+.traffic-student{
+  font-size:clamp(20px,2.8vw,28px);font-weight:900;line-height:1.15;color:#fff;
+  text-transform:uppercase;letter-spacing:.02em;
+}
+.traffic-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.traffic-pill{
+  display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;
+  background:rgba(10,16,25,.65);border:1.5px solid rgba(255,255,255,.32);
+  color:#fff;font-size:13px;font-weight:800;white-space:nowrap;
+}
+.q-strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
+.q-pill{
+  display:flex;align-items:center;justify-content:center;gap:1px;padding:6px 2px;border-radius:9px;
+  font-size:12.2px;font-weight:800;border:1.5px solid rgba(255,255,255,.28);background:rgba(10,16,25,.55);color:#fff;
+}
+.q-pill.ok{background:rgba(34,197,94,.26);border-color:#86efac}
+.q-pill.bad{background:rgba(248,113,113,.28);border-color:#fca5a5}
+.traffic-action{
+  background:rgba(10,16,25,.58);border:1.5px dashed rgba(255,255,255,.45);border-radius:11px;
+  padding:8px 12px;font-size:13.4px;font-weight:700;color:#fff;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.check-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#fde68a;font-weight:800;letter-spacing:.05em}
+
+.review-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.review-card{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:5px}
+.review-card.ok{border-color:var(--ok-line)}
+.review-card.bad{border-color:var(--warn-line)}
+.oral-box{background:#142031;border:2px solid var(--line-strong);border-radius:12px;padding:11px 14px}
+details.cheat-details{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:10px 13px}
+details.cheat-details summary{cursor:pointer;font-weight:700;font-size:14.2px;color:#ffd285}
+.cheat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+
+.app,.spread,.splash,.stage-card,.side-card,.notebook-box,.term-item,.case-box,.outcome-box,.choice-btn,.review-card,.traffic-card,.oral-box,details.cheat-details{min-width:0;max-width:100%;overflow-wrap:break-word}
+.choice-btn>span:last-child{min-width:0;flex:1}
+.nav-row .badge{white-space:normal;text-align:center;line-height:1.25;max-width:100%}
+@media (max-width:920px){
+  .spread{grid-template-columns:minmax(0,1fr)}
+  .review-list,.cheat-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .app{padding:9px 10px 18px;gap:10px}
+  .topbar{padding:6px 10px;gap:6px;max-width:100%}
+  .brand{font-size:13.2px;gap:5px;min-width:0;max-width:100%}
+  .badge{font-size:11px;padding:2px 7px}
+  .progress-wrap{width:100%;justify-content:space-between;margin-left:0}
+  .progress-track{flex:1;max-width:165px}
+  .form-grid{grid-template-columns:minmax(0,1fr)}
+  .side-card{padding:11px 12px;gap:8px}
+  .choice-btn{padding:9px 10px;min-height:46px;font-size:13.6px;line-height:1.3}
+  .btn{width:100%;min-height:46px}
+  .btn.small-btn{width:auto;min-height:36px}
+  .nav-row{flex-direction:column-reverse;align-items:stretch}
+  .traffic-card{padding:13px 13px;gap:9px}
+  .traffic-pill{font-size:12px;padding:3px 8px;white-space:normal}
+  .q-strip{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+  .q-pill{font-size:11.5px;padding:5px 1px}
+  .pin{width:21px;height:21px;font-size:10.5px;border-width:1.5px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="badge accent">ОБЗР · 8–11 кл.</span>
+    <span>Первая помощь: кровотечения (урок 40 мин)</span>
+  </div>
+  <div class="progress-wrap">
+    <span class="step-label" id="stepLabel">Экран 1 из 18</span>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</header>
+
+<main class="app" id="app" aria-live="polite"></main>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_STATE = 'obzr_fa_bleeding_session_v1';
+
+  function hasResetFlag() {
+    try { return new URLSearchParams(window.location.search).get('reset') === '1'; } catch (e) { return false; }
+  }
+  function loadSession() {
+    try {
+      if (hasResetFlag()) { localStorage.removeItem(STORAGE_STATE); return null; }
+      const raw = localStorage.getItem(STORAGE_STATE);
+      if (!raw) return null;
+      const d = JSON.parse(raw);
+      return (d && typeof d === 'object' && d.started) ? d : null;
+    } catch (e) { return null; }
+  }
+  function saveSession() {
+    try {
+      localStorage.setItem(STORAGE_STATE, JSON.stringify({
+        variant: state.variant,
+        screen: state.screen,
+        studentName: state.studentName,
+        studentClass: state.studentClass,
+        started: state.started,
+        startedAt: state.startedAt,
+        finishedAt: state.finishedAt,
+        notesChecked: state.notesChecked,
+        answers: state.answers,
+        locked: state.locked
+      }));
+    } catch (e) {}
+  }
+
+  function initialVariant() {
+    try {
+      const p = new URLSearchParams(window.location.search).get('v');
+      if (p === '1') return 0;
+      if (p === '2') return 1;
+    } catch (e) {}
+    return Math.random() < 0.5 ? 0 : 1;
+  }
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function fmtDate(ts) { const d = new Date(ts); return `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}.${d.getFullYear()}`; }
+  function fmtTime(ts) { const d = new Date(ts); return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`; }
+  function fmtDuration(a, b) {
+    const sec = Math.max(0, Math.round((b - a) / 1000));
+    const min = Math.floor(sec / 60), rem = sec % 60;
+    return min === 0 ? `${rem} сек` : `${min} мин ${pad2(rem)} с`;
+  }
+  function escHtml(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function shortHash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return ((h >>> 0).toString(36).toUpperCase()).padStart(6, '0').slice(0, 6);
+  }
+
+  // Card 1: 3 types of external bleeding — pins strictly ON each panel wound
+  const BLEED_PINS = [
+    { id: 'arterial',  n: 1, x: 17, y: 55, name: 'Артериальное кровотечение', desc: 'Ярко-алая кровь, бьёт пульсирующей струёй (дугой) в такт пульсу. Смертельно опасная кровопотеря за минуты!' },
+    { id: 'venous',    n: 2, x: 50, y: 55, name: 'Венозное кровотечение', desc: 'Тёмно-вишнёвая кровь, вытекает ровным непрерывным потоком без пульсации. Базовая остановка — прямое давление и давящая повязка.' },
+    { id: 'capillary', n: 3, x: 83, y: 55, name: 'Капиллярное кровотечение', desc: 'Кровь сочится мелкими каплями по всей поверхности ссадины. Обычно останавливается прижатием салфетки и чистой повязкой.' }
+  ];
+
+  // Card 2: Direct pressure vs foreign object — pins strictly ON each technique
+  const BANDAGE_PINS = [
+    { id: 'direct',  n: 1, x: 25, y: 48, name: 'Прямое давление и давящая повязка', desc: 'По пособию Минздрава 2025: салфетки/бинт на рану + тугое бинтование с перекрутами. Промокший слой НЕ снимать — добавить повязку сверху; если пробивается — жгут!' },
+    { id: 'foreign', n: 2, x: 74, y: 48, name: 'Инородное тело в ране (Рисунок 22 Минздрава)', desc: 'Не извлекать и не давить на предмет! При сильном кровотечении на конечности — жгут выше раны; если жгут невозможен — обложить валиками из бинтов и туго забинтовать поверх валиков вокруг предмета.' }
+  ];
+
+  // Card 3: 6 anatomical zones on standing figure — pins strictly ON each limb zone (Minzdrav 2025, p. 42)
+  const ZONE_PINS = [
+    { id: 'upper_arm', n: 1, x: 44, y: 31, name: 'Плечо (ДОПУСТИМАЯ зона)', desc: 'Накладывать на 5–7 см выше раны (или выше локтевого сустава, если 5–7 см попадают на локоть). Если место раны скрыто одеждой — максимально близко к туловищу.' },
+    { id: 'elbow',     n: 2, x: 56, y: 40, name: 'Локтевой сустав (НЕ РЕКОМЕНДУЕТСЯ)', desc: 'На область сустава жгут накладывать нельзя! Если расчётное место (5–7 см выше раны) приходится на локоть — перенести жгут на 5–7 см выше сустава (на плечо №1).' },
+    { id: 'forearm',   n: 3, x: 43, y: 46, name: 'Предплечье (ДОПУСТИМО по Минздраву 2025)', desc: 'Пособие Минздрава РФ 2025 (с. 42): наложение жгута на предплечье возможно и эффективно — на 5–7 см выше раны, избегая локтевого сустава (№2).' },
+    { id: 'thigh',     n: 4, x: 47, y: 59, name: 'Бедро (ДОПУСТИМАЯ зона)', desc: 'На 5–7 см выше раны (или на 5–7 см выше колена №5, если рана у сустава). При скрытом месте ранения ноги — максимально близко к туловищу.' },
+    { id: 'knee',      n: 5, x: 53, y: 70, name: 'Коленный сустав (НЕ РЕКОМЕНДУЕТСЯ)', desc: 'На коленный сустав жгут не накладывают — необходимо сместить наложение на 5–7 см выше колена, на бедро (№4).' },
+    { id: 'shin',      n: 6, x: 47, y: 79, name: 'Голень (ДОПУСТИМО по Минздраву 2025)', desc: 'Пособие Минздрава РФ 2025 (с. 42): наложение жгута на голень возможно и эффективно — на 5–7 см выше раны, не заходя на коленный сустав (№5).' }
+  ];
+
+  // Card 4: CAT tourniquet (1-5) + Esmarch (6) + time note (7) — pins strictly ON parts
+  const TOUR_PINS = [
+    { id: 'strap',   n: 1, x: 24, y: 35, name: 'Стропа-липучка турникета', desc: 'Плотно обернуть ленту вокруг конечности через пряжку и закрепить липучкой. Некоторые турникеты по инструкции производителя допускается ставить на голую кожу.' },
+    { id: 'buckle',  n: 2, x: 39, y: 35, name: 'Пряжка-фиксатор', desc: 'Через неё протягивается лента перед затяжкой; свободный слабины перед вращением воротка быть не должно.' },
+    { id: 'windlass',n: 3, x: 54, y: 35, name: 'Вороток (стержень закрутки)', desc: 'Поворачивают до полной остановки кровотечения. Турникетный жгут удобнее эластичного для самопомощи.' },
+    { id: 'clip',    n: 4, x: 68, y: 35, name: 'Скоба (клипса) фиксации воротка', desc: 'Фиксирует натянутый вороток установленным производителем способом, чтобы он не раскрутился.' },
+    { id: 'timetab', n: 5, x: 80, y: 35, name: 'Лента для записи времени', desc: 'Место на турникете для указания точного времени наложения (часы и минуты). Сам жгут ничем не закрывать!' },
+    { id: 'esmarch', n: 6, x: 38, y: 72, name: 'Эластичный жгут Эсмарха', desc: 'Только поверх одежды/ткани! 1-й растянутый тур останавливает кровь, следующие перекрывают предыдущий наполовину (фиксирующие). На рану — давящую повязку.' },
+    { id: 'note',    n: 7, x: 76, y: 72, name: 'Записка со временем и карандаш', desc: 'Время под жгут или маркером на щеке/лбу. По Минздраву 2025: безопасный срок — до 2 часов независимо от погоды; при эвакуации >2 ч — попытка ослабления через 1–1,5 ч на 15 мин.' }
+  ];
+
+  // Card 5: Tourniquet error-finding scene (fa_06_tourniquet_error.jpg) — pins strictly ON each detail
+  const ERROR_PINS = [
+    { id: 'bare_hands', n: 1, x: 55, y: 28, name: 'Голые руки помогающего', desc: 'Нарушение безопасности: помощь оказывается без медицинских перчаток.' },
+    { id: 'elbow_skin', n: 2, x: 38, y: 55, name: 'Жгут Эсмарха на голой коже и на локтевом суставе', desc: 'Двойная ошибка: эластичный жгут нельзя ставить на голую кожу (нужна одежда/ткань) и на область сустава.' },
+    { id: 'wound_mark', n: 3, x: 64, y: 69, name: 'Условная рана на нижней трети предплечья', desc: 'Жгут ставится на 5–7 см выше раны (по Минздраву 2025 на предплечье допустимо и эффективно, избегая сустава).' },
+    { id: 'blank_note', n: 4, x: 20, y: 84, name: 'Пустой листок и карандаш в стороне', desc: 'Не зафиксировано точное время наложения жгута (записка под жгут или запись маркером на щеке/лбу).' },
+    { id: 'unused_gloves', n: 5, x: 84, y: 33, name: 'Нетронутые голубые перчатки в углу', desc: 'Перчатки есть рядом, но их не надели перед контактом с кровью.' }
+  ];
+
+  const Q_REF_PINS = {
+    q2: BLEED_PINS,
+    q3: BLEED_PINS,
+    q4: BANDAGE_PINS,
+    q5: BANDAGE_PINS,
+    q6: BANDAGE_PINS,
+    q8: ZONE_PINS,
+    q9: ZONE_PINS,
+    q10: TOUR_PINS,
+    q11: TOUR_PINS,
+    q12: ERROR_PINS
+  };
+
+  // Full 40-min lesson notebook: 4 blocks, 22 detailed items (~2 full handwritten pages, strictly aligned to Minzdrav 2025 textbook)
+  const BLOCKS = [
+    {
+      id: 1, title: 'Блок 1 · Безопасность, обзорный осмотр и виды кровотечений (Минздрав 2025)', est: '~6 мин изучения и записи',
+      img: 'img/fa_02_bleeding_types.jpg', mode: 'explore_bleed',
+      captionLeft: 'Кликните по цифрам 1–3 на схеме, затем полностью запишите Блок 1 в тетрадь',
+      captionRight: 'В тетрадь · 5 полных пунктов (~0,5 стр.)',
+      terms: [
+        ['1. Безопасность и обзорный осмотр (с. 38, 45)', 'сначала обеспечить безопасные условия и надеть медицинские перчатки (или попросить пострадавшего выполнить самопомощь — прижать рану своей рукой). Затем за несколько секунд провести обзорный осмотр с головы до ног: пропитанная кровью одежда, лужа крови на земле, видимая интенсивно кровоточащая рана.'],
+        ['2. Вызов скорой (112 / 103, с. 34–35)', 'единый номер 112 (или 103). Сообщить диспетчеру: место происшествия и что произошло, число пострадавших, повреждения и тяжесть состояния, какая помощь оказывается. Телефонную трубку отключать ПОСЛЕДНИМ — после подтверждения диспетчера, что вызов принят.'],
+        ['3. Виды наружных кровотечений (с. 37–38)', '1) артериальное (№1) — алая пульсирующая струя, быстрая лужа крови (смертельно за минуты); 2) венозное (№2) — тёмно-вишнёвая кровь «ручьём»; 3) капиллярное (№3) — при ссадинах/порезах; 4) смешанное — при отрыве конечности. На практике ориентируются прежде всего на ИНТЕНСИВНОСТЬ кровотечения!'],
+        ['4. Признаки кровопотери (с. 36)', 'резкая общая слабость, чувство жажды, головокружение, мелькание «мушек» перед глазами, обморок (чаще при попытке встать), бледная влажная и холодная кожа, учащённое сердцебиение, частое дыхание. Признаки возможны и при уже остановленном или скрытом кровотечении!'],
+        ['5. Три способа остановки (Приказ № 220н и пособие 2025, с. 39)', '1) прямое давление на рану, 2) наложение давящей повязки, 3) наложение кровоостанавливающего жгута — применяются отдельно или в комбинации (взаимопомощь и самопомощь). Не рекомендуется применять женские гигиенические средства для остановки кровотечений при травмах.']
+      ]
+    },
+    {
+      id: 2, title: 'Блок 2 · Прямое давление, давящая повязка и инородное тело (Рис. 22)', est: '~6 мин изучения и записи',
+      img: 'img/fa_03_pressure_foreign.jpg', mode: 'explore_bandage',
+      captionLeft: 'Кликните по цифрам 1–2 на карточке, затем запишите все правила Блока 2 в тетрадь',
+      captionRight: 'В тетрадь · 6 полных пунктов (~0,5 стр.)',
+      terms: [
+        ['1. Прямое давление на рану (№1, с. 39–40)', 'наиболее простой способ: закрыть рану салфетками, бинтом или тканью и прижать рукой в перчатках с силой, достаточной для остановки крови. При отсутствии средств допустимо давить рукой в перчатках либо рекомендовать пострадавшему прижать рану самостоятельно.'],
+        ['2. Наложение давящей повязки (№1, с. 40)', 'на рану кладут стерильные салфетки, вскрытый бинт или свёрнутую ткань; второй бинт с усилием и периодическими перекрутами оборачивают вокруг раненой части тела и завязывают свободный конец.'],
+        ['3. Если повязка пропитывается кровью (с. 40)', 'первую повязку НЕ снимать! При незначительном пропитывании наложить ПОВЕРХ неё ещё одну давящую повязку. Если повязка быстро пропитывается кровью или вторая повязка сверху не остановила кровотечение — необходимо наложить кровоостанавливающий жгут!'],
+        ['4. Инородное тело в ране — два сценария (№2, с. 41, Рис. 22)', 'извлекать осколок и давить на него запрещено! Без сильного кровотечения — оставить предмет и ограничить подвижность. При ИНТЕНСИВНОМ кровотечении на конечности — наложить жгут выше раны (между раной и сердцем). Если жгут невозможен — обложить предмет несколькими бинтами (валиками) и наложить давящую повязку ПОВЕРХ валиков без давления на предмет!'],
+        ['5. Открытый перелом с отломками костей (с. 41)', 'вправлять отломки и давить на них нельзя (риск дополнительного травмирования). При интенсивном кровотечении на конечности — жгут выше раны; при невозможности жгута — фиксация валиками вокруг раны и повязка без давления на кость.'],
+        ['6. Запрет ваты, спирта внутрь раны и гигиенических прокладок', 'нельзя класть распушённую вату в открытую рану (волокна прилипают к сгустку) и заливать спиртовой йод/зелёнку ВНУТРЬ раны (химический ожог живых тканей); женские гигиенические средства для остановки травматического кровотечения также не рекомендуются (с. 39).']
+      ]
+    },
+    {
+      id: 3, title: 'Блок 3 · Правила и зоны наложения жгута по пособию Минздрава 2025', est: '~5 мин изучения и записи',
+      img: 'img/fa_04_tourniquet_zones.jpg', mode: 'explore_zones',
+      captionLeft: 'Кликните по каждой цифре 1–6 прямо на силуэте, затем перепишите правила Блока 3',
+      captionRight: 'В тетрадь · 5 полных пунктов (~0,5 стр.)',
+      terms: [
+        ['1. Показания и запрет «ниже раны» (с. 41–42)', 'жгут накладывают только при сильном кровотечении из конечностей, если прямое давление и повязка невозможны/неэффективны, а также при отрыве конечности. НЕЛЬЗЯ накладывать жгут ниже раны для остановки венозного кровотечения!'],
+        ['2. Точные зоны наложения (№1, №3, №4, №6, с. 42)', 'строго ВЫШЕ раны (между раной и сердцем) на 5–7 см. По пособию Минздрава РФ 2025: наложение жгута на ГОЛЕНЬ (№6) и ПРЕДПЛЕЧЬЕ (№3) ТАКЖЕ ВОЗМОЖНО И ЭФФЕКТИВНО! Если место ранения скрыто одеждой — максимально близко к туловищу; при отрыве — на 5–7 см выше зоны отрыва.'],
+        ['3. Запрет на суставы (№2 и №5, с. 42)', 'не рекомендуется накладывать жгут на область локтевого (№2) и коленного (№5) суставов. Если планируемые 5–7 см выше раны приходятся на сустав — перенести жгут на 5–7 см ВЫШЕ сустава (на плечо №1 или бедро №4).'],
+        ['4. Подкладка и исключение для турникетов (с. 42)', 'эластичный жгут нельзя накладывать на обнажённую кожу — только поверх одежды или тканевой/бинтовой прокладки (проверив карманы на ключи/телефон). Однако некоторые жгуты-турникеты по инструкции производителя рекомендуется накладывать на голое тело.'],
+        ['5. Контроль натяжения и узловые зоны', 'при правильной затяжке кровотечение полностью прекращается, кожа бледнеет; если конечность посинела, отекла и кровь пошла сильнее — жгут затянут СЛИШКОМ СЛАБО (пережаты только вены) → срочно усилить затяжку! В узловых зонах (шея, пах, подмышка) жгут невозможен — только плотное прямое давление.']
+      ]
+    },
+    {
+      id: 4, title: 'Блок 4 · Эсмарх, турникет, закрутка, лимит 2 часа и ослабление (Минздрав 2025)', est: '~6 мин изучения и записи',
+      img: 'img/fa_05_tourniquet_parts.jpg', mode: 'explore_tour',
+      captionLeft: 'Кликните по каждой цифре 1–7 на схеме турникета, Эсмарха и записки, затем запишите Блок 4',
+      captionRight: 'В тетрадь · 6 полных пунктов (~0,5 стр.)',
+      terms: [
+        ['1. Жгут-турникет (№1–5, с. 44)', '5 частей: стропа-липучка (№1), пряжка (№2), вороток (№3), скоба-фиксатор (№4), лента времени (№5). Порядок: плотно обернуть ленту через пряжку на липучку → крутить вороток до остановки крови → зафиксировать вороток. Турникеты лучше подходят для самопомощи, чем эластичные ленты.'],
+        ['2. Эластичный жгут Эсмарха (№6, с. 42–43)', 'завести за конечность поверх одежды/ткани, растянуть и обернуть: кровотечение останавливает ПЕРВЫЙ растянутый тур (минимально достаточное давление); последующие туры перекрывают предыдущий примерно наполовину (фиксирующие). Если 1-й тур не остановил — усилить следующим.'],
+        ['3. После наложения жгута — 3 обязательных шага (с. 43)', '1) на саму рану наложить давящую повязку, но САМ ЖГУТ не закрывать повязкой или одеждой (всегда на виду!); 2) указать точное время маркером на щеке/лбу или в записке №7 под жгут (или на ленте №5); 3) конечность иммобилизировать (обездвижить) и термоизолировать (укутать).'],
+        ['4. Импровизированный жгут / закрутка (с. 45)', 'тесьма, платок, галстук и т.п. + прочный прут-вороток (после остановки крови прут прибинтовать к конечности). Пособие Минздрава 2025: НЕ рекомендуется использовать табельный или импровизированный жгут шириной МЕНЕЕ 2,5 см (тонкие шнуры и проволока режут ткани!).'],
+        ['5. Предельный срок — 2 часа независимо от погоды (с. 43)', 'пособие Минздрава РФ 2025: относительно безопасный срок наложения жгута составляет 2 ЧАСА независимо от температуры окружающей среды! Снятие жгута, находящегося на конечности БОЛЕЕ 2 часов, вне медицинской организации НЕ рекомендуется!'],
+        ['6. Ослабление при задержке эвакуации >2 часов (с. 43–44)', 'если эвакуация очевидно задерживается >2 ч, можно выполнить попытку ослабления через 1–1,5 часа: а) выполнить прямое давление на рану → б) ослабить жгут на 15 минут → в) повторно наложить жгут и далее НЕ снимать до передачи медикам. Если кровь возобновилась — немедленно затянуть жгут!']
+      ]
+    }
+  ];
+
+  // 12 HARD, clinically verified tasks (3 per block), mirrored V1 / V2
+  const QUESTIONS = [
+    {
+      id: 'q1', block: 1, num: 1, kind: 'hotspot', img: 'img/fa_02_bleeding_types.jpg', pinsKey: 'bleed',
+      title: 'Задание 1 · Карточка видов кровотечений',
+      v: [
+        {
+          caseText: 'Кликните по цифре на карточке: при каком из трёх видов кровотечения смертельно опасная кровопотеря развивается быстрее всего из-за высокого давления и пульсирующей подачи от сердца?',
+          correctPin: 'arterial',
+          explain: 'Точка №1 — артериальное кровотечение: ярко-алая кровь под высоким давлением бьёт пульсирующей дугой, счёт идёт на минуты.'
+        },
+        {
+          caseText: 'Кликните по цифре на карточке: какой вид кровотечения даёт тёмно-вишнёвый, ровный, НЕ пульсирующий поток и в большинстве случаев останавливается прямым давлением и давящей повязкой без жгута?',
+          correctPin: 'venous',
+          explain: 'Точка №2 — венозное кровотечение: тёмная кровь течёт равномерно; базовый способ остановки — прямое давление и тугая давящая повязка.'
+        }
+      ]
+    },
+    {
+      id: 'q2', block: 1, num: 2, kind: 'choice', img: 'img/fa_02_bleeding_types.jpg',
+      title: 'Задание 2 · Первый шаг по Приказу № 220н',
+      v: [
+        {
+          caseText: 'После пореза предплечья о стекло тёмно-вишнёвая кровь течёт ровной струёй без пульсации (карточка №2). С чего правильно начать помощь по действующему Порядку Минздрава № 220н?',
+          opts: [
+            { id: 'ok', text: 'Убедиться в безопасности, надеть перчатки и немедленно выполнить прямое давление на рану через стерильную салфетку/чистую ткань, затем закрепить тугой давящей повязкой.' },
+            { id: 'tour', text: 'Не тратить время на повязку: сразу наложить кровоостанавливающий жгут выше локтя, а после этого промыть рану перекисью и забинтовать.' },
+            { id: 'below', text: 'Поскольку венозная кровь движется к сердцу, сначала наложить жгут НИЖЕ раны (ближе к кисти), и только затем прикладывать салфетку.' },
+            { id: 'artery', text: 'Выполнить пальцевое прижатие магистральной артерии на 5 минут, не касаясь самой раны, а давящую повязку наложить только в конце.' }
+          ]
+        },
+        {
+          caseText: 'На улице у прохожего сильное кровотечение из плеча, но у очевидца нет аптечки и медицинских перчаток — с собой только чистый платок и чистый полиэтиленовый пакет. Как действовать правильно?',
+          opts: [
+            { id: 'ok', text: 'Оценить безопасность, защитить свои руки чистым пакетом (или попросить пострадавшего в сознании прижать рану своей рукой) и немедленно выполнить прямое давление через ткань до помощи.' },
+            { id: 'wait', text: 'Не прикасаться к пострадавшему до приезда скорой 103, так как оказывать помощь без стерильных перчаток из аптечки прямо запрещено правилами.' },
+            { id: 'wash', text: 'Сначала обильно промыть рану бутилированной водой или антисептиком со спиртом, и только после этого прижимать рану платком.' },
+            { id: 'bare', text: 'Отказаться от любых прокладок и сжать края раны голыми ладонями, поскольку через кожу рук инфекции не передаются.' }
+          ]
+        }
+      ],
+      explain: 'По Приказу Минздрава № 220н универсальный первый шаг после оценки безопасности и защиты рук (перчатки/пакет) — прямое давление на рану и затем давящая повязка.'
+    },
+    {
+      id: 'q3', block: 1, num: 3, kind: 'choice', img: 'img/fa_02_bleeding_types.jpg',
+      title: 'Задание 3 · Признаки шока и вызов 112',
+      v: [
+        {
+          caseText: 'Пострадавший после сильной кровопотери бледный, покрыт холодным липким потом, пульс частый и слабый; он в сознании и умоляет дать ему попить воды. Как поступить правильно?',
+          opts: [
+            { id: 'ok', text: 'Это признаки нарастающего геморрагического шока: поить водой НЕЛЬЗЯ (опасность рвоты/аспирации и противопоказание перед экстренной операцией) — можно лишь смочить губы, укрыть от холода и срочно ждать 103/112.' },
+            { id: 'water', text: 'Нужно срочно дать выпить 0,5–1 л тёплой воды или сладкого чая, чтобы мгновенно восполнить объём потерянной крови до приезда скорой.' },
+            { id: 'walk', text: 'Если он в сознании и просит пить, опасности шока нет — нужно помочь ему встать и пройтись до ближайшей аптеки.' },
+            { id: 'meds', text: 'Дать пострадавшему две таблетки сильного обезболивающего из личной сумки и положить трубку сразу после того, как назвали улицу диспетчеру 112.' }
+          ]
+        },
+        {
+          caseText: 'Вы вызываете скорую помощь по номеру 112 к пострадавшему с артериальным кровотечением (№1). Какое правило разговора с диспетчером и оценки состояния является точным?',
+          opts: [
+            { id: 'ok', text: 'Чётко назвать точный адрес/ориентир, число пострадавших, состояние (сознание/дыхание), характер кровотечения и что уже сделано; трубку класть строго ПОСЛЕДНИМ (после диспетчера).' },
+            { id: 'fast', text: 'Чтобы не терять секунды, быстро выкрикнуть улицу и слово «кровотечение» и сразу сбросить вызов, не дожидаясь уточняющих вопросов диспетчера.' },
+            { id: 'after', text: 'Звонить в 112 разрешено только после полной остановки кровотечения и наложения повязки, даже если рядом есть второй свободный очевидец.' },
+            { id: 'age', text: 'Главное — продиктовать паспортные данные и номер полиса ОМС пострадавшего; без них бригада скорой помощи не выедет на вызов.' }
+          ]
+        }
+      ],
+      explain: 'Бледность, холодный пот, частый слабый пульс и жажда — признаки шока (поить нельзя!). При звонке в 112 сообщают адрес, число пострадавших, состояние и помощь, а трубку кладут последним.'
+    },
+    {
+      id: 'q4', block: 2, num: 4, kind: 'choice', img: 'img/fa_03_pressure_foreign.jpg',
+      title: 'Задание 4 · Промокшая давящая повязка',
+      v: [
+        {
+          caseText: 'Вы наложили тугую давящую повязку на рану предплечья (карточка №1), но через 3 минуты бинт пропитался кровью насквозь. Какое действие является единственно правильным?',
+          opts: [
+            { id: 'ok', text: 'Не снимая первый промокший слой (чтобы не сорвать образующийся тромб), положить поверх дополнительный плотный валик/салфетки и туго прибинтовать; если кровь пробивается снова — накладывать жгут выше.' },
+            { id: 'swap', text: 'Аккуратно срезать промокший бинт, промокнуть рану насухо новой стерильной салфеткой и наложить свежую повязку чуть слабее для оттока.' },
+            { id: 'iodine', text: 'Размотать верхние туры, залить рану йодом или спиртовым раствором вглубь для прижигания сосуда и вернуть бинт на место.' },
+            { id: 'raise', text: 'Полностью снять давящую повязку и просто удерживать руку пострадавшего высоко вверх 10 минут без бинта.' }
+          ]
+        },
+        {
+          caseText: 'При наложении повязки на кровоточащую рану голени ученик приложил один тонкий слой марли и обмотал бинт свободно, «чтобы нога не немела». Почему такая повязка не остановит венозное кровотечение?',
+          opts: [
+            { id: 'ok', text: 'Давящая повязка останавливает кровь плотным прижатием сосуда (толстая сложенная подушечка + тугие туры); тонкий рыхлый слой лишь впитывает кровь, не создавая давления.' },
+            { id: 'vacuum', text: 'Один слой марли не обеспечивает полную герметичность от воздуха, а при доступе кислорода венозная кровь не сворачивается.' },
+            { id: 'cotton', text: 'Прямо на открытую рану сначала нужно укладывать распушённую вату, иначе марля не способна удержать тромб.' },
+            { id: 'onlytour', text: 'Давящая повязка вообще не применяется на ногах — при любых кровотечениях ниже колена по Приказу № 220н разрешён только жгут.' }
+          ]
+        }
+      ],
+      explain: 'Промокшую повязку никогда не снимают — новые плотные слои накладывают прямо поверх, чтобы не сорвать тромб. Работает именно плотная подушечка + тугое прижатие.'
+    },
+    {
+      id: 'q5', block: 2, num: 5, kind: 'choice', img: 'img/fa_03_pressure_foreign.jpg',
+      title: 'Задание 5 · Инородное тело и открытый перелом (Минздрав 2025)',
+      v: [
+        {
+          caseText: 'Из предплечья пострадавшего торчит крупный осколок стекла (карточка №2, Рис. 22). Какой алгоритм действий при таком ранении соответствует пособию Минздрава РФ 2025 года?',
+          opts: [
+            { id: 'ok', text: 'Осколок не извлекать и не давить на него! При интенсивном кровотечении на конечности — наложить жгут выше раны; если жгут невозможен — обложить осколок валиками из бинтов и наложить давящую повязку поверх валиков вокруг предмета.' },
+            { id: 'pull', text: 'Осколок допустимо аккуратно вытянуть строго по прямой оси в перчатках, если он вошёл не глубже 2 см, после чего сразу выполнить прямое давление на рану.' },
+            { id: 'press', text: 'Извлекать осколок нельзя, но нужно сильно надавить ладонью прямо сверху на его торец через сложенный бинт, чтобы плотнее прижать сосуд.' },
+            { id: 'under', text: 'Сначала забинтовать рану туго под валиками, а валики просто придерживать руками сверху без внешнего бинта, так как жгут при инородном теле запрещён.' }
+          ]
+        },
+        {
+          caseText: 'После падения с велосипеда у подростка открытый перелом костей голени — из раны виден край кости и идёт сильное кровотечение. Как действовать по пособию Минздрава РФ 2025 года?',
+          opts: [
+            { id: 'ok', text: 'Отломки не вправлять и не давить на них: при интенсивном кровотечении на конечности наложить жгут на 5–7 см выше раны (при невозможности жгута — обложить рану валиками из бинтов и наложить повязку поверх валиков без давления на кость).' },
+            { id: 'push', text: 'Стерильной салфеткой осторожно вправить выступающий край кости обратно в рану и сразу наложить стандартную тугую давящую повязку.' },
+            { id: 'direct', text: 'Выполнить стандартное сильное прямое давление ладонью прямо поверх выступающего отломка, так как остановка крови всегда важнее перелома.' },
+            { id: 'splint', text: 'Сначала привязать жёсткую шину прямо поверх открытой раны без повязки, и лишь затем оценивать кровотечение.' }
+          ]
+        }
+      ],
+      explain: 'По пособию Минздрава 2025 (с. 41, Рис. 22): инородное тело/отломки не извлекать и не давить на них. При сильном кровотечении на конечности — жгут выше раны; если жгут невозможен — обложить валиками и туго забинтовать поверх валиков вокруг предмета.'
+    },
+    {
+      id: 'q6', block: 2, num: 6, kind: 'choice', img: 'img/fa_03_pressure_foreign.jpg',
+      title: 'Задание 6 · Что нельзя класть в рану (пособие Минздрава 2025)',
+      v: [
+        {
+          caseText: 'Перед наложением повязки №1 на глубокий порез голени очевидец предлагает залить внутрь раны 5% спиртовой йод, положить прямо на рану распушённую вату или женскую гигиеническую прокладку. Почему всё это неверно?',
+          opts: [
+            { id: 'ok', text: 'Спиртовой йод вызывает химический ожог живых тканей внутри раны, волокна ваты прилипают к сгустку и вызывают нагноение, а женские гигиенические средства пособие Минздрава 2025 прямо не рекомендует для остановки травматических кровотечений.' },
+            { id: 'blood', text: 'Йод мгновенно растворяет тромбоциты, а гигиенические прокладки — наоборот, рекомендованный Минздравом стандарт замены стерильного бинта.' },
+            { id: 'okiod', text: 'Запрещены только вата и прокладки, а залить спиртовой раствор йода или зелёнки прямо вглубь глубокого пореза полезно — это полностью стерилизует рану.' },
+            { id: 'okcot', text: 'Запрещён только йод, а кусок чистой ваты прямо на открытую рану лучше марлевой салфетки, так как быстрее впитывает кровь.' }
+          ]
+        },
+        {
+          caseText: 'Какой перевязочный материал правильно положить непосредственно на открытую кровоточащую рану (№1) перед тугим бинтованием с перекрутами по пособию Минздрава 2025?',
+          opts: [
+            { id: 'ok', text: 'Стерильные марлевые салфетки, вскрытый бинт или чистую свёрнутую ткань без ворса, затем второй бинт с усилием и периодическими перекрутами вокруг конечности (завязав конец).' },
+            { id: 'wool', text: 'Слой распушённой медицинской ваты прямо на рану, сверху женскую гигиеническую прокладку и свободный один тур бинта.' },
+            { id: 'tape', text: 'Заклеить глубокую рану внахлёст обычным канцелярским скотчем без салфетки; бинтовать поверх не требуется.' },
+            { id: 'cream', text: 'Густо намазать саму открытую рану жирной мазью, накрыть одним слоем марли и забинтовать максимально свободно без перекрутов.' }
+          ]
+        }
+      ],
+      explain: 'На рану кладут стерильные салфетки / вскрытый бинт / свёрнутую ткань (не вату и не женские гигиенические средства!), затем туго бинтуют с перекрутами; спиртовой йод внутрь раны не льют.'
+    },
+    {
+      id: 'q7', block: 3, num: 7, kind: 'hotspot', img: 'img/fa_04_tourniquet_zones.jpg', pinsKey: 'zones',
+      title: 'Задание 7 · Выбор зоны жгута при ране у сустава (Минздрав 2025)',
+      v: [
+        {
+          caseText: 'Интенсивное артериальное кровотечение из раны прямо под ЛОКТЕВЫМ СУСТАВОМ: отступ 5–7 см выше раны попадает прямо на локоть (№2). Кликните по цифре зоны на схеме, куда по пособию Минздрава 2025 нужно перенести жгут:',
+          correctPin: 'upper_arm',
+          explain: 'Точка №1 — плечо (на 5–7 см выше локтевого сустава): по пособию Минздрава 2025 (с. 42) на область локтевого сустава (№2) жгут накладывать не рекомендуется, поэтому его переносят на 5–7 см выше сустава.'
+        },
+        {
+          caseText: 'Сильное артериальное кровотечение из раны у нижней границы КОЛЕННОГО СУСТАВА: 5–7 см выше раны приходятся прямо на колено (№5). Кликните по цифре зоны на схеме, куда по пособию Минздрава 2025 нужно наложить жгут:',
+          correctPin: 'thigh',
+          explain: 'Точка №4 — бедро (на 5–7 см выше коленного сустава): по пособию Минздрава 2025 (с. 42) на область коленного сустава (№5) жгут не накладывают, смещая его на 5–7 см выше сустава.'
+        }
+      ]
+    },
+    {
+      id: 'q8', block: 3, num: 8, kind: 'choice', img: 'img/fa_04_tourniquet_zones.jpg',
+      title: 'Задание 8 · Предплечье/голень (Минздрав 2025) и «синяя рука»',
+      v: [
+        {
+          caseText: 'Через минуту после наложения жгута на плечо (№1) рука ниже жгута стала багрово-синей, отекла, а кровотечение из раны даже усилилось. В чём точная причина и что делать немедленно?',
+          opts: [
+            { id: 'ok', text: 'Жгут затянут СЛИШКОМ СЛАБО: он пережал только поверхностные вены (отток перекрыт), а глубокая артерия продолжает качать кровь; нужно срочно усилить затяжку жгута/воротка до полной остановки крови.' },
+            { id: 'tight', text: 'Жгут перетянут СЛИШКОМ СИЛЬНО и сдавил нерв — нужно слегка ослабить натяжение на четверть оборота, пока рука не порозовеет.' },
+            { id: 'norm', text: 'Это штатный признак правильного жгута: синий оттенок и усиление вытекания означают, что из сосудов выходит остаточная венозная кровь.' },
+            { id: 'elbow', text: 'Ошибка в выборе зоны: при ране предплечья жгут нужно переставить с плеча №1 прямо на локтевой сустав №2.' }
+          ]
+        },
+        {
+          caseText: 'Как актуальное учебное пособие Минздрава РФ 2025 года (с. 42) определяет правила выбора места наложения жгута на схеме №1–6?',
+          opts: [
+            { id: 'ok', text: 'Жгут ставят на 5–7 см выше раны — наложение на голень (№6) и предплечье (№3) ТАКЖЕ возможно и эффективно; нельзя ставить только на суставы (№2, №5), а если место раны скрыто одеждой — максимально близко к туловищу.' },
+            { id: 'only14', text: 'На предплечье (№3) и голень (№6) жгут ставить категорически запрещено, а при венозном кровотечении его всегда накладывают на 5–7 см ниже раны.' },
+            { id: 'joints', text: 'Оптимальное место — прямо поверх локтевого (№2) или коленного (№5) сустава, так как там кости шире и ближе к коже.' },
+            { id: 'lower', text: 'При неизвестном месте ранения под зимней одеждой жгут сначала накладывают на нижнюю треть голени №6 или предплечья №3 и лишь потом ищут рану.' }
+          ]
+        }
+      ],
+      explain: 'Пособие Минздрава 2025 (с. 42): на 5–7 см выше раны, голень и предплечье допустимы и эффективны, суставы запрещены; при скрытой ране — максимально близко к туловищу. Посинение и усиление крови = слабый жгут (дотянуть!).'
+    },
+    {
+      id: 'q9', block: 3, num: 9, kind: 'choice', img: 'img/fa_04_tourniquet_zones.jpg',
+      title: 'Задание 9 · Одежда под жгут, карманы и узловые зоны',
+      v: [
+        {
+          caseText: 'Глубокая рана с сильным кровотечением находится в паховой складке или подмышке — наложить обычный круговой жгут выше раны (как на №1 или №4) невозможно. Как остановить кровотечение?',
+          opts: [
+            { id: 'ok', text: 'Немедленно выполнить максимально сильное прямое давление на рану (при навыке — тугую тампонаду полости раны бинтом/салфеткой) и удерживать плотное давление руками до прибытия медиков.' },
+            { id: 'lower', text: 'Наложить жгут на 5–7 см НИЖЕ раны (на бедро №4 или плечо №1), чтобы создать обратное давление в сосуде.' },
+            { id: 'waist', text: 'Туго перетянуть жгутом Эсмарха поясницу или грудную клетку пострадавшего выше зоны ранения.' },
+            { id: 'cold', text: 'В узловых зонах любая повязка бесполезна — нужно просто приложить лёд рядом с раной и ждать скорую без давления.' }
+          ]
+        },
+        {
+          caseText: 'Что пособие Минздрава РФ 2025 года (с. 42) говорит про одежду/прокладку под жгут и проверку места наложения на бедре (№4)?',
+          opts: [
+            { id: 'ok', text: 'Эластичный жгут на голую кожу ставить нельзя — только поверх одежды/тканевой прокладки (проверив, что в карманах нет ключей/телефона); но отдельные модели жгутов-турникетов по инструкции производителя рекомендуется ставить на голое тело.' },
+            { id: 'allbare', text: 'Любой жгут — и Эсмарха, и турникет, и подручную закрутку — нужно накладывать исключительно на обнажённую кожу, полностью срезав одежду.' },
+            { id: 'jointok', text: 'При наличии зимней куртки допускается накладывать жгут прямо на локтевой сустав №2 или коленный сустав №5 поверх карманов.' },
+            { id: 'warm', text: 'Подкладка из ткани нужна только зимой при отрицательной температуре, чтобы продлить срок жгута с 30 минут до 2 часов.' }
+          ]
+        }
+      ],
+      explain: 'В узловых зонах (шея, пах, подмышка) — только плотное прямое давление/тампонада. Эластичный жгут — только поверх одежды/ткани (проверив карманы!), а некоторые турникеты по инструкции допустимо ставить на голую кожу.'
+    },
+    {
+      id: 'q10', block: 4, num: 10, kind: 'choice', img: 'img/fa_05_tourniquet_parts.jpg',
+      title: 'Задание 10 · Турникет, Эсмарх и импровизированная закрутка',
+      v: [
+        {
+          caseText: 'Посмотрите на схему турникета (№1–5) и жгута Эсмарха (№6). Какое утверждение о технике наложения и действиях ПОСЛЕ остановки крови точно соответствует пособию Минздрава 2025 (с. 42–44)?',
+          opts: [
+            { id: 'ok', text: 'В Эсмархе №6 кровь останавливает 1-й растянутый тур, следующие перекрывают его наполовину; после жгута на саму рану кладут давящую повязку, но САМ ЖГУТ не закрывают одеждой/бинтом, а конечность обездвиживают и укутывают.' },
+            { id: 'cover', text: 'После остановки крови сам жгут обязательно плотно обматывают сверху бинтом и прячут под куртку, чтобы не травмировать психику пострадавшего.' },
+            { id: 'last', text: 'В жгуте Эсмарха №6 первый тур накладывают свободно, а максимальное натяжение делают только последним туром; повязку на рану не накладывают.' },
+            { id: 'self', text: 'Эластичный жгут Эсмарха №6 лучше подходит для самопомощи, чем жгут-турникет №1–5, и не требует фиксации времени.' }
+          ]
+        },
+        {
+          caseText: 'В походе штатного турникета (№1–5) и Эсмарха (№6) нет — нужно сделать импровизированный жгут-закрутку (с. 45 пособия Минздрава 2025). Какое правило по ширине и фиксации является верным?',
+          opts: [
+            { id: 'ok', text: 'Использовать тесьму/платок/галстук шириной НЕ МЕНЕЕ 2,5 см (лучше шире) + петля с прочным прутом-воротком; после остановки крови прут обязательно прибинтовать к конечности и записать точное время.' },
+            { id: 'cord', text: 'Лучше тонкий паракордовый шнур 4 мм или провод: благодаря узкой площади он быстрее пережимает артерию, а прут после закручивания вынимают.' },
+            { id: 'forbidden', text: 'Импровизированные жгуты из подручных средств в пособии Минздрава 2025 полностью запрещены даже при угрожающем жизни кровотечении.' },
+            { id: 'notime', text: 'Для подручной закрутки фиксировать время в записке №7 не нужно, так как она не перекрывает кровоток полностью.' }
+          ]
+        }
+      ],
+      explain: 'По пособию Минздрава 2025: 1-й тур Эсмарха останавливает кровь, на рану — давящую повязку, сам жгут на виду, конечность иммобилизировать и укутать. Для закрутки нельзя использовать жгут шириной менее 2,5 см, прут прибинтовывают.'
+    },
+    {
+      id: 'q11', block: 4, num: 11, kind: 'choice', img: 'img/fa_05_tourniquet_parts.jpg',
+      title: 'Задание 11 · Срок 2 часа и ослабление жгута (Минздрав 2025)',
+      v: [
+        {
+          caseText: 'По актуальному пособию Минздрава РФ 2025 года (с. 43–44) жгут наложили в 14:10 и записали время в записку №7 (или на щеке/лбу). Каков относительно безопасный срок и что делать при задержке эвакуации БОЛЕЕ 2 часов?',
+          opts: [
+            { id: 'ok', text: 'Безопасный срок — 2 ЧАСА независимо от температуры (до 16:10). Если эвакуация очевидно >2 ч, через 1–1,5 ч можно выполнить прямое давление на рану, ослабить жгут на 15 мин, затем повторно затянуть и не снимать до медиков (если кровь пошла — затянуть сразу!).' },
+            { id: 'cold30', text: 'Зимой жгут снимают строго через 30 минут, а если прошло больше 2 часов — его обязаны немедленно и полностью снять на месте до приезда скорой.' },
+            { id: 'remove3', text: 'Жгут можно держать до 4 часов при любой температуре, а снимать и накладывать заново каждые 20 минут без прямого давления на рану.' },
+            { id: 'winter90', text: 'На морозе допустимый срок увеличивается до 3 часов, а в жару сокращается до 45 минут; после 2 часов жгут всегда снимают самостоятельно.' }
+          ]
+        },
+        {
+          caseText: 'Прошло 2 часа 25 минут с момента наложения жгута (время отмечено на ленте №5 / записке №7), пострадавший всё ещё вне больницы. Как действовать по пособию Минздрава РФ 2025 года (с. 43)?',
+          opts: [
+            { id: 'ok', text: 'Снятие жгута, находящегося на конечности БОЛЕЕ 2 часов, вне медицинской организации НЕ рекомендуется (риск тяжёлого токсического поражения после восстановления кровотока) — оставить жгут на виду и экстренно передать пострадавшего врачам.' },
+            { id: 'drop', text: 'Срочно полностью снять жгут на месте, размять конечность и оставить без повязки, чтобы спасти руку от некроза до приезда скорой.' },
+            { id: 'loosen30', text: 'Ослабить жгут на 30 минут без прижатия раны, даже если прошло уже более 2 часов, и затем наложить ниже раны.' },
+            { id: 'hide', text: 'Стереть старое время с ленты №5 и написать новое, чтобы в больнице не торопились снимать жгут.' }
+          ]
+        }
+      ],
+      explain: 'Пособие Минздрава 2025 (с. 43–44): безопасный срок жгута — 2 часа независимо от температуры! Снимать жгут после >2 часов вне больницы не рекомендуется. При очевидной задержке >2 ч допускается попытка ослабления через 1–1,5 ч на 15 мин с прямым давлением на рану.'
+    },
+    {
+      id: 'q12', block: 4, num: 12, kind: 'choice', img: 'img/fa_06_tourniquet_error.jpg',
+      title: 'Задание 12 · Найди все ошибки наложения жгута по карточке',
+      v: [
+        {
+          caseText: 'Рассмотрите учебную сцену наложения жгута Эсмарха (№1–5). Какой вариант наиболее точно перечисляет ВСЕ допущенные грубые нарушения по пособию Минздрава РФ 2025 года?',
+          opts: [
+            { id: 'ok', text: '1) Работа голыми руками №1 при лежащих рядом перчатках №5; 2) Эластичный жгут Эсмарха №2 накладывается прямо на голую кожу (без тканевой прокладки) и ровно на локтевой сустав (не рекомендуется!); 3) Не зафиксировано время на пустом листке №4.' },
+            { id: 'onlyelbow', text: 'Допущена только одна ошибка — жгут №2 попал на локтевой сустав; работать голыми руками №1 и ставить жгут Эсмарха на голую кожу разрешено, а время можно назвать врачам устно.' },
+            { id: 'below', text: 'Главная ошибка в том, что жгут №2 наложен выше раны №3 — на руке при венозном кровотечении его следовало поставить ниже красной полоски №3 (на кисть).' },
+            { id: 'noerr', text: 'На карточке ошибок нет: рукав закатан, чтобы не мешал жгуту, перчатки №5 лежат про запас, а записку №4 заполняют только после приезда скорой.' }
+          ]
+        },
+        {
+          caseText: 'На карточке (№1–5) условная рана с интенсивным кровотечением обозначена красной полоской на нижней трети предплечья (№3). Как по пособию Минздрава 2025 правильно исправить действия на рисунке?',
+          opts: [
+            { id: 'ok', text: 'Надеть перчатки №5, перенести жгут Эсмарха с локтевого сустава №2 на 5–7 см выше раны №3 (на предплечье допустимо!) либо на 5–7 см выше локтя, обязательно поверх ткани/одежды (1-й тур растянут до остановки крови), наложить повязку на рану и вписать время в записку №4 под жгут.' },
+            { id: 'tightelbow', text: 'Оставить жгут Эсмарха ровно на локтевом суставе №2 и голой коже, просто надеть перчатки №5 и положить чистый листок №4 в карман пострадавшего.' },
+            { id: 'wrist', text: 'Переставить жгут прямо на саму красную метку раны №3 без повязки, а затем плотно укрыть жгут сверху курткой.' },
+            { id: 'nopad', text: 'Перенести жгут Эсмарха на плечо, оставив его на голой коже для лучшего сцепления, и снимать каждые 20 минут независимо от наличия скорой.' }
+          ]
+        }
+      ],
+      explain: 'На карточке 4 наглядные ошибки: нет перчаток (№1/№5), эластичный жгут Эсмарха на голой коже и прямо на локтевом суставе (№2), не записано время (№4). Исправление: перчатки → ткань/одежда → 5–7 см выше раны (на предплечье допустимо, суставы избегать!) → повязка на рану → записка со временем под жгут.'
+    }
+  ];
+
+  const ORDER_MAPS = {
+    0: { q2:[1,0,2,3], q3:[2,0,3,1], q4:[2,3,0,1], q5:[3,0,1,2], q6:[1,2,0,3], q8:[1,2,3,0], q9:[3,1,0,2], q10:[2,0,3,1], q11:[3,1,0,2], q12:[1,3,2,0] },
+    1: { q2:[2,3,0,1], q3:[1,2,0,3], q4:[1,0,3,2], q5:[0,2,3,1], q6:[3,0,2,1], q8:[3,0,1,2], q9:[2,0,3,1], q10:[1,3,2,0], q11:[2,0,1,3], q12:[0,2,1,3] }
+  };
+
+  // Full 18-screen 40-min lesson flow
+  const SCREENS = [
+    { type: 'start' },
+    { type: 'note', blockIndex: 0 },
+    { type: 'question', qIndex: 0 },
+    { type: 'question', qIndex: 1 },
+    { type: 'question', qIndex: 2 },
+    { type: 'note', blockIndex: 1 },
+    { type: 'question', qIndex: 3 },
+    { type: 'question', qIndex: 4 },
+    { type: 'question', qIndex: 5 },
+    { type: 'note', blockIndex: 2 },
+    { type: 'question', qIndex: 6 },
+    { type: 'question', qIndex: 7 },
+    { type: 'question', qIndex: 8 },
+    { type: 'note', blockIndex: 3 },
+    { type: 'question', qIndex: 9 },
+    { type: 'question', qIndex: 10 },
+    { type: 'question', qIndex: 11 },
+    { type: 'summary' }
+  ];
+
+  const saved = loadSession();
+  const state = {
+    variant: saved ? saved.variant : initialVariant(),
+    screen: saved ? (saved.finishedAt ? SCREENS.length - 1 : Math.min(saved.screen || 1, SCREENS.length - 1)) : 0,
+    studentName: saved ? (saved.studentName || '') : '',
+    studentClass: saved ? (saved.studentClass || '8А') : '8А',
+    started: saved ? !!saved.started : false,
+    startedAt: saved ? (saved.startedAt || null) : null,
+    finishedAt: saved ? (saved.finishedAt || null) : null,
+    exploreBleedPin: 'arterial',
+    exploreBandagePin: 'direct',
+    exploreZonePin: 'upper_arm',
+    exploreTourPin: 'windlass',
+    notesChecked: saved && saved.notesChecked ? saved.notesChecked : { 1: false, 2: false, 3: false, 4: false },
+    draft: {},
+    answers: saved && saved.answers ? saved.answers : {},
+    locked: saved && saved.locked ? saved.locked : {}
+  };
+
+  function getPinsByKey(key) {
+    if (key === 'bleed') return BLEED_PINS;
+    if (key === 'bandage') return BANDAGE_PINS;
+    if (key === 'zones') return ZONE_PINS;
+    return TOUR_PINS;
+  }
+
+  function getOrderedOpts(q) {
+    const base = q.v[state.variant].opts;
+    return ORDER_MAPS[state.variant][q.id].map((i) => base[i]);
+  }
+
+  function isQCorrect(q) {
+    const vData = q.v[state.variant];
+    const ans = state.answers[q.id];
+    if (q.kind === 'choice') return ans === 'ok';
+    if (q.kind === 'hotspot') return ans === vData.correctPin;
+    return false;
+  }
+
+  function computeScore() {
+    const list = QUESTIONS.map((q) => isQCorrect(q));
+    return { list, total: list.filter(Boolean).length };
+  }
+
+  function gradeMeta(score) {
+    if (score >= 11) return { label: '«5»', cls: 'grade-5' };
+    if (score >= 9) return { label: '«4»', cls: 'grade-4' };
+    if (score >= 7) return { label: '«3»', cls: 'grade-3' };
+    return { label: '«2»', cls: 'grade-2' };
+  }
+
+  function renderNavRow(showBack, nextLabel, nextAction, nextDisabled) {
+    return `<div class="nav-row">
+      ${showBack ? '<button type="button" class="btn" id="backBtn">← Назад</button>' : '<span></span>'}
+      <button type="button" class="btn primary" id="nextBtn" data-action="${nextAction}" ${nextDisabled ? 'disabled' : ''}>${nextLabel}</button>
+    </div>`;
+  }
+
+  let lastRenderedScreen = -1;
+
+  function render() {
+    const app = document.getElementById('app');
+    const screenChanged = state.screen !== lastRenderedScreen;
+    const savedY = screenChanged ? 0 : (window.scrollY || window.pageYOffset || 0);
+    const totalScreens = SCREENS.length;
+    const scr = SCREENS[state.screen];
+
+    document.getElementById('stepLabel').textContent = `Экран ${state.screen + 1} из ${totalScreens}`;
+    document.getElementById('progressFill').style.width = `${Math.round(((state.screen + 1) / totalScreens) * 100)}%`;
+
+    let html = '';
+
+    if (scr.type === 'start') {
+      const classes = ['8А','8Б','8В','8Г','8Д','9А','9Б','9В','9Г','10А','10Б','11А','11Б'];
+      const canStart = state.studentName.trim().length >= 2;
+      html = `<section class="splash">
+        <div class="stage-card">
+          <div class="media-box"><img src="img/fa_01_cover.jpg" alt="Учебный стол ОБЗР: жгут Эсмарха, турникет, бинты, перчатки и записка"></div>
+          <div class="stage-caption">
+            <span>Полный конспект в тетрадь (~2 стр., 4 блока) + 12 сложных заданий</span>
+            <span>~40 мин (полный урок) · 1 вкладка · 0 ₽ · Пособие Минздрава РФ 2025</span>
+          </div>
+        </div>
+        <div class="side-card">
+          <div class="kicker accent">ОБЗР · 8–11 классы и «112» · Полный урок и допуск к практике первой помощи</div>
+          <h1>Первая помощь: остановка кровотечений (жгут, турникет, повязка)</h1>
+          <p><strong>Порядок работы на урок:</strong> изучите схемы (кликайте по цифрам прямо на деталях), перепишите в тетрадь все 4 блока конспекта (~2 страницы), выполните 12 непростых заданий и покажите учителю итоговый цветной экран рядом с открытой тетрадью.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="studentNameInput">Фамилия и имя</label>
+              <input id="studentNameInput" class="input" type="text" maxlength="40" placeholder="Например: Соколов Артём" value="${escHtml(state.studentName)}" ${state.started ? 'disabled' : ''}>
+            </div>
+            <div class="field">
+              <label for="studentClassSelect">Класс</label>
+              <select id="studentClassSelect" class="select" ${state.started ? 'disabled' : ''}>
+                ${classes.map((c) => `<option value="${c}" ${state.studentClass === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="privacy-note">
+            <strong>Приватность (ФЗ-152):</strong> имя и класс никуда в сеть не отправляются — остаются только на вашем экране для показа учителю. Вариант назначается автоматически.
+          </div>
+          ${renderNavRow(false, state.started ? 'Продолжить урок →' : 'Начать урок →', 'startLesson', !canStart)}
+        </div>
+      </section>`;
+    } else if (scr.type === 'note') {
+      const b = BLOCKS[scr.blockIndex];
+      const checked = !!state.notesChecked[b.id];
+      let pins = BLEED_PINS, activeId = state.exploreBleedPin;
+      if (b.mode === 'explore_bandage') { pins = BANDAGE_PINS; activeId = state.exploreBandagePin; }
+      else if (b.mode === 'explore_zones') { pins = ZONE_PINS; activeId = state.exploreZonePin; }
+      else if (b.mode === 'explore_tour') { pins = TOUR_PINS; activeId = state.exploreTourPin; }
+      const activePin = pins.find((p) => p.id === activeId) || pins[0];
+      const pinsHtml = pins.map((p) => `<button type="button" class="pin ${p.id === activePin.id ? 'active' : ''}" style="left:${p.x}%;top:${p.y}%" data-explore="${b.mode}:${p.id}" title="${escHtml(p.name)}">${p.n}</button>`).join('');
+      const pinInfoHtml = `<div class="pin-info"><strong>${activePin.n}. ${activePin.name}</strong><span>${activePin.desc}</span></div>`;
+
+      html = `<section class="spread">
+        <div class="stage-card">
+          <div class="media-box"><img src="${b.img}" alt="${escHtml(b.title)}">${pinsHtml}</div>
+          ${pinInfoHtml}
+          <div class="stage-caption"><span>${b.captionLeft}</span><span>${b.captionRight}</span></div>
+        </div>
+        <div class="side-card">
+          <div class="kicker accent">Конспект в тетрадь · ${b.est}</div>
+          <h2>${b.title}</h2>
+          <div class="notebook-box">
+            <div class="notebook-head">
+              <span class="notebook-title">Записать в тетрадь полностью</span>
+              <span class="badge accent">Блок ${b.id} из 4</span>
+            </div>
+            <ul class="term-list">
+              ${b.terms.map(([t, d]) => `<li class="term-item"><strong>${t}</strong> — ${d}</li>`).join('')}
+            </ul>
+          </div>
+          <label class="check-copy ${checked ? 'checked' : ''}">
+            <input type="checkbox" id="noteCheck" data-block="${b.id}" ${checked ? 'checked' : ''}>
+            <span>Записал(а) все пункты Блока ${b.id} в тетрадь</span>
+          </label>
+          ${renderNavRow(true, `К заданиям Блока ${b.id} →`, 'goNext', !checked)}
+        </div>
+      </section>`;
+    } else if (scr.type === 'question') {
+      const q = QUESTIONS[scr.qIndex];
+      const vData = q.v[state.variant];
+      const locked = !!state.locked[q.id];
+      const isOk = locked && isQCorrect(q);
+      const isLastQ = scr.qIndex === QUESTIONS.length - 1;
+      const explainText = vData.explain || q.explain;
+
+      let stageExtra = '', rightBody = '', canConfirm = false;
+
+      if (q.kind === 'choice') {
+        const cur = locked ? state.answers[q.id] : state.draft[q.id];
+        const opts = getOrderedOpts(q);
+        canConfirm = !!cur;
+        if (Q_REF_PINS[q.id]) {
+          stageExtra = Q_REF_PINS[q.id].map((p) => `<span class="pin static" style="left:${p.x}%;top:${p.y}%">${p.n}</span>`).join('');
+        }
+        rightBody = `<div class="choices">
+          ${opts.map((o, i) => {
+            let cls = '';
+            if (locked) { if (o.id === 'ok') cls = 'revealed-ok'; else if (o.id === cur) cls = 'revealed-bad'; }
+            else if (cur === o.id) cls = 'selected';
+            return `<button type="button" class="choice-btn ${cls}" data-pick="${q.id}:${o.id}" ${locked ? 'disabled' : ''}>
+              <span class="choice-mark">${String.fromCharCode(1040 + i)}</span><span>${o.text}</span>
+            </button>`;
+          }).join('')}
+        </div>`;
+      } else if (q.kind === 'hotspot') {
+        const pins = getPinsByKey(q.pinsKey);
+        const cur = locked ? state.answers[q.id] : state.draft[q.id];
+        canConfirm = !!cur;
+        const chosenPin = pins.find((p) => p.id === cur);
+        stageExtra = pins.map((p) => {
+          let cls = '';
+          if (locked) { if (p.id === vData.correctPin) cls = 'ok'; else if (p.id === cur) cls = 'bad'; }
+          else if (p.id === cur) cls = 'active';
+          return `<button type="button" class="pin ${cls}" style="left:${p.x}%;top:${p.y}%" data-pinpick="${q.id}:${p.id}" ${locked ? 'disabled' : ''}>${p.n}</button>`;
+        }).join('');
+        rightBody = `<div class="rule-strip"><strong>Выбрано на карточке:</strong> ${chosenPin ? `точка №${chosenPin.n}` : 'кликните по цифре прямо на рисунке слева (или ниже).'}</div>
+        <div class="variants">
+          ${pins.map((p) => {
+            let cls = '';
+            if (locked) { if (p.id === vData.correctPin) cls = 'ok'; else if (p.id === cur) cls = 'bad'; }
+            else if (p.id === cur) cls = 'selected';
+            return `<button type="button" class="btn small-btn ${cls}" style="${cls==='ok'?'background:var(--ok-bg);border-color:var(--ok-line)':cls==='bad'?'background:var(--warn-bg);border-color:var(--warn-line)':''}" data-pinpick="${q.id}:${p.id}" ${locked ? 'disabled' : ''}>№${p.n}</button>`;
+          }).join('')}
+        </div>`;
+      }
+
+      html = `<section class="spread">
+        <div class="stage-card">
+          <div class="media-box"><img src="${q.img}" alt="${escHtml(q.title)}">${stageExtra}</div>
+          <div class="stage-caption">
+            <span>Блок ${q.block} из 4 · Задание ${q.num} из ${QUESTIONS.length}</span>
+            <span>${locked ? 'Ответ зафиксирован' : (q.kind === 'hotspot' ? 'Кликните точку на карточке' : 'Выберите 1 точный ответ из 4')}</span>
+          </div>
+        </div>
+        <div class="side-card">
+          <div class="kicker">Проверка по карточке · ${q.num} / ${QUESTIONS.length}</div>
+          <h2>${q.title}</h2>
+          <div class="case-box">${vData.caseText}</div>
+          ${rightBody}
+          ${locked ? `<div class="outcome-box ${isOk ? 'ok' : 'bad'}">
+            <strong>${isOk ? 'Верно (+1 балл)' : 'Ошибка (0 баллов)'}</strong>
+            <p class="small" style="color:var(--ink)">${explainText}</p>
+          </div>` : ''}
+          ${renderNavRow(true, locked ? (isLastQ ? 'Показать итог →' : 'Дальше →') : 'Подтвердить', locked ? 'goNext' : `confirmQ:${q.id}`, !locked && !canConfirm)}
+        </div>
+      </section>`;
+    } else {
+      const { list, total } = computeScore();
+      const gm = gradeMeta(total);
+      const notesDone = Object.values(state.notesChecked).filter(Boolean).length;
+      const startTs = state.startedAt || Date.now();
+      const finishTs = state.finishedAt || Date.now();
+      const bits = list.map((x) => (x ? '1' : '0')).join('');
+      const code = `FA1-V${state.variant + 1}-${shortHash(`${state.studentName}|${state.studentClass}|${bits}|${fmtTime(startTs)}|${fmtTime(finishTs)}`)}`;
+
+      html = `<section class="splash" style="max-width:1000px">
+        <div class="traffic-card ${gm.cls}" id="screenshotCard">
+          <div class="traffic-hero">
+            <div>
+              <div class="kicker" style="color:rgba(255,255,255,.82)">ОБЗР · ПЕРВАЯ ПОМОЩЬ (40 МИН) · СВЕТОФОР</div>
+              <div class="traffic-student" id="studentSummaryName">${escHtml(state.studentName)} · ${escHtml(state.studentClass)}</div>
+              <div class="traffic-meta">
+                <span class="traffic-pill" id="attemptBadge">Зафиксировано (1 попытка)</span>
+                <span class="traffic-pill">Время: ${fmtDuration(startTs, finishTs)}</span>
+                <span class="traffic-pill">Конспект: ${notesDone}/4</span>
+                <span class="traffic-pill">В${state.variant + 1}</span>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div class="traffic-grade" id="scoreBig">${gm.label}</div>
+              <div class="traffic-score-sub">${total} из ${QUESTIONS.length}</div>
+            </div>
+          </div>
+
+          <div class="q-strip" aria-label="Результаты 1-12">
+            ${list.map((ok, i) => `<div class="q-pill ${ok ? 'ok' : 'bad'}">${i + 1}${ok ? '✓' : '✗'}</div>`).join('')}
+          </div>
+
+          <div class="traffic-action">
+            <span>Откройте тетрадь (~2 стр. конспекта) рядом с экраном (или сделайте 1 скриншот)</span>
+            <span>${fmtDate(finishTs)} ${fmtTime(startTs)}→${fmtTime(finishTs)} · <span class="check-code">${code}</span></span>
+          </div>
+        </div>
+
+        <div class="oral-box">
+          <strong>Устный вопрос у стола со жгутом (20 сек):</strong>
+          <p class="small" style="margin-top:4px;color:var(--ink)">«Куда накладывают жгут по пособию Минздрава 2025 (допустимы ли предплечье и голень, куда нельзя?), каков безопасный срок независимо от погоды и что делать, если эвакуация задерживается дольше 2 часов?»</p>
+        </div>
+
+        <details class="cheat-details">
+          <summary>Открыть полный сводный конспект (если нужно дописать в тетрадь)</summary>
+          <div class="cheat-grid">
+            ${BLOCKS.map((b) => `<div style="background:#101927;border:1px solid var(--line);border-radius:10px;padding:8px 10px">
+              <strong style="color:#ffd285">${b.title}</strong>
+              <ul style="margin:5px 0 0 16px;padding:0;font-size:12.4px;color:var(--ink)">
+                ${b.terms.map(([t, d]) => `<li style="margin-bottom:3px"><strong>${t}</strong> — ${d}</li>`).join('')}
+              </ul>
+            </div>`).join('')}
+          </div>
+        </details>
+
+        <div class="review-list">
+          ${QUESTIONS.map((q, i) => {
+            const ok = list[i];
+            const vData = q.v[state.variant];
+            let mine = '—', right = '—';
+            if (q.kind === 'choice') {
+              mine = (vData.opts.find((x) => x.id === state.answers[q.id]) || {}).text || '—';
+              right = vData.opts[0].text;
+            } else if (q.kind === 'hotspot') {
+              const pins = getPinsByKey(q.pinsKey);
+              const mp = pins.find((p) => p.id === state.answers[q.id]);
+              const rp = pins.find((p) => p.id === vData.correctPin);
+              mine = mp ? `№${mp.n} · ${mp.name}` : '—';
+              right = rp ? `№${rp.n} · ${rp.name}` : '—';
+            }
+            return `<article class="review-card ${ok ? 'ok' : 'bad'}">
+              <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+                <strong>${q.num}. ${q.title.replace(/^Задание \d+ · /, '')}</strong>
+                <span class="badge ${ok ? 'ok' : 'bad'}">${ok ? '1 балл' : '0 баллов'}</span>
+              </div>
+              <p class="small" style="color:var(--ink)"><strong>Ваш ответ:</strong> ${mine}</p>
+              ${ok ? '' : `<p class="small"><strong>Верно:</strong> ${right}</p>`}
+            </article>`;
+          }).join('')}
+        </div>
+
+        <div class="nav-row">
+          <button type="button" class="btn" id="backBtn">← Вернуться к конспекту и разбору</button>
+          <span class="badge accent">Результат зафиксирован · повторное прохождение отключено</span>
+        </div>
+      </section>`;
+    }
+
+    if (!screenChanged) app.style.minHeight = `${app.offsetHeight}px`;
+    app.innerHTML = html;
+    bindEvents();
+    if (screenChanged) {
+      lastRenderedScreen = state.screen;
+      window.scrollTo(0, 0);
+    } else {
+      window.scrollTo(0, savedY);
+      app.style.minHeight = '';
+    }
+  }
+
+  function bindEvents() {
+    const app = document.getElementById('app');
+
+    const nameInp = document.getElementById('studentNameInput');
+    if (nameInp) {
+      nameInp.addEventListener('input', () => {
+        state.studentName = nameInp.value;
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = state.studentName.trim().length < 2;
+      });
+    }
+    const clsSel = document.getElementById('studentClassSelect');
+    if (clsSel) clsSel.addEventListener('change', () => { state.studentClass = clsSel.value; });
+
+    app.querySelectorAll('[data-explore]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [mode, pid] = btn.getAttribute('data-explore').split(':');
+        if (mode === 'explore_bleed') state.exploreBleedPin = pid;
+        else if (mode === 'explore_bandage') state.exploreBandagePin = pid;
+        else if (mode === 'explore_zones') state.exploreZonePin = pid;
+        else state.exploreTourPin = pid;
+        render();
+      });
+    });
+
+    const noteCheck = document.getElementById('noteCheck');
+    if (noteCheck) {
+      noteCheck.addEventListener('change', () => {
+        state.notesChecked[parseInt(noteCheck.getAttribute('data-block'), 10)] = noteCheck.checked;
+        saveSession();
+        const lbl = noteCheck.closest('.check-copy');
+        if (lbl) lbl.classList.toggle('checked', noteCheck.checked);
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = !noteCheck.checked;
+      });
+    }
+
+    app.querySelectorAll('[data-pick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [qid, val] = btn.getAttribute('data-pick').split(':');
+        if (state.locked[qid]) return;
+        state.draft[qid] = val;
+        app.querySelectorAll('[data-pick]').forEach((b) => {
+          b.classList.toggle('selected', b === btn);
+        });
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = false;
+      });
+    });
+
+    app.querySelectorAll('[data-pinpick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [qid, val] = btn.getAttribute('data-pinpick').split(':');
+        if (state.locked[qid]) return;
+        state.draft[qid] = val;
+        render();
+      });
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => { if (state.screen > 0) { state.screen -= 1; render(); } });
+    }
+
+    const nextBtn = document.getElementById('nextBtn');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        const act = nextBtn.getAttribute('data-action');
+        if (act === 'startLesson') {
+          if (state.studentName.trim().length < 2) return;
+          if (!state.started) { state.started = true; state.startedAt = Date.now(); }
+          state.screen = 1;
+          saveSession();
+          render();
+        } else if (act === 'goNext') {
+          if (state.screen < SCREENS.length - 1) { state.screen += 1; saveSession(); render(); }
+        } else if (act && act.startsWith('confirmQ:')) {
+          const qid = act.split(':')[1];
+          if (!state.draft[qid]) return;
+          state.answers[qid] = state.draft[qid];
+          state.locked[qid] = true;
+          if (Object.keys(state.locked).length === QUESTIONS.length) state.finishedAt = Date.now();
+          saveSession();
+          render();
+        }
+      });
+    }
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

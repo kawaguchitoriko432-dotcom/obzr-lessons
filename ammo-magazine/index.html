@@ -1,0 +1,1134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ОБЗР · 8–11 классы · Патрон, калибр и снаряжение магазина (урок 40 мин)</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#0d131d;
+  --panel:#162030;
+  --panel-alt:#1d2a3d;
+  --ink:#f4efe4;
+  --muted:#b4c3d6;
+  --line:#364a66;
+  --line-strong:#7892b0;
+  --select-bg:#2a3c55;
+  --select-line:#f4efe4;
+  --accent:#e59a28;
+  --accent-ink:#141820;
+  --note-bg:#142235;
+  --ok-bg:#153629;
+  --ok-line:#5ed1a2;
+  --warn-bg:#3b2320;
+  --warn-line:#f08875;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;max-width:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.4;overflow-x:clip;-webkit-text-size-adjust:100%;touch-action:manipulation}
+button,label,input,select{touch-action:manipulation}
+body{min-height:100dvh;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:#0a1019;border-bottom:1px solid var(--line);
+  padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;flex-wrap:wrap}
+.badge{
+  display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);font-size:12px;font-weight:700;white-space:nowrap;
+}
+.badge.accent{border-color:var(--accent);color:#ffd894;background:#261f14}
+.badge.ok{border-color:var(--ok-line);background:var(--ok-bg);color:#d7ffef}
+.badge.bad{border-color:var(--warn-line);background:var(--warn-bg);color:#ffe1db}
+.progress-wrap{display:flex;align-items:center;gap:10px;margin-left:auto}
+.step-label{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+.progress-track{width:136px;height:7px;background:#1e2a3b;border-radius:999px;overflow:hidden;border:1px solid #304157}
+.progress-fill{height:100%;background:var(--accent);transition:width .2s ease}
+.app{width:min(1260px,100%);margin:0 auto;padding:12px 16px 24px;flex:1;display:flex;flex-direction:column;gap:12px}
+.spread{display:grid;grid-template-columns:1.12fr 1fr;gap:14px;align-items:start}
+.splash{max-width:880px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.stage-card{
+  background:#111926;border:2px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.42);
+}
+.media-box{position:relative;width:100%;aspect-ratio:16/9;background:#0b111b;overflow:hidden}
+.media-box img{display:block;width:100%;height:100%;object-fit:cover}
+.stage-caption{
+  padding:8px 12px;border-top:1px solid var(--line);background:#141e2c;
+  font-size:12.6px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+
+/* Interactive Pins strictly ON parts */
+.pin{
+  position:absolute;transform:translate(-50%,-50%);
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid #f4efe4;background:rgba(22,32,48,.92);color:#f4efe4;
+  font:inherit;font-size:12px;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 10px rgba(0,0,0,.65);transition:transform .15s,background-color .15s,border-color .15s;
+}
+.pin:hover:not(:disabled),.pin:focus-visible:not(:disabled){transform:translate(-50%,-50%) scale(1.16);border-color:var(--accent);background:#2a3c55;outline:none}
+.pin.active{background:var(--accent);color:var(--accent-ink);border-color:#fff5dc;transform:translate(-50%,-50%) scale(1.18);z-index:4}
+.pin.ok{background:var(--ok-line);color:#092117;border-color:#e9fff5;transform:translate(-50%,-50%) scale(1.18);z-index:5}
+.pin.bad{background:var(--warn-line);color:#2b110d;border-color:#ffe1db;transform:translate(-50%,-50%) scale(1.14);z-index:5}
+.pin.static{cursor:default;pointer-events:none}
+.pin:disabled{cursor:default}
+.pin-info{padding:9px 12px;background:#101927;border-top:1.5px solid var(--line);font-size:13.4px;line-height:1.36;display:flex;flex-direction:column;gap:3px}
+.pin-info strong{color:#ffd285;font-size:14.2px}
+
+.side-card{
+  background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);
+  padding:13px 15px;display:flex;flex-direction:column;gap:10px;
+}
+.kicker{font-size:11.6px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kicker.accent{color:#ffd285}
+h1{font-size:clamp(20px,2.2vw,27px);line-height:1.16;margin:0}
+h2{font-size:clamp(16px,1.45vw,19.5px);line-height:1.24;margin:0}
+p{margin:0;font-size:clamp(14px,1.1vw,15.2px)}
+.small{font-size:12.6px;color:var(--muted)}
+
+/* Full 40-min Notebook Box (~2 full handwritten pages) */
+.notebook-box{
+  background:var(--note-bg);border:2px solid var(--accent);border-radius:12px;
+  padding:10px 12px;display:flex;flex-direction:column;gap:7px;
+}
+.notebook-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding-bottom:5px;border-bottom:1px dashed rgba(229,154,40,.45);
+}
+.notebook-title{font-size:12.2px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#ffd285}
+.term-list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.term-item{
+  background:#0f1a29;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:6px 10px;font-size:13.3px;line-height:1.36;
+}
+.term-item strong{color:#ffe0a3}
+.rule-strip{background:#111c2b;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.2px;line-height:1.35}
+.check-copy{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:11px;
+  background:var(--panel-alt);border:2px solid var(--line-strong);cursor:pointer;font-size:14px;font-weight:700;
+}
+.check-copy input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:0 0 20px;cursor:pointer}
+.check-copy.checked{background:var(--ok-bg);border-color:var(--ok-line)}
+
+/* Form */
+.form-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;align-items:end}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12.8px;font-weight:700;color:var(--muted)}
+.input,.select{
+  width:100%;min-height:44px;padding:9px 12px;border-radius:10px;
+  border:2px solid var(--line-strong);background:#0f1826;color:var(--ink);
+  font:inherit;font-size:16px;font-weight:600;
+}
+.input:focus,.select:focus{outline:none;border-color:var(--accent);background:#121e30}
+.input:disabled,.select:disabled{opacity:.72;cursor:not-allowed}
+.privacy-note{font-size:12.2px;color:var(--muted);background:#101927;border:1px solid var(--line);border-radius:9px;padding:6px 10px;line-height:1.34}
+
+/* Buttons & Choices */
+.variants{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.btn{
+  appearance:none;border:2px solid var(--line-strong);background:var(--panel-alt);color:var(--ink);
+  font:inherit;font-size:14.5px;font-weight:600;padding:8px 14px;border-radius:11px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;text-align:center;
+  transition:border-color .15s,background-color .15s;
+}
+.btn:hover:not(:disabled),.btn:focus-visible:not(:disabled){border-color:var(--ink);background:#263750;outline:none}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:#f6bd60;font-weight:800}
+.btn.primary:hover:not(:disabled),.btn.primary:focus-visible:not(:disabled){background:#f2ae3d;border-color:#fff2d6}
+.btn.small-btn{min-height:34px;padding:5px 10px;font-size:12.8px}
+.btn.selected{background:var(--select-bg);border-color:var(--select-line);box-shadow:inset 0 0 0 1px var(--select-line)}
+
+.choices{display:flex;flex-direction:column;gap:7px}
+.choice-btn{
+  appearance:none;width:100%;text-align:left;background:var(--panel-alt);color:var(--ink);
+  border:2px solid var(--line-strong);border-radius:11px;padding:9px 11px;font:inherit;
+  font-size:clamp(13.2px,1.02vw,14.3px);line-height:1.32;cursor:pointer;min-height:44px;
+  display:flex;align-items:flex-start;gap:9px;transition:border-color .15s,background-color .15s;
+}
+.choice-btn:hover:not(:disabled),.choice-btn:focus-visible:not(:disabled){border-color:var(--ink);background:#263750;outline:none}
+.choice-btn.selected{background:var(--select-bg);border-color:var(--select-line);box-shadow:inset 0 0 0 1px var(--select-line)}
+.choice-btn.revealed-ok{background:var(--ok-bg);border-color:var(--ok-line);opacity:1}
+.choice-btn.revealed-bad{background:var(--warn-bg);border-color:var(--warn-line);opacity:1}
+.choice-btn:disabled{cursor:default;opacity:.82}
+.choice-btn.revealed-ok:disabled,.choice-btn.revealed-bad:disabled{opacity:1}
+.choice-mark{
+  flex:0 0 22px;height:22px;margin-top:1px;border-radius:50%;border:2px solid var(--line-strong);
+  display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;
+}
+.choice-btn.selected .choice-mark{background:var(--ink);color:#101722;border-color:var(--ink)}
+.choice-btn.revealed-ok .choice-mark{background:var(--ok-line);color:#0b2118;border-color:var(--ok-line)}
+.choice-btn.revealed-bad .choice-mark{background:var(--warn-line);color:#2b110d;border-color:var(--warn-line)}
+
+.case-box{background:#111a28;border:1.5px solid var(--line-strong);border-radius:10px;padding:9px 11px;font-size:13.8px;line-height:1.36}
+.outcome-box{border-radius:11px;padding:9px 11px;border:2px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.outcome-box.ok{background:var(--ok-bg);border-color:var(--ok-line)}
+.outcome-box.bad{background:var(--warn-bg);border-color:var(--warn-line)}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+
+/* TRAFFIC-LIGHT SCREEN ("Светофор" — 12 tasks) */
+.traffic-card{
+  border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:11px;
+  border:3.5px solid var(--line-strong);box-shadow:0 16px 38px rgba(0,0,0,.5);
+}
+.traffic-card.grade-5{background:linear-gradient(155deg,#104a33 0%,#0b2b1e 100%);border-color:#4ade80}
+.traffic-card.grade-4{background:linear-gradient(155deg,#133b60 0%,#0d2238 100%);border-color:#60a5fa}
+.traffic-card.grade-3{background:linear-gradient(155deg,#4f3612 0%,#2c1d09 100%);border-color:#fbbf24}
+.traffic-card.grade-2{background:linear-gradient(155deg,#591d1d 0%,#301010 100%);border-color:#f87171}
+
+.traffic-hero{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.traffic-grade{
+  font-size:clamp(44px,7vw,66px);font-weight:900;line-height:1;letter-spacing:-.02em;color:#fff;
+  text-shadow:0 3px 14px rgba(0,0,0,.35);
+}
+.traffic-score-sub{font-size:clamp(18px,2.4vw,24px);font-weight:800;color:rgba(255,255,255,.92)}
+.traffic-student{
+  font-size:clamp(20px,2.8vw,28px);font-weight:900;line-height:1.15;color:#fff;
+  text-transform:uppercase;letter-spacing:.02em;
+}
+.traffic-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.traffic-pill{
+  display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;
+  background:rgba(10,16,25,.65);border:1.5px solid rgba(255,255,255,.32);
+  color:#fff;font-size:13px;font-weight:800;white-space:nowrap;
+}
+.q-strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
+.q-pill{
+  display:flex;align-items:center;justify-content:center;gap:1px;padding:6px 2px;border-radius:9px;
+  font-size:12.2px;font-weight:800;border:1.5px solid rgba(255,255,255,.28);background:rgba(10,16,25,.55);color:#fff;
+}
+.q-pill.ok{background:rgba(34,197,94,.26);border-color:#86efac}
+.q-pill.bad{background:rgba(248,113,113,.28);border-color:#fca5a5}
+.traffic-action{
+  background:rgba(10,16,25,.58);border:1.5px dashed rgba(255,255,255,.45);border-radius:11px;
+  padding:8px 12px;font-size:13.4px;font-weight:700;color:#fff;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.check-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#fde68a;font-weight:800;letter-spacing:.05em}
+
+.review-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.review-card{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:5px}
+.review-card.ok{border-color:var(--ok-line)}
+.review-card.bad{border-color:var(--warn-line)}
+.oral-box{background:#142031;border:2px solid var(--line-strong);border-radius:12px;padding:11px 14px}
+details.cheat-details{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:10px 13px}
+details.cheat-details summary{cursor:pointer;font-weight:700;font-size:14.2px;color:#ffd285}
+.cheat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+
+.app,.spread,.splash,.stage-card,.side-card,.notebook-box,.term-item,.case-box,.outcome-box,.choice-btn,.review-card,.traffic-card,.oral-box,details.cheat-details{min-width:0;max-width:100%;overflow-wrap:break-word}
+.choice-btn>span:last-child{min-width:0;flex:1}
+.nav-row .badge{white-space:normal;text-align:center;line-height:1.25;max-width:100%}
+@media (max-width:920px){
+  .spread{grid-template-columns:minmax(0,1fr)}
+  .review-list,.cheat-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .app{padding:9px 10px 18px;gap:10px}
+  .topbar{padding:6px 10px;gap:6px;max-width:100%}
+  .brand{font-size:13.2px;gap:5px;min-width:0;max-width:100%}
+  .badge{font-size:11px;padding:2px 7px}
+  .progress-wrap{width:100%;justify-content:space-between;margin-left:0}
+  .progress-track{flex:1;max-width:165px}
+  .form-grid{grid-template-columns:minmax(0,1fr)}
+  .side-card{padding:11px 12px;gap:8px}
+  .choice-btn{padding:9px 10px;min-height:46px;font-size:13.6px;line-height:1.3}
+  .btn{width:100%;min-height:46px}
+  .btn.small-btn{width:auto;min-height:36px}
+  .nav-row{flex-direction:column-reverse;align-items:stretch}
+  .traffic-card{padding:13px 13px;gap:9px}
+  .traffic-pill{font-size:12px;padding:3px 8px;white-space:normal}
+  .q-strip{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+  .q-pill{font-size:11.5px;padding:5px 1px}
+  .pin{width:21px;height:21px;font-size:10.5px;border-width:1.5px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="badge accent">ОБЗР · 8–11 кл.</span>
+    <span>Патрон, калибр и магазин АК-74М (урок 40 мин)</span>
+  </div>
+  <div class="progress-wrap">
+    <span class="step-label" id="stepLabel">Экран 1 из 18</span>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</header>
+
+<main class="app" id="app" aria-live="polite"></main>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_STATE = 'obzr_ammo_mag_session_v1';
+
+  function hasResetFlag() {
+    try { return new URLSearchParams(window.location.search).get('reset') === '1'; } catch (e) { return false; }
+  }
+  function loadSession() {
+    try {
+      if (hasResetFlag()) { localStorage.removeItem(STORAGE_STATE); return null; }
+      const raw = localStorage.getItem(STORAGE_STATE);
+      if (!raw) return null;
+      const d = JSON.parse(raw);
+      return (d && typeof d === 'object' && d.started) ? d : null;
+    } catch (e) { return null; }
+  }
+  function saveSession() {
+    try {
+      localStorage.setItem(STORAGE_STATE, JSON.stringify({
+        variant: state.variant,
+        screen: state.screen,
+        studentName: state.studentName,
+        studentClass: state.studentClass,
+        started: state.started,
+        startedAt: state.startedAt,
+        finishedAt: state.finishedAt,
+        notesChecked: state.notesChecked,
+        answers: state.answers,
+        locked: state.locked
+      }));
+    } catch (e) {}
+  }
+
+  function initialVariant() {
+    try {
+      const p = new URLSearchParams(window.location.search).get('v');
+      if (p === '1') return 0;
+      if (p === '2') return 1;
+    } catch (e) {}
+    return Math.random() < 0.5 ? 0 : 1;
+  }
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function fmtDate(ts) { const d = new Date(ts); return `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}.${d.getFullYear()}`; }
+  function fmtTime(ts) { const d = new Date(ts); return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`; }
+  function fmtDuration(a, b) {
+    const sec = Math.max(0, Math.round((b - a) / 1000));
+    const min = Math.floor(sec / 60), rem = sec % 60;
+    return min === 0 ? `${rem} сек` : `${min} мин ${pad2(rem)} с`;
+  }
+  function escHtml(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function shortHash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return ((h >>> 0).toString(36).toUpperCase()).padStart(6, '0').slice(0, 6);
+  }
+
+  // Card 1: 5.45x39 cutaway (1-5) + 4 cartridge types (6-9) — pins strictly ON each part
+  const CUTAWAY_PINS = [
+    { id: 'tip',    n: 1, x: 22, y: 12, name: 'Носик пули (оболочка и полость)', desc: 'Биметаллическая оболочка и пустота в носике 7Н6: удлиняет пулю без лишней массы и смещает центр тяжести назад.' },
+    { id: 'core',   n: 2, x: 22, y: 31, name: 'Сердечник и свинцовая рубашка', desc: 'Стальной сердечник (пробитие) и свинцовая вставка внутри пули (~3,4 г).' },
+    { id: 'case',   n: 3, x: 19, y: 54, name: 'Гильза (бутылочная)', desc: 'Объединяет все части патрона, защищает порох от влаги и при выстреле прижимается к патроннику (обтюрация газов).' },
+    { id: 'powder', n: 4, x: 22, y: 69, name: 'Пороховой заряд', desc: 'Бездымный порох: при сгорании создаёт давление газов, разгоняющее пулю до ~880–900 м/с.' },
+    { id: 'primer', n: 5, x: 22, y: 90, name: 'Капсюль-воспламенитель', desc: 'Воспламеняет порох при ударе бойка затвора; пламя проходит через запальные отверстия в донце.' },
+    { id: 'ball',   n: 6, x: 47, y: 56, name: 'Обыкновенный боевой (7Н6 / ПС)', desc: 'Стальной сердечник, окраски на носике пули нет; стык дульца и капсюля покрыт красным лаком-герметизатором.' },
+    { id: 'tracer', n: 7, x: 59, y: 42, name: 'Трассирующий патрон', desc: 'Зелёный носик пули: светящийся состав в донной части для целеуказания и корректировки огня (сильнее загрязняет ствол).' },
+    { id: 'blank',  n: 8, x: 70, y: 56, name: 'Холостой патрон', desc: 'Пули нет, дульце обжато «звёздочкой». Внутри ЕСТЬ порох и капсюль — струя газов опасна в упор!' },
+    { id: 'dummy',  n: 9, x: 82, y: 42, name: 'Учебный патрон (безопасный)', desc: 'Продольные канавки (выштамповки) на гильзе, нет пороха и капсюля — единственный допущенный в класс.' }
+  ];
+
+  // Card 2: Scale comparison of 3 calibers — pins strictly ON each cartridge
+  const CALIBER_PINS = [
+    { id: 'c545', n: 1, x: 28, y: 62, name: '5,45×39 мм (АК-74М, малоимпульсный промежуточный)', desc: 'Пуля ~3,4 г · патрон ~10,5 г (30 шт. ≈ 315 г) · скорость ~880–900 м/с · мягкая отдача, настильная траектория.' },
+    { id: 'c762', n: 2, x: 50, y: 62, name: '7,62×39 мм (АКМ, классический промежуточный)', desc: 'Пуля ~7,9 г · патрон ~16,2 г (30 шт. ≈ 485 г) · скорость ~715 м/с · сильнее отдача, круче траектория, устойчивее через ветки.' },
+    { id: 'c54r', n: 3, x: 72, y: 55, name: '7,62×54R (СВД / ПКМ, винтовочный с закраиной)', desc: 'Гильза 54 мм с выступающей закраиной («R»): пуля ~9,6 г · патрон ~21–23 г · намного выше мощность, вес и отдача.' }
+  ];
+
+  // Card 3: 6 interactive points on disassembled AK-74M magazine — pins strictly ON each part
+  const MAG_PINS = [
+    { id: 'body',      n: 1, x: 22, y: 56, name: 'Корпус магазина (полиамид)', desc: 'Секторный (изогнут из-за конусной гильзы). Передний зацеп, задний опорный выступ и контрольное отверстие на 30 патронов внизу задней стенки.' },
+    { id: 'lips',      n: 2, x: 24, y: 15, name: 'Загибы (губки) горловины', desc: 'Усилены металлом: удерживают верхний патрон под нужным углом подачи. Любой загиб или скол даёт задержки.' },
+    { id: 'follower',  n: 3, x: 43, y: 36, name: 'Подаватель', desc: 'Поднимает патроны вверх; ступенчатый выступ сверху формирует двухрядное (шахматное) расположение.' },
+    { id: 'spring',    n: 4, x: 60, y: 50, name: 'Пружина магазина', desc: 'Изогнутая стальная пружина: сжимается при снаряжении и энергично толкает подаватель вверх.' },
+    { id: 'lockplate', n: 5, x: 79, y: 36, name: 'Стопорная планка', desc: 'На нижнем конце пружины; её выступ заходит в отверстие крышки и запирает её от сползания.' },
+    { id: 'floor',     n: 6, x: 79, y: 66, name: 'Крышка магазина', desc: 'Закрывает корпус снизу; снимается сдвигом вперёд только после утапливания выступа стопорной планки.' }
+  ];
+
+  const Q_REF_PINS = {
+    q2: CUTAWAY_PINS,
+    q3: CUTAWAY_PINS,
+    q4: CALIBER_PINS,
+    q5: CALIBER_PINS,
+    q6: CALIBER_PINS,
+    q8: MAG_PINS,
+    q9: MAG_PINS
+  };
+
+  // Full 40-min lesson notebook: 4 blocks, 22 detailed items (~2 full handwritten pages)
+  const BLOCKS = [
+    {
+      id: 1, title: 'Блок 1 · Патрон vs пуля, устройство 5,45×39 и 4 вида патронов', est: '~6 мин изучения и записи',
+      img: 'img/ammo_02_cutaway.jpg', mode: 'explore_cutaway',
+      captionLeft: 'Кликните по каждой цифре 1–9 прямо на разрезе и 4 патронах, затем запишите конспект',
+      captionRight: 'В тетрадь · 5 полных пунктов (~0,5 стр.)',
+      terms: [
+        ['1. Патрон vs пуля', 'унитарный патрон — единый боеприпас, объединяющий 4 обязательные части: пулю, гильзу, пороховой заряд и капсюль-воспламенитель. Пуля — лишь головной поражающий элемент, вылетающий из ствола.'],
+        ['2. Гильза и капсюль (№3, №5)', 'бутылочная стальная лакированная гильза объединяет все части, защищает порох от влаги (стыки промазаны красным лаком-герметизатором) и при выстреле раздаётся в патроннике, не пуская газы назад (обтюрация). Капсюль в донце воспламеняет порох от удара бойка через запальные отверстия.'],
+        ['3. Внутреннее устройство пули 7Н6 (№1, №2)', 'биметаллическая оболочка (сталь, плакированная томпаком) + стальной сердечник (для пробития) + свинцовая вставка/рубашка + небольшая воздушная полость в носике (удлиняет пулю без лишней массы и смещает центр тяжести назад: стабильна в воздухе, быстро теряет устойчивость в плотной среде).'],
+        ['4. Четыре вида патронов 5,45×39 (№6–9)', 'обыкновенный ПС/7Н6 (№6, носик без окраски); трассирующий (№7, зелёный носик — светящийся состав в донной части для целеуказания и корректировки, сильнее загрязняет ствол и может поджечь сухую траву); холостой (№8, без пули, дульце обжато «звёздочкой», но ЕСТЬ порох и капсюль — опасен в упор!); учебный (№9, продольные выштамповки-канавки на гильзе, нет пороха и капсюля — единственный безопасный для класса).'],
+        ['5. Запреты при обращении с патронами', 'запрещено бросать, нагревать, разбирать боевые и холостые патроны, бить по капсюлю в донце гильзы и смешивать учебные патроны с боевыми/холостыми в одной пачке или магазине.']
+      ]
+    },
+    {
+      id: 2, title: 'Блок 2 · Калибр, маркировка и «граммовки» (5,45 vs 7,62)', est: '~6 мин изучения и записи',
+      img: 'img/ammo_03_calibers.jpg', mode: 'explore_caliber',
+      captionLeft: 'Кликните по цифрам 1–3 на патронах в реальном масштабе, затем перепишите сравнение в тетрадь',
+      captionRight: 'В тетрадь · 6 полных пунктов (~0,5 стр.)',
+      terms: [
+        ['1. Что такое калибр (стандарт РФ)', 'калибр нарезного оружия в РФ — диаметр канала ствола между противоположными ПОЛЯМИ нарезов (выступами), а не между дном углублений-нарезов.'],
+        ['2. Расшифровка маркировки', 'первое число — калибр в мм, второе — номинальная длина одной ГИЛЬЗЫ (не пули и не всего патрона!). Буква «R» (как в 7,62×54R) означает выступающую закраину (рант) на донце гильзы.'],
+        ['3. «Граммовки» и скорости (таблица в тетрадь)', '5,45×39 (№1, АК-74М): пуля ~3,4 г · патрон ~10,5 г · 30 шт. ≈ 315 г · скорость ~880–900 м/с. 7,62×39 (№2, АКМ): пуля ~7,9 г · патрон ~16,2 г · 30 шт. ≈ 485 г · скорость ~715 м/с. 7,62×54R (№3, СВД/ПКМ): пуля ~9,6 г · патрон ~21–23 г.'],
+        ['4. Настильность траектории', 'при гильзе одинаковой длины 39 мм более лёгкая пуля 5,45 разгоняется быстрее (~900 против ~715 м/с), поэтому летит по более пологой (настильной) траектории, меньше проседает и требует меньше поправок прицела.'],
+        ['5. Отдача, кучность и вес боекомплекта', 'малая масса пули 5,45 снижает импульс отдачи и подброс ствола (выше кучность коротких очередей) и позволяет унести на 30–40% больше патронов при том же весе. Тяжёлая пуля 7,62×39 сильнее толкает плечо, но лучше держит направление сквозь густые ветки и лёгкие преграды.'],
+        ['6. Зачем нужен промежуточный патрон', 'патроны 5,45×39 и 7,62×39 — «промежуточные» между пистолетным и мощным винтовочным 7,62×54R (№3): они дают прицельный огонь на 400–500 м при управляемой автоматической стрельбе и носимом боекомплекте на 30-патронных магазинах.']
+      ]
+    },
+    {
+      id: 3, title: 'Блок 3 · Устройство и геометрия магазина АК-74М', est: '~5 мин изучения и записи',
+      img: 'img/ammo_04_magazine_parts.jpg', mode: 'explore_mag',
+      captionLeft: 'Кликните по цифрам 1–6 прямо на деталях магазина, затем перепишите устройство в тетрадь',
+      captionRight: 'В тетрадь · 5 полных пунктов (~0,5 стр.)',
+      terms: [
+        ['1. Пять деталей магазина АК-74М', '1) корпус (№1) из стеклонаполненного полиамида с передним зацепом, задним опорным выступом и контрольным отверстием на 30 патронов внизу задней стенки; 2) подаватель (№3); 3) изогнутая пружина (№4); 4) стопорная планка (№5); 5) нижняя крышка (№6).'],
+        ['2. Загибы (губки) горловины (№2)', 'верхняя часть корпуса усилена стальными вставками; губки удерживают верхний патрон строго под заданным углом подачи в патронник. Любая трещина, скол или погнутость губок вызывает утыкание или двойную подачу.'],
+        ['3. Шахматная укладка и подаватель (№3)', 'ступенчатый выступ сверху подавателя разводит патроны в два ряда в шахматном порядке — это позволяет вместить 30 патронов без чрезмерной длины магазина.'],
+        ['4. Почему магазин изогнут сектором?', 'бутылочная гильза имеет конусность (донце шире передней части), поэтому 30 патронов, прижатых друг к другу, ложатся веером по дуге. У 7,62×39 конусность гильзы ещё сильнее, поэтому магазин АКМ изогнут заметно круче магазина АК-74М.'],
+        ['5. Безопасная разборка магазина для чистки', 'утопить выступ стопорной планки (№5) в круглое отверстие крышки (№6), ПРИДЕРЖИВАЯ планку большим пальцем (иначе сжатая пружина №4 резко выстрелит ею!), сдвинуть крышку вперёд и извлечь пружину с подавателем.']
+      ]
+    },
+    {
+      id: 4, title: 'Блок 4 · Правильное снаряжение, расснаряжение и уход', est: '~5 мин записи',
+      img: 'img/ammo_05_load_unload.jpg', mode: 'static',
+      captionLeft: 'Слева — правильное снаряжение (пулей к выпуклой стенке); справа — расснаряжение сдвигом вперёд',
+      captionRight: 'В тетрадь · 6 полных пунктов (~0,5 стр.)',
+      terms: [
+        ['1. Проверка перед снаряжением', 'осмотреть патроны (без грязи, ржавчины, трещин, вмятин и перекошенной пули) и магазин (чистая шахта, ровные губки, плавный ход подавателя без заеданий).'],
+        ['2. Правильное снаряжение (левая панель)', 'удерживать магазин в левой руке горловиной вверх, выпуклой передней стенкой вперёд/вправо; накладывать патрон на подаватель и утапливать вниз-назад под загибы строго ПУЛЕЙ к выпуклой передней стенке.'],
+        ['3. Контроль 30 патронов и запрет 31-го', 'полноту 30 шт. проверяют через контрольное отверстие внизу задней стенки корпуса (видна гильза 30-го патрона). Силой «вбивать» 31-й нельзя: это перегружает пружину и не даёт примкнуть магазин при закрытом затворе.'],
+        ['4. Правильное расснаряжение (правая панель)', 'держать магазин наклонно над чистым ковриком или подстилкой; большим пальцем сдвигать верхний патрон ВПЕРЁД вдоль оси по направлению пули из-под загибов.'],
+        ['5. Три главных запрета при расснаряжении', '1) нельзя выламывать патрон ВВЕРХ поперёк губок (деформирует загибы → задержки); 2) нельзя давить металлическим стержнем/шомполом в центр донца гильзы (риск накола капсюля!); 3) нельзя ронять патроны на бетон и в песок.'],
+        ['6. Уход за магазином', 'внутреннюю шахту магазина после чистки протирают НАСУХО — обильное масло внутри корпуса моментально собирает пыль и песок, из-за чего подаватель подклинивает.']
+      ]
+    }
+  ];
+
+  // 12 HARD, non-obvious tasks (3 per block), mirrored V1 / V2
+  const QUESTIONS = [
+    {
+      id: 'q1', block: 1, num: 1, kind: 'hotspot', img: 'img/ammo_02_cutaway.jpg', pinsKey: 'cutaway',
+      title: 'Задание 1 · Карточка разреза и видов 5,45×39',
+      v: [
+        {
+          caseText: 'Кликните по цифре прямо на элементе: какая деталь объединяет части патрона и при выстреле раздаётся в патроннике, не давая пороховым газам прорваться назад (обтюрация)?',
+          correctPin: 'case',
+          explain: 'Точка №3 — гильза: в момент выстрела давление прижимает её стенки к патроннику, запирая пороховые газы.'
+        },
+        {
+          caseText: 'Кликните по цифре прямо на патроне: какой из четырёх стоящих справа патронов — ЕДИНСТВЕННЫЙ безопасный для тренировки снаряжения магазина на учебном столе в классе?',
+          correctPin: 'dummy',
+          explain: 'Точка №9 — учебный патрон с продольными выштамповками-канавками на гильзе, без пороха и капсюля.'
+        }
+      ]
+    },
+    {
+      id: 'q2', block: 1, num: 2, kind: 'choice', img: 'img/ammo_02_cutaway.jpg',
+      title: 'Задание 2 · Холостой патрон и полость в носике 7Н6',
+      v: [
+        {
+          caseText: 'На уроке ОБЗР ученик заметил патрон №8 (без пули, дульце обжато «звёздочкой») и предложил тренировать с ним снаряжение и контрольный спуск, раз «пули внутри нет». Какой вывод технически точен?',
+          opts: [
+            { id: 'ok', text: 'Это холостой патрон: внутри сохранены капсюль и порох, струя газов и частиц опасна в упор; для класса допустим только учебный патрон №9 с продольными канавками без пороха и капсюля.' },
+            { id: 'lip', text: 'Это холостой патрон: сам по себе он безопасен даже при спуске в упор, но обжатое «звёздочкой» дульце сразу разгибает металлические губки магазина АК-74М.' },
+            { id: 'mass', text: 'Это учебный патрон старого образца: его не выдают в класс лишь потому, что без пули он на 3,4 г легче и не даёт почувствовать реальное усилие пружины.' },
+            { id: 'tracer', text: 'Это трассирующий патрон без защитного колпачка: вместо пули в дульце запрессован пиротехнический состав, способный воспламениться от трения о подаватель.' }
+          ]
+        },
+        {
+          caseText: 'На разрезе пули 5,45×39 (точка №1) в самой вершине носика видна небольшая пустая полость перед свинцовой вставкой и стальным сердечником. Зачем конструкторы оставили эту пустоту?',
+          opts: [
+            { id: 'ok', text: 'Она удлиняет пулю без лишней массы и смещает центр тяжести назад: в воздухе пуля летит стабильно, а при встрече с плотной средой быстро теряет устойчивость.' },
+            { id: 'damp', text: 'Она работает как сминаемый демпфер при отдаче в магазине, чтобы мягкий носик не расплющивался о переднюю стенку и не вызывал утыкания.' },
+            { id: 'trace', text: 'В неё засыпается микрозаряд трассирующего состава, чтобы при стрельбе на 500–800 м стрелок видел точку попадания без отдельного трассера.' },
+            { id: 'rifling', text: 'Она уменьшает поперечную жёсткость передней части, чтобы пуля мягче врезалась в нарезы и меньше стачивала хромирование ствола.' }
+          ]
+        }
+      ],
+      explain: 'Холостой патрон (№8) содержит порох и капсюль и опасен в упор; полость в носике 7Н6 смещает центр тяжести назад для устойчивости в воздухе и быстрой дестабилизации в плотной среде.'
+    },
+    {
+      id: 'q3', block: 1, num: 3, kind: 'choice', img: 'img/ammo_02_cutaway.jpg',
+      title: 'Задание 3 · Трассирующий патрон и герметизация',
+      v: [
+        {
+          caseText: 'Зачем на стыке дульца гильзы №3 с пулей и по окружности капсюля №5 у штатных боевых патронов 5,45×39 нанесена тонкая полоска красного лака, и к чему ведёт её нарушение?',
+          opts: [
+            { id: 'ok', text: 'Это лак-герметизатор, защищающий пороховой заряд №4 и капсюль №5 от влаги и отсыревания при хранении и в сырую погоду; нарушение герметичности грозит осечкой или затяжным выстрелом.' },
+            { id: 'paint', text: 'Красный лак обозначает повышенную бронебойную мощность патрона, отличая его от обыкновенного без лака.' },
+            { id: 'glue', text: 'Лак служит единственным клеем, удерживающим пулю в гильзе вместо обжима дульца, поэтому без него пуля выпадает в магазине.' },
+            { id: 'lube', text: 'Это специальная твёрдая смазка, которая плавится при выстреле и защищает патронник от нагара.' }
+          ]
+        },
+        {
+          caseText: 'Патрон №7 имеет зелёный носик пули (трассирующий). Для чего его используют при стрельбе и какие два практических ограничения важно учитывать при его применении?',
+          opts: [
+            { id: 'ok', text: 'Светящийся состав в донной части пули нужен для целеуказания и корректировки огня; при этом трассеры сильнее загрязняют/изнашивают канал ствола и способны поджечь сухую траву.' },
+            { id: 'armor', text: 'Зелёный носик означает усиленный вольфрамовый сердечник для пробития брони; ограничение одно — им запрещено стрелять одиночными выстрелами.' },
+            { id: 'school', text: 'Зелёный носик — это маркировка безопасного учебного патрона для тира; ограничение — его нельзя снаряжать больше 10 штук в один магазин.' },
+            { id: 'quiet', text: 'Трассирующий состав снижает давление газов в стволе для бесшумной стрельбы; ограничение — пуля летит не дальше 100 метров.' }
+          ]
+        }
+      ],
+      explain: 'Красный лак герметизирует порох и капсюль от влаги. Трассирующий патрон (№7, зелёный носик) служит для целеуказания и корректировки огня, но сильнее загрязняет ствол и пожароопасен на сухой траве.'
+    },
+    {
+      id: 'q4', block: 2, num: 4, kind: 'choice', img: 'img/ammo_03_calibers.jpg',
+      title: 'Задание 4 · Калибр и физика траектории',
+      v: [
+        {
+          caseText: 'На карточке №1 и №2 стоят 5,45×39 и 7,62×39. Общая высота обоих патронов около 56–57 мм, хотя в маркировке указано «39». Что точно обозначают оба числа в «5,45×39» по стандарту РФ?',
+          opts: [
+            { id: 'ok', text: '5,45 мм — диаметр канала ствола между противоположными полями нарезов; 39 мм — номинальная длина одной гильзы без выступающей части пули.' },
+            { id: 'bullet', text: '5,45 мм — точный наружный диаметр ведущей части пули по оболочке; 39 мм — общая длина патронника вместе с пульным входом.' },
+            { id: 'grooves', text: '5,45 мм — расстояние между дном противоположных углублений-нарезов ствола; 39 мм — длина пули вместе с дульцем гильзы.' },
+            { id: 'neck', text: '5,45 мм — внутренний диаметр дульца гильзы до посадки пули; 39 мм — расчётная навеска порохового заряда в сотых долях грамма.' }
+          ]
+        },
+        {
+          caseText: 'Глядя на карточку (№1 и №2), ученик утверждает: «У 7,62×39 пуля тяжелее более чем вдвое (~7,9 г против ~3,4 г), значит она вылетает быстрее и летит более прямолинейно, меньше проседая». Где ошибка?',
+          opts: [
+            { id: 'ok', text: 'При гильзе той же длины 39 мм более лёгкая пуля 5,45 разгоняется быстрее (~880–900 против ~715 м/с), поэтому именно у 5,45 траектория более настильная, а у тяжёлой 7,62 — круче.' },
+            { id: 'drag', text: 'Ошибка только в траектории: тяжёлая 7,62 действительно вылетает быстрее из-за большего объёма пороха, но резко тормозится воздухом из-за широкого носика.' },
+            { id: 'spin', text: 'Обе цифры скорости верны, но в стволе 7,62 шаг нарезов длиннее, поэтому тяжёлая пуля проседает раньше, несмотря на более высокую начальную скорость.' },
+            { id: 'equal', text: 'Начальная скорость у обоих патронов почти одинакова (~800 м/с), так как длина гильзы 39 мм жёстко ограничивает максимальное давление пороховых газов.' }
+          ]
+        }
+      ],
+      explain: 'В РФ калибр меряют по полям нарезов, второе число — длина гильзы (39 мм). Лёгкая пуля 5,45 разгоняется до ~880–900 м/с и летит настильнее 7,62×39 (~715 м/с).'
+    },
+    {
+      id: 'q5', block: 2, num: 5, kind: 'choice', img: 'img/ammo_03_calibers.jpg',
+      title: 'Задание 5 · «Граммовки», отдача и кустарник',
+      v: [
+        {
+          caseText: 'Ограничение по весу одних только патронов — около 2,5 кг. Сопоставьте «граммовки» №1 (5,45×39 · ~10,5 г) и №2 (7,62×39 · ~16,2 г) и выберите точный практический вывод:',
+          opts: [
+            { id: 'ok', text: 'Патронов 5,45×39 в 2,5 кг поместится примерно на треть больше (~235–240 против ~150–155), а отдача на очередях мягче; но через густые ветки тяжёлая 7,62 держит курс стабильнее.' },
+            { id: 'same', text: 'Число патронов почти совпадёт (~180 против ~165), потому что гильзы одной длины 39 мм, а плюс 5,45×39 сводится к меньшему отклонению в лесу и кустарнике.' },
+            { id: 'double', text: 'Патронов 5,45×39 поместится вдвое больше (~310 против ~155), но из-за высокой скорости ~900 м/с их отдача и подброс ствола при автоматическом огне сильнее, чем у 7,62×39.' },
+            { id: 'heavycase', text: 'По числу полных магазинов в 2,5 кг выигрывает 7,62×39, так как для пули 5,45 с пустотой в носике требуется более толстостенная и тяжёлая стальная гильза.' }
+          ]
+        },
+        {
+          caseText: 'Один стрелок отстрелял короткие очереди из АК-74М (№1) и АКМ (№2). Почему кучность очереди обычно выше у 5,45×39, но сквозь плотные ветки чаще выигрывает 7,62×39?',
+          opts: [
+            { id: 'ok', text: 'Лёгкая пуля 5,45 (~3,4 г) даёт меньший импульс отдачи и подброса, но легче отклоняется от касания веток; тяжёлая 7,62 (~7,9 г) сильнее толкает плечо, зато устойчивее на преградах.' },
+            { id: 'nodtk', text: 'На АК-74М нет дульного тормоза, поэтому ствол не вибрирует на очереди, а пуля 7,62×39 проходит кусты лучше за счёт начальной скорости, которая выше на 170 м/с.' },
+            { id: 'tail', text: 'Пуля 5,45×39 имеет более тяжёлую донную часть, что повышает кучность очередей, но в кустарнике её тормозит более широкая конусная гильза.' },
+            { id: 'rpm', text: 'Импульс отдачи у обоих промежуточных патронов с гильзой 39 мм одинаков — кучность АК-74М выше исключительно из-за сниженного вдвое темпа стрельбы.' }
+          ]
+        }
+      ],
+      explain: '30 патронов 5,45×39 весят ~315 г, а 7,62×39 — ~485 г. Малый импульс 5,45 даёт запас боекомплекта и кучность очередей, а большая масса 7,62 (7,9 г) устойчивее на ветках.'
+    },
+    {
+      id: 'q6', block: 2, num: 6, kind: 'choice', img: 'img/ammo_03_calibers.jpg',
+      title: 'Задание 6 · Промежуточный vs винтовочный (№3)',
+      v: [
+        {
+          caseText: 'На карточке справа (№3) стоит винтовочный патрон 7,62×54R (СВД/ПКМ). Что означает буква «R» в его названии и почему в штурмовом автомате на 30 патронов используют промежуточные №1/№2, а не №3?',
+          opts: [
+            { id: 'ok', text: '«R» обозначает выступающую закраину (рант) на донце гильзы; для автомата патрон №3 слишком тяжёл (~22 г) и даёт чрезмерную отдачу на очередях, а закраина усложняет подачу из ёмкого магазина.' },
+            { id: 'rus', text: '«R» означает «российский» (Russian); его не ставят в АК-74М только потому, что он пробивает насквозь стальную крышку ствольной коробки при откате.' },
+            { id: 'short', text: '«R» означает «укороченный для пулемёта»; на самом деле он слабее 5,45×39 и применяется только на дистанциях до 150 метров.' },
+            { id: 'recoil', text: '«R» означает «усиленный сердечник»; отдача у №3 ниже, чем у 5,45×39, за счёт большей массы самой винтовки, но гильза 54 мм не имеет пороха.' }
+          ]
+        },
+        {
+          caseText: 'Сопоставьте массу 30 патронов для трёх калибров на карточке: №1 (5,45×39 ≈ 315 г), №2 (7,62×39 ≈ 485 г) и №3 (7,62×54R ≈ 660 г). Какую главную боевую задачу решил переход к «промежуточным» патронам №1 и №2?',
+          opts: [
+            { id: 'ok', text: 'Совместить достаточную дальность прицельного огня (400–500 м) с управляемой автоматической стрельбой с рук и большим носимым боекомплектом без перегрузки стрелка.' },
+            { id: 'sniper', text: 'Полностью заменить снайперские винтовки и пулемёты на дистанциях свыше 1000 метров за счёт укороченной гильзы 39 мм.' },
+            { id: 'pistol', text: 'Уменьшить длину патрона до размеров пистолетного 9×18 мм, чтобы использовать одни и те же магазины для пистолета и автомата.' },
+            { id: 'cost', text: 'Отказаться от стальных сердечников и пороховых зарядов в пользу более дешёвых свинцовых безоболочечных пуль.' }
+          ]
+        }
+      ],
+      explain: '«R» — выступающая закраина (рант). Промежуточные патроны (№1, №2) созданы для баланса: дальность 400–500 м + управляемая очередь + носимый вес боекомплекта.'
+    },
+    {
+      id: 'q7', block: 3, num: 7, kind: 'hotspot', img: 'img/ammo_04_magazine_parts.jpg', pinsKey: 'mag',
+      title: 'Задание 7 · Карточка разборки магазина',
+      v: [
+        {
+          caseText: 'Кликните по цифре прямо на детали: какая деталь своим выступом запирает нижнюю крышку магазина от сползания под давлением пружины (её нужно утопить при разборке)?',
+          correctPin: 'lockplate',
+          explain: 'Точка №5 — стопорная планка: её центральный выступ заходит в отверстие крышки №6 и фиксирует крышку.'
+        },
+        {
+          caseText: 'Кликните по цифре прямо на детали: какая деталь благодаря ступенчатому выступу сверху задаёт патронам правильное двухрядное (шахматное) расположение?',
+          correctPin: 'follower',
+          explain: 'Точка №3 — подаватель: крепится на верхнем конце пружины и разводит патроны в два шахматных ряда.'
+        }
+      ]
+    },
+    {
+      id: 'q8', block: 3, num: 8, kind: 'choice', img: 'img/ammo_04_magazine_parts.jpg',
+      title: 'Задание 8 · Геометрия и разборка магазина',
+      v: [
+        {
+          caseText: 'Почему магазин АК-74М на 30 патронов сделан изогнутым (секторным), а не прямым, и к чему приведёт погнутость верхних металлических загибов (губок) горловины №2?',
+          opts: [
+            { id: 'ok', text: 'Изгиб задаёт конусность бутылочной гильзы (донце шире дульца — 30 патронов ложатся веером по дуге); погнутые губки меняют угол подачи и вызывают утыкание или двойную подачу.' },
+            { id: 'prone', text: 'Изгиб нужен для эргономики при стрельбе лёжа, чтобы корпус не упирался в грунт; погнутые губки не влияют на подачу, но мешают защёлкнуть магазин в автомате.' },
+            { id: 'balance', text: 'Изгиб выравнивает центр тяжести автомата при расходе патронов; деформация губок приведёт лишь к тому, что через контрольное отверстие не будет виден 30-й патрон.' },
+            { id: 'spring', text: 'Изгиб не даёт пружине №4 сжиматься строго по прямой и «садиться» при хранении; губки №2 служат только пыльником, защищая шахту от песка.' }
+          ]
+        },
+        {
+          caseText: 'При чистке магазина АК-74М ученик с силой толкает крышку №6 вперёд, но она не сдвигается. Как правильно снять крышку и какую главную осторожность соблюдать в этот момент?',
+          opts: [
+            { id: 'ok', text: 'Утопить выступ стопорной планки №5 в отверстии крышки №6 и, ПРИДЕРЖИВАЯ планку большим пальцем, сдвинуть крышку вперёд — иначе сжатая пружина №4 резко выбросит планку.' },
+            { id: 'pry', text: 'Поддеть крышку №6 отвёрткой с переднего края и сдвинуть её назад до щелчка; придерживать ничего не нужно, так как пружина №4 закреплена в верхней части корпуса.' },
+            { id: 'top', text: 'Сначала извлечь подаватель №3 вверх через губки горловины, полностью сняв нагрузку с пружины, после чего крышка №6 сама выскользнет вниз.' },
+            { id: 'hole', text: 'Нажать выколоткой в контрольное отверстие внизу задней стенки корпуса №1 — оно одновременно служит скрытой защёлкой крышки №6.' }
+          ]
+        }
+      ],
+      explain: 'Изгиб корпуса продиктован конусностью гильзы; губки №2 задают угол подачи. Крышку №6 снимают после утапливания выступа стопорной планки №5, обязательно придерживая пружину.'
+    },
+    {
+      id: 'q9', block: 3, num: 9, kind: 'choice', img: 'img/ammo_04_magazine_parts.jpg',
+      title: 'Задание 9 · Изгиб 5,45 vs 7,62 и удар горловиной',
+      v: [
+        {
+          caseText: 'Если поставить рядом 30-патронные магазины АК-74М (5,45×39) и АКМ (7,62×39), магазин АКМ изогнут заметно круче («бананом»). Чем вызвана эта разница в кривизне корпуса №1?',
+          opts: [
+            { id: 'ok', text: 'У патрона 7,62×39 конусность гильзы сильнее (донце заметно шире передней части), поэтому 30 сложенных вплотную патронов образуют дугу меньшего радиуса, чем более цилиндричные 5,45×39.' },
+            { id: 'count', text: 'Магазин АКМ вмещает 40 патронов вместо 30, поэтому его корпус пришлось загнуть сильнее, чтобы он не упирался в землю.' },
+            { id: 'material', text: 'Стальной корпус АКМ легче гнуть в дугу на штампе, а полиамидный корпус АК-74М не выдерживает сильного изгиба.' },
+            { id: 'weight', text: 'Более сильный изгиб магазина АКМ нужен только для того, чтобы перенести центр тяжести вперёд и компенсировать отсутствие ДТК.' }
+          ]
+        },
+        {
+          caseText: 'Ученик уронил снаряжённый магазин горловиной №2 вниз на бетонный пол. Корпус №1 снаружи целый, но при подаче на макете патроны начали «клевать» носом и утыкаться. Что пострадало?',
+          opts: [
+            { id: 'ok', text: 'От удара погнулись или получили скол усиленные загибы (губки) №2 — изменился угол удержания верхнего патрона и геометрия выхода на линию досылания.' },
+            { id: 'floor', text: 'При ударе горловиной вниз всегда ломается нижняя крышка №6, из-за чего пропадает натяжение пружины №4.' },
+            { id: 'hole', text: 'Заклинило контрольное отверстие внизу задней стенки корпуса №1, и внутри шахты образовался воздушный карман.' },
+            { id: 'plate', text: 'Стопорная планка №5 провернулась поперёк корпуса и перевернула нижние патроны пулями назад.' }
+          ]
+        }
+      ],
+      explain: 'Кривизна магазина напрямую повторяет конусность гильзы (у 7,62×39 она выше). Падение горловиной вниз деформирует губки №2 и нарушает угол подачи патронов.'
+    },
+    {
+      id: 'q10', block: 4, num: 10, kind: 'choice', img: 'img/ammo_06_mag_error.jpg',
+      title: 'Задание 10 · Найди ошибку на карточке снаряжения',
+      v: [
+        {
+          caseText: 'Внимательно сравните положение рук, магазина и патронов на карточке. Какая именно ошибка допущена на кадре и чем она опасна?',
+          opts: [
+            { id: 'ok', text: 'Верхний патрон подают задом наперёд (пулей к вогнутой задней стенке с опорным выступом вместо выпуклой передней) — гарантированы клин в горловине и задержка при досылании.' },
+            { id: 'hand', text: 'Патрон ориентирован верно (для перекладки на второй ряд шахматной укладки), но ошибка в хвате: магазин положено держать в правой руке, а утапливать патрон левой.' },
+            { id: 'mat', text: 'Патрон вставлен правильно, но нарушена ТБ раскладки: патроны запрещено выкладывать на резиновый коврик без картонной пачки из-за риска замятия дульца.' },
+            { id: 'caliber', text: 'Направление пули выбрано верно, но ошибка в несовпадении калибра: в полимерный магазин АК-74М пытаются снарядить патрон 7,62×39, который шире горловины.' }
+          ]
+        },
+        {
+          caseText: 'Посмотрите на два патрона, уже уложенных внутри горловины, и на патрон в правой руке. Какой точный признак на карточке выдаёт грубую ошибку снаряжения?',
+          opts: [
+            { id: 'ok', text: 'Уложенные патроны лежат пулями вправо (к выпуклой передней стенке), а очередной патрон развёрнут пулей влево (к заднему выступу) — все 30 пуль обязаны смотреть строго к выпуклой стенке.' },
+            { id: 'stagger', text: 'В горловине видны сразу две пули со смещением вправо-влево, тогда как в секторном магазине 5,45×39 патроны должны располагаться строго в один вертикальный столбик.' },
+            { id: 'paint', text: 'На носиках пуль отсутствует зелёная или красная маркировка, а без цветовой полосы на носике в школьный магазин АК-74М запрещено снаряжать любые патроны.' },
+            { id: 'tilt', text: 'Корпус магазина удерживается почти вертикально: при снаряжении его необходимо положить плашмя на стол, чтобы не перекашивался подаватель.' }
+          ]
+        }
+      ],
+      explain: 'Все нижние патроны лежат пулями вправо (к выпуклой передней стенке), а верхний подают пулей влево — задом наперёд!'
+    },
+    {
+      id: 'q11', block: 4, num: 11, kind: 'choice', img: 'img/ammo_05_load_unload.jpg',
+      title: 'Задание 11 · Расснаряжение и контроль 30 патронов',
+      v: [
+        {
+          caseText: 'При расснаряжении один ученик поддевает верхний патрон ВВЕРХ поперёк губок, а второй предлагает быстрее выталкивать патроны, упирая металлический стержень ровно в центр донца гильзы. Какая оценка верна?',
+          opts: [
+            { id: 'ok', text: 'Оба приёма запрещены: выламывание вверх гнёт загибы-губки (пойдут задержки), а нажим металлом в центр донца опасен наколом капсюля; правильно — сдвигать патрон пальцем вперёд по направлению пули.' },
+            { id: 'firstok', text: 'Первый приём (поддевать вверх) допустим, так как губки полимерного магазина усилены сталью, а запрещён только второй — металл царапает защитный лак на гильзе.' },
+            { id: 'secondok', text: 'Запрещён только первый приём (гнёт губки); выталкивать патроны металлическим стержнем в центр донца разрешено, если магазин наклонён над мягким резиновым ковриком.' },
+            { id: 'speed', text: 'Оба приёма разрешены на нормативе по быстрому расснаряжению, если предварительно сдвинуть нижнюю крышку магазина на пару миллиметров для ослабления пружины.' }
+          ]
+        },
+        {
+          caseText: 'Как быстро проверить, что в чёрном полимерном магазине АК-74М действительно ровно 30 патронов (а не 27–28), не расснаряжая его, и почему нельзя силой «вбивать» 31-й?',
+          opts: [
+            { id: 'ok', text: 'Посмотреть в контрольное отверстие внизу задней стенки корпуса (при 30 патронах в нём виден нижний патрон); 31-й перегружает пружину и мешает примкнуть магазин при закрытом затворе.' },
+            { id: 'front', text: 'Сверить положение подавателя через вертикальную прорезь на передней выпуклой стенке у зацепа; 31-й патрон входит штатно, но повышает темп стрельбы.' },
+            { id: 'shake', text: 'Встряхнуть магазин: при полном снаряжении нет люфта пружины; корпус АК-74М рассчитан с запасом на 32 патрона, поэтому 31-й не мешает примыканию.' },
+            { id: 'stud', text: 'Надавить пальцем на выступ стопорной планки в нижней крышке: если выступ перестал утапливаться, значит внутри ровно 30 патронов.' }
+          ]
+        }
+      ],
+      explain: 'Расснаряжать только сдвигом вперёд вдоль оси пули. Полноту 30 шт. проверяют через контрольное отверстие внизу задней стенки; 31-й перегружает пружину и мешает примыканию.'
+    },
+    {
+      id: 'q12', block: 4, num: 12, kind: 'choice', img: 'img/ammo_01_cover.jpg',
+      title: 'Задание 12 · Уход за магазином и грязные патроны',
+      v: [
+        {
+          caseText: 'После чистки магазина от песка ученик обильно смазал внутренние стенки полиамидного корпуса и пружину густым оружейным маслом, «чтобы патроны скользили быстрее». Почему на практике это вызовет задержку?',
+          opts: [
+            { id: 'ok', text: 'Обильное масло внутри шахты магазина мгновенно притягивает пыль и песок, превращая их в липкую абразивную кашу, из-за которой подаватель и патроны начинают заедать; внутри шахту протирают насухо.' },
+            { id: 'melt', text: 'Оружейное масло за 10 минут растворяет стеклонаполненный полиамид корпуса АК-74М и размягчает его стенки.' },
+            { id: 'powder', text: 'Масло мгновенно просачивается через стальную стенку гильзы и полностью растворяет бездымный порох за полчаса.' },
+            { id: 'good', text: 'Никакой задержки не будет — наоборот, по уставу внутреннюю полость магазина положено заполнять тонким слоем смазки перед каждым снаряжением.' }
+          ]
+        },
+        {
+          caseText: 'Перед снаряжением магазина среди учебных/боевых патронов попался патрон с глубокой поперечной вмятиной на гильзе и погнутой, шатающейся пулей. Как правильно с ним поступить?',
+          opts: [
+            { id: 'ok', text: 'Отбраковать и НЕ снаряжать в магазин: мятая гильза или перекошенная пуля вызовут утыкание при досылании, клин в патроннике или задержку при экстракции.' },
+            { id: 'bottom', text: 'Снарядить его самым первым (на самое дно магазина) — давление верхних 29 патронов постепенно выровняет его корпус и пулю.' },
+            { id: 'hammer', text: 'Аккуратно выровнять пулю пассатижами и простучать вмятину на гильзе пеналом, после чего спокойно снарядить в магазин.' },
+            { id: 'oil', text: 'Смазать мятый патрон маслом для более лёгкого входа в патронник и поставить самым верхним, чтобы отстрелять его первым.' }
+          ]
+        }
+      ],
+      explain: 'Внутреннюю шахту магазина после чистки протирают насухо (масло собирает песок!). Мятые, грязные и деформированные патроны отбраковывают и в магазин не снаряжают.'
+    }
+  ];
+
+  const ORDER_MAPS = {
+    0: { q2:[1,0,2,3], q3:[2,0,3,1], q4:[2,3,0,1], q5:[3,0,1,2], q6:[1,2,0,3], q8:[1,2,3,0], q9:[3,1,0,2], q10:[2,0,3,1], q11:[3,1,0,2], q12:[1,3,2,0] },
+    1: { q2:[2,3,0,1], q3:[1,2,0,3], q4:[1,0,3,2], q5:[0,2,3,1], q6:[3,0,2,1], q8:[3,0,1,2], q9:[2,0,3,1], q10:[1,3,2,0], q11:[2,0,1,3], q12:[0,2,1,3] }
+  };
+
+  // Full 18-screen 40-min lesson flow
+  const SCREENS = [
+    { type: 'start' },
+    { type: 'note', blockIndex: 0 },
+    { type: 'question', qIndex: 0 },
+    { type: 'question', qIndex: 1 },
+    { type: 'question', qIndex: 2 },
+    { type: 'note', blockIndex: 1 },
+    { type: 'question', qIndex: 3 },
+    { type: 'question', qIndex: 4 },
+    { type: 'question', qIndex: 5 },
+    { type: 'note', blockIndex: 2 },
+    { type: 'question', qIndex: 6 },
+    { type: 'question', qIndex: 7 },
+    { type: 'question', qIndex: 8 },
+    { type: 'note', blockIndex: 3 },
+    { type: 'question', qIndex: 9 },
+    { type: 'question', qIndex: 10 },
+    { type: 'question', qIndex: 11 },
+    { type: 'summary' }
+  ];
+
+  const saved = loadSession();
+  const state = {
+    variant: saved ? saved.variant : initialVariant(),
+    screen: saved ? (saved.finishedAt ? SCREENS.length - 1 : Math.min(saved.screen || 1, SCREENS.length - 1)) : 0,
+    studentName: saved ? (saved.studentName || '') : '',
+    studentClass: saved ? (saved.studentClass || '8А') : '8А',
+    started: saved ? !!saved.started : false,
+    startedAt: saved ? (saved.startedAt || null) : null,
+    finishedAt: saved ? (saved.finishedAt || null) : null,
+    exploreCutawayPin: 'case',
+    exploreCaliberPin: 'c545',
+    exploreMagPin: 'body',
+    notesChecked: saved && saved.notesChecked ? saved.notesChecked : { 1: false, 2: false, 3: false, 4: false },
+    draft: {},
+    answers: saved && saved.answers ? saved.answers : {},
+    locked: saved && saved.locked ? saved.locked : {}
+  };
+
+  function getPinsByKey(key) {
+    if (key === 'cutaway') return CUTAWAY_PINS;
+    if (key === 'caliber') return CALIBER_PINS;
+    return MAG_PINS;
+  }
+
+  function getOrderedOpts(q) {
+    const base = q.v[state.variant].opts;
+    return ORDER_MAPS[state.variant][q.id].map((i) => base[i]);
+  }
+
+  function isQCorrect(q) {
+    const vData = q.v[state.variant];
+    const ans = state.answers[q.id];
+    if (q.kind === 'choice') return ans === 'ok';
+    if (q.kind === 'hotspot') return ans === vData.correctPin;
+    return false;
+  }
+
+  function computeScore() {
+    const list = QUESTIONS.map((q) => isQCorrect(q));
+    return { list, total: list.filter(Boolean).length };
+  }
+
+  function gradeMeta(score) {
+    if (score >= 11) return { label: '«5»', cls: 'grade-5' };
+    if (score >= 9) return { label: '«4»', cls: 'grade-4' };
+    if (score >= 7) return { label: '«3»', cls: 'grade-3' };
+    return { label: '«2»', cls: 'grade-2' };
+  }
+
+  function renderNavRow(showBack, nextLabel, nextAction, nextDisabled) {
+    return `<div class="nav-row">
+      ${showBack ? '<button type="button" class="btn" id="backBtn">← Назад</button>' : '<span></span>'}
+      <button type="button" class="btn primary" id="nextBtn" data-action="${nextAction}" ${nextDisabled ? 'disabled' : ''}>${nextLabel}</button>
+    </div>`;
+  }
+
+  let lastRenderedScreen = -1;
+
+  function render() {
+    const app = document.getElementById('app');
+    const screenChanged = state.screen !== lastRenderedScreen;
+    const savedY = screenChanged ? 0 : (window.scrollY || window.pageYOffset || 0);
+    const totalScreens = SCREENS.length;
+    const scr = SCREENS[state.screen];
+
+    document.getElementById('stepLabel').textContent = `Экран ${state.screen + 1} из ${totalScreens}`;
+    document.getElementById('progressFill').style.width = `${Math.round(((state.screen + 1) / totalScreens) * 100)}%`;
+
+    let html = '';
+
+    if (scr.type === 'start') {
+      const classes = ['8А','8Б','8В','8Г','8Д','9А','9Б','9В','9Г','10А','10Б','11А','11Б'];
+      const canStart = state.studentName.trim().length >= 2;
+      html = `<section class="splash">
+        <div class="stage-card">
+          <div class="media-box"><img src="img/ammo_01_cover.jpg" alt="Учебный стол ОБЗР: магазин АК-74М, учебные патроны и штангенциркуль"></div>
+          <div class="stage-caption">
+            <span>Полный конспект в тетрадь (~2 стр., 4 блока) + 12 сложных заданий</span>
+            <span>~40 мин (полный урок) · 1 вкладка · 0 ₽ · без звука и таймеров</span>
+          </div>
+        </div>
+        <div class="side-card">
+          <div class="kicker accent">ОБЗР · 8–11 классы · Полный урок и допуск к практике с магазином</div>
+          <h1>Патрон, калибр и снаряжение магазина (5,45×39)</h1>
+          <p><strong>Порядок работы на урок:</strong> изучите схемы (кликайте по цифрам прямо на деталях), перепишите в тетрадь все 4 блока конспекта (~2 страницы), выполните 12 непростых заданий и покажите учителю итоговый цветной экран рядом с открытой тетрадью.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="studentNameInput">Фамилия и имя</label>
+              <input id="studentNameInput" class="input" type="text" maxlength="40" placeholder="Например: Соколов Артём" value="${escHtml(state.studentName)}" ${state.started ? 'disabled' : ''}>
+            </div>
+            <div class="field">
+              <label for="studentClassSelect">Класс</label>
+              <select id="studentClassSelect" class="select" ${state.started ? 'disabled' : ''}>
+                ${classes.map((c) => `<option value="${c}" ${state.studentClass === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="privacy-note">
+            <strong>Приватность (ФЗ-152):</strong> имя и класс никуда в сеть не отправляются — остаются только на вашем экране для показа учителю. Вариант назначается автоматически.
+          </div>
+          ${renderNavRow(false, state.started ? 'Продолжить урок →' : 'Начать урок →', 'startLesson', !canStart)}
+        </div>
+      </section>`;
+    } else if (scr.type === 'note') {
+      const b = BLOCKS[scr.blockIndex];
+      const checked = !!state.notesChecked[b.id];
+      let pinsHtml = '', pinInfoHtml = '';
+      if (b.mode !== 'static') {
+        const pins = b.mode === 'explore_cutaway' ? CUTAWAY_PINS : (b.mode === 'explore_caliber' ? CALIBER_PINS : MAG_PINS);
+        const activeId = b.mode === 'explore_cutaway' ? state.exploreCutawayPin : (b.mode === 'explore_caliber' ? state.exploreCaliberPin : state.exploreMagPin);
+        const activePin = pins.find((p) => p.id === activeId) || pins[0];
+        pinsHtml = pins.map((p) => `<button type="button" class="pin ${p.id === activePin.id ? 'active' : ''}" style="left:${p.x}%;top:${p.y}%" data-explore="${b.mode}:${p.id}" title="${escHtml(p.name)}">${p.n}</button>`).join('');
+        pinInfoHtml = `<div class="pin-info"><strong>${activePin.n}. ${activePin.name}</strong><span>${activePin.desc}</span></div>`;
+      }
+      html = `<section class="spread">
+        <div class="stage-card">
+          <div class="media-box"><img src="${b.img}" alt="${escHtml(b.title)}">${pinsHtml}</div>
+          ${pinInfoHtml}
+          <div class="stage-caption"><span>${b.captionLeft}</span><span>${b.captionRight}</span></div>
+        </div>
+        <div class="side-card">
+          <div class="kicker accent">Конспект в тетрадь · ${b.est}</div>
+          <h2>${b.title}</h2>
+          <div class="notebook-box">
+            <div class="notebook-head">
+              <span class="notebook-title">Записать в тетрадь полностью</span>
+              <span class="badge accent">Блок ${b.id} из 4</span>
+            </div>
+            <ul class="term-list">
+              ${b.terms.map(([t, d]) => `<li class="term-item"><strong>${t}</strong> — ${d}</li>`).join('')}
+            </ul>
+          </div>
+          <label class="check-copy ${checked ? 'checked' : ''}">
+            <input type="checkbox" id="noteCheck" data-block="${b.id}" ${checked ? 'checked' : ''}>
+            <span>Записал(а) все пункты Блока ${b.id} в тетрадь</span>
+          </label>
+          ${renderNavRow(true, `К заданиям Блока ${b.id} →`, 'goNext', !checked)}
+        </div>
+      </section>`;
+    } else if (scr.type === 'question') {
+      const q = QUESTIONS[scr.qIndex];
+      const vData = q.v[state.variant];
+      const locked = !!state.locked[q.id];
+      const isOk = locked && isQCorrect(q);
+      const isLastQ = scr.qIndex === QUESTIONS.length - 1;
+      const explainText = vData.explain || q.explain;
+
+      let stageExtra = '', rightBody = '', canConfirm = false;
+
+      if (q.kind === 'choice') {
+        const cur = locked ? state.answers[q.id] : state.draft[q.id];
+        const opts = getOrderedOpts(q);
+        canConfirm = !!cur;
+        if (Q_REF_PINS[q.id]) {
+          stageExtra = Q_REF_PINS[q.id].map((p) => `<span class="pin static" style="left:${p.x}%;top:${p.y}%">${p.n}</span>`).join('');
+        }
+        rightBody = `<div class="choices">
+          ${opts.map((o, i) => {
+            let cls = '';
+            if (locked) { if (o.id === 'ok') cls = 'revealed-ok'; else if (o.id === cur) cls = 'revealed-bad'; }
+            else if (cur === o.id) cls = 'selected';
+            return `<button type="button" class="choice-btn ${cls}" data-pick="${q.id}:${o.id}" ${locked ? 'disabled' : ''}>
+              <span class="choice-mark">${String.fromCharCode(1040 + i)}</span><span>${o.text}</span>
+            </button>`;
+          }).join('')}
+        </div>`;
+      } else if (q.kind === 'hotspot') {
+        const pins = getPinsByKey(q.pinsKey);
+        const cur = locked ? state.answers[q.id] : state.draft[q.id];
+        canConfirm = !!cur;
+        const chosenPin = pins.find((p) => p.id === cur);
+        stageExtra = pins.map((p) => {
+          let cls = '';
+          if (locked) { if (p.id === vData.correctPin) cls = 'ok'; else if (p.id === cur) cls = 'bad'; }
+          else if (p.id === cur) cls = 'active';
+          return `<button type="button" class="pin ${cls}" style="left:${p.x}%;top:${p.y}%" data-pinpick="${q.id}:${p.id}" ${locked ? 'disabled' : ''}>${p.n}</button>`;
+        }).join('');
+        rightBody = `<div class="rule-strip"><strong>Выбрано на карточке:</strong> ${chosenPin ? `точка №${chosenPin.n}` : 'кликните по цифре прямо на детали слева (или ниже).'}</div>
+        <div class="variants">
+          ${pins.map((p) => {
+            let cls = '';
+            if (locked) { if (p.id === vData.correctPin) cls = 'ok'; else if (p.id === cur) cls = 'bad'; }
+            else if (p.id === cur) cls = 'selected';
+            return `<button type="button" class="btn small-btn ${cls}" style="${cls==='ok'?'background:var(--ok-bg);border-color:var(--ok-line)':cls==='bad'?'background:var(--warn-bg);border-color:var(--warn-line)':''}" data-pinpick="${q.id}:${p.id}" ${locked ? 'disabled' : ''}>№${p.n}</button>`;
+          }).join('')}
+        </div>`;
+      }
+
+      html = `<section class="spread">
+        <div class="stage-card">
+          <div class="media-box"><img src="${q.img}" alt="${escHtml(q.title)}">${stageExtra}</div>
+          <div class="stage-caption">
+            <span>Блок ${q.block} из 4 · Задание ${q.num} из ${QUESTIONS.length}</span>
+            <span>${locked ? 'Ответ зафиксирован' : (q.kind === 'hotspot' ? 'Кликните точку на карточке' : 'Выберите 1 точный ответ из 4')}</span>
+          </div>
+        </div>
+        <div class="side-card">
+          <div class="kicker">Проверка по карточке · ${q.num} / ${QUESTIONS.length}</div>
+          <h2>${q.title}</h2>
+          <div class="case-box">${vData.caseText}</div>
+          ${rightBody}
+          ${locked ? `<div class="outcome-box ${isOk ? 'ok' : 'bad'}">
+            <strong>${isOk ? 'Верно (+1 балл)' : 'Ошибка (0 баллов)'}</strong>
+            <p class="small" style="color:var(--ink)">${explainText}</p>
+          </div>` : ''}
+          ${renderNavRow(true, locked ? (isLastQ ? 'Показать итог →' : 'Дальше →') : 'Подтвердить', locked ? 'goNext' : `confirmQ:${q.id}`, !locked && !canConfirm)}
+        </div>
+      </section>`;
+    } else {
+      const { list, total } = computeScore();
+      const gm = gradeMeta(total);
+      const notesDone = Object.values(state.notesChecked).filter(Boolean).length;
+      const startTs = state.startedAt || Date.now();
+      const finishTs = state.finishedAt || Date.now();
+      const bits = list.map((x) => (x ? '1' : '0')).join('');
+      const code = `AMMO-V${state.variant + 1}-${shortHash(`${state.studentName}|${state.studentClass}|${bits}|${fmtTime(startTs)}|${fmtTime(finishTs)}`)}`;
+
+      html = `<section class="splash" style="max-width:1000px">
+        <div class="traffic-card ${gm.cls}" id="screenshotCard">
+          <div class="traffic-hero">
+            <div>
+              <div class="kicker" style="color:rgba(255,255,255,.82)">ОБЗР · ПАТРОН И МАГАЗИН (40 МИН) · СВЕТОФОР</div>
+              <div class="traffic-student" id="studentSummaryName">${escHtml(state.studentName)} · ${escHtml(state.studentClass)}</div>
+              <div class="traffic-meta">
+                <span class="traffic-pill" id="attemptBadge">Зафиксировано (1 попытка)</span>
+                <span class="traffic-pill">Время: ${fmtDuration(startTs, finishTs)}</span>
+                <span class="traffic-pill">Конспект: ${notesDone}/4</span>
+                <span class="traffic-pill">В${state.variant + 1}</span>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div class="traffic-grade" id="scoreBig">${gm.label}</div>
+              <div class="traffic-score-sub">${total} из ${QUESTIONS.length}</div>
+            </div>
+          </div>
+
+          <div class="q-strip" aria-label="Результаты 1-12">
+            ${list.map((ok, i) => `<div class="q-pill ${ok ? 'ok' : 'bad'}">${i + 1}${ok ? '✓' : '✗'}</div>`).join('')}
+          </div>
+
+          <div class="traffic-action">
+            <span>Откройте тетрадь (~2 стр. конспекта) рядом с экраном (или сделайте 1 скриншот)</span>
+            <span>${fmtDate(finishTs)} ${fmtTime(startTs)}→${fmtTime(finishTs)} · <span class="check-code">${code}</span></span>
+          </div>
+        </div>
+
+        <div class="oral-box">
+          <strong>Устный вопрос у стола (20 сек):</strong>
+          <p class="small" style="margin-top:4px;color:var(--ink)">«Почему магазин АК-74М изогнут, чем учебный патрон отличается от холостого, и почему при расснаряжении нельзя выламывать патрон вверх или давить металлом в центр донца?»</p>
+        </div>
+
+        <details class="cheat-details">
+          <summary>Открыть полный сводный конспект (если нужно дописать в тетрадь)</summary>
+          <div class="cheat-grid">
+            ${BLOCKS.map((b) => `<div style="background:#101927;border:1px solid var(--line);border-radius:10px;padding:8px 10px">
+              <strong style="color:#ffd285">${b.title}</strong>
+              <ul style="margin:5px 0 0 16px;padding:0;font-size:12.4px;color:var(--ink)">
+                ${b.terms.map(([t, d]) => `<li style="margin-bottom:3px"><strong>${t}</strong> — ${d}</li>`).join('')}
+              </ul>
+            </div>`).join('')}
+          </div>
+        </details>
+
+        <div class="review-list">
+          ${QUESTIONS.map((q, i) => {
+            const ok = list[i];
+            const vData = q.v[state.variant];
+            let mine = '—', right = '—';
+            if (q.kind === 'choice') {
+              mine = (vData.opts.find((x) => x.id === state.answers[q.id]) || {}).text || '—';
+              right = vData.opts[0].text;
+            } else if (q.kind === 'hotspot') {
+              const pins = getPinsByKey(q.pinsKey);
+              const mp = pins.find((p) => p.id === state.answers[q.id]);
+              const rp = pins.find((p) => p.id === vData.correctPin);
+              mine = mp ? `№${mp.n} · ${mp.name}` : '—';
+              right = rp ? `№${rp.n} · ${rp.name}` : '—';
+            }
+            return `<article class="review-card ${ok ? 'ok' : 'bad'}">
+              <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+                <strong>${q.num}. ${q.title.replace(/^Задание \d+ · /, '')}</strong>
+                <span class="badge ${ok ? 'ok' : 'bad'}">${ok ? '1 балл' : '0 баллов'}</span>
+              </div>
+              <p class="small" style="color:var(--ink)"><strong>Ваш ответ:</strong> ${mine}</p>
+              ${ok ? '' : `<p class="small"><strong>Верно:</strong> ${right}</p>`}
+            </article>`;
+          }).join('')}
+        </div>
+
+        <div class="nav-row">
+          <button type="button" class="btn" id="backBtn">← Вернуться к конспекту и разбору</button>
+          <span class="badge accent">Результат зафиксирован · повторное прохождение отключено</span>
+        </div>
+      </section>`;
+    }
+
+    if (!screenChanged) app.style.minHeight = `${app.offsetHeight}px`;
+    app.innerHTML = html;
+    bindEvents();
+    if (screenChanged) {
+      lastRenderedScreen = state.screen;
+      window.scrollTo(0, 0);
+    } else {
+      window.scrollTo(0, savedY);
+      app.style.minHeight = '';
+    }
+  }
+
+  function bindEvents() {
+    const app = document.getElementById('app');
+
+    const nameInp = document.getElementById('studentNameInput');
+    if (nameInp) {
+      nameInp.addEventListener('input', () => {
+        state.studentName = nameInp.value;
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = state.studentName.trim().length < 2;
+      });
+    }
+    const clsSel = document.getElementById('studentClassSelect');
+    if (clsSel) clsSel.addEventListener('change', () => { state.studentClass = clsSel.value; });
+
+    app.querySelectorAll('[data-explore]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [mode, pid] = btn.getAttribute('data-explore').split(':');
+        if (mode === 'explore_cutaway') state.exploreCutawayPin = pid;
+        else if (mode === 'explore_caliber') state.exploreCaliberPin = pid;
+        else state.exploreMagPin = pid;
+        render();
+      });
+    });
+
+    const noteCheck = document.getElementById('noteCheck');
+    if (noteCheck) {
+      noteCheck.addEventListener('change', () => {
+        state.notesChecked[parseInt(noteCheck.getAttribute('data-block'), 10)] = noteCheck.checked;
+        saveSession();
+        const lbl = noteCheck.closest('.check-copy');
+        if (lbl) lbl.classList.toggle('checked', noteCheck.checked);
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = !noteCheck.checked;
+      });
+    }
+
+    app.querySelectorAll('[data-pick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [qid, val] = btn.getAttribute('data-pick').split(':');
+        if (state.locked[qid]) return;
+        state.draft[qid] = val;
+        app.querySelectorAll('[data-pick]').forEach((b) => {
+          b.classList.toggle('selected', b === btn);
+        });
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = false;
+      });
+    });
+
+    app.querySelectorAll('[data-pinpick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [qid, val] = btn.getAttribute('data-pinpick').split(':');
+        if (state.locked[qid]) return;
+        state.draft[qid] = val;
+        render();
+      });
+    });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => { if (state.screen > 0) { state.screen -= 1; render(); } });
+    }
+
+    const nextBtn = document.getElementById('nextBtn');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        const act = nextBtn.getAttribute('data-action');
+        if (act === 'startLesson') {
+          if (state.studentName.trim().length < 2) return;
+          if (!state.started) { state.started = true; state.startedAt = Date.now(); }
+          state.screen = 1;
+          saveSession();
+          render();
+        } else if (act === 'goNext') {
+          if (state.screen < SCREENS.length - 1) { state.screen += 1; saveSession(); render(); }
+        } else if (act && act.startsWith('confirmQ:')) {
+          const qid = act.split(':')[1];
+          if (!state.draft[qid]) return;
+          state.answers[qid] = state.draft[qid];
+          state.locked[qid] = true;
+          if (Object.keys(state.locked).length === QUESTIONS.length) state.finishedAt = Date.now();
+          saveSession();
+          render();
+        }
+      });
+    }
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

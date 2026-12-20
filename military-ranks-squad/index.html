@@ -1,0 +1,1208 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ОБЗР · 8–10 классы · Подразделения армии, воинские звания и погоны ВС РФ (урок 40 мин)</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#0d131d;
+  --panel:#162030;
+  --panel-alt:#1d2a3d;
+  --ink:#f4efe4;
+  --muted:#b4c3d6;
+  --line:#364a66;
+  --line-strong:#7892b0;
+  --select-bg:#2a3c55;
+  --select-line:#f4efe4;
+  --accent:#e59a28;
+  --accent-ink:#141820;
+  --note-bg:#142235;
+  --ok-bg:#153629;
+  --ok-line:#5ed1a2;
+  --warn-bg:#3b2320;
+  --warn-line:#f08875;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;max-width:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.4;overflow-x:clip;-webkit-text-size-adjust:100%;touch-action:manipulation}
+button,label,input,select{touch-action:manipulation}
+body{min-height:100dvh;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:#0a1019;border-bottom:1px solid var(--line);
+  padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;flex-wrap:wrap}
+.badge{
+  display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);font-size:12px;font-weight:700;white-space:nowrap;
+}
+.badge.accent{border-color:var(--accent);color:#ffd894;background:#261f14}
+.badge.ok{border-color:var(--ok-line);background:var(--ok-bg);color:#d7ffef}
+.badge.bad{border-color:var(--warn-line);background:var(--warn-bg);color:#ffe1db}
+.progress-wrap{display:flex;align-items:center;gap:10px;margin-left:auto}
+.step-label{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+.progress-track{width:136px;height:7px;background:#1e2a3b;border-radius:999px;overflow:hidden;border:1px solid #304157}
+.progress-fill{height:100%;background:var(--accent);transition:width .2s ease}
+.app{width:min(1260px,100%);margin:0 auto;padding:12px 16px 24px;flex:1;display:flex;flex-direction:column;gap:12px}
+.spread{display:grid;grid-template-columns:1.12fr 1fr;gap:14px;align-items:start}
+.splash{max-width:880px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.stage-card{
+  background:#111926;border:2px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.42);
+}
+.media-box{position:relative;width:100%;aspect-ratio:16/9;background:#0b111b;overflow:hidden}
+.media-box img{display:block;width:100%;height:100%;object-fit:cover}
+.stage-caption{
+  padding:8px 12px;border-top:1px solid var(--line);background:#141e2c;
+  font-size:12.6px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+
+/* Interactive Pins strictly ON parts / shoulder board slots */
+.pin{
+  position:absolute;transform:translate(-50%,-50%);
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid #f4efe4;background:rgba(22,32,48,.92);color:#f4efe4;
+  font:inherit;font-size:12px;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 10px rgba(0,0,0,.65);transition:transform .15s,background-color .15s,border-color .15s;
+}
+.pin:hover:not(:disabled),.pin:focus-visible:not(:disabled){transform:translate(-50%,-50%) scale(1.16);border-color:var(--accent);background:#2a3c55;outline:none}
+.pin.active{background:var(--accent);color:var(--accent-ink);border-color:#fff5dc;transform:translate(-50%,-50%) scale(1.18);z-index:4}
+.pin.ok{background:var(--ok-line);color:#092117;border-color:#e9fff5;transform:translate(-50%,-50%) scale(1.18);z-index:5}
+.pin.bad{background:var(--warn-line);color:#2b110d;border-color:#ffe1db;transform:translate(-50%,-50%) scale(1.14);z-index:5}
+.pin.static{cursor:default;pointer-events:none}
+.pin:disabled{cursor:default}
+.pin-info{padding:9px 12px;background:#101927;border-top:1.5px solid var(--line);font-size:13.4px;line-height:1.36;display:flex;flex-direction:column;gap:3px}
+.pin-info strong{color:#ffd285;font-size:14.2px}
+
+.side-card{
+  background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);
+  padding:13px 15px;display:flex;flex-direction:column;gap:10px;
+}
+.kicker{font-size:11.6px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kicker.accent{color:#ffd285}
+h1{font-size:clamp(20px,2.2vw,27px);line-height:1.16;margin:0}
+h2{font-size:clamp(16px,1.45vw,19.5px);line-height:1.24;margin:0}
+p{margin:0;font-size:clamp(14px,1.1vw,15.2px)}
+.small{font-size:12.6px;color:var(--muted)}
+
+/* Full 40-min Notebook Box (~2-2.5 handwritten pages) */
+.notebook-box{
+  background:var(--note-bg);border:2px solid var(--accent);border-radius:12px;
+  padding:10px 12px;display:flex;flex-direction:column;gap:7px;
+}
+.notebook-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding-bottom:5px;border-bottom:1px dashed rgba(229,154,40,.45);
+}
+.notebook-title{font-size:12.2px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#ffd285}
+.term-list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.term-item{
+  background:#0f1a29;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:6px 10px;font-size:13.3px;line-height:1.36;
+}
+.term-item strong{color:#ffe0a3}
+.rule-strip{background:#111c2b;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.2px;line-height:1.35}
+.check-copy{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:11px;
+  background:var(--panel-alt);border:2px solid var(--line-strong);cursor:pointer;font-size:14px;font-weight:700;
+}
+.check-copy input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:0 0 20px;cursor:pointer}
+.check-copy.checked{background:var(--ok-bg);border-color:var(--ok-line)}
+
+/* Form */
+.form-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;align-items:end}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12.8px;font-weight:700;color:var(--muted)}
+.input,.select{
+  width:100%;min-height:44px;padding:9px 12px;border-radius:10px;
+  border:2px solid var(--line-strong);background:#0f1826;color:var(--ink);
+  font:inherit;font-size:16px;font-weight:600;
+}
+.input:focus,.select:focus{outline:none;border-color:var(--accent);background:#121e30}
+.input:disabled,.select:disabled{opacity:.72;cursor:not-allowed}
+.privacy-note{font-size:12.2px;color:var(--muted);background:#101927;border:1px solid var(--line);border-radius:9px;padding:6px 10px;line-height:1.34}
+
+/* Buttons & Choices */
+.variants{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.btn{
+  appearance:none;border:2px solid var(--line-strong);background:var(--panel-alt);color:var(--ink);
+  font:inherit;font-size:14.5px;font-weight:600;padding:8px 14px;border-radius:11px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;text-align:center;
+  transition:border-color .15s,background-color .15s;
+}
+.btn:hover:not(:disabled),.btn:focus-visible:not(:disabled){border-color:var(--ink);background:#263750;outline:none}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:#f6bd60;font-weight:800}
+.btn.primary:hover:not(:disabled),.btn.primary:focus-visible:not(:disabled){background:#f2ae3d;border-color:#fff2d6}
+.btn.small-btn{min-height:34px;padding:5px 10px;font-size:12.8px}
+.btn.selected{background:var(--select-bg);border-color:var(--select-line);box-shadow:inset 0 0 0 1px var(--select-line)}
+
+.choices{display:flex;flex-direction:column;gap:7px}
+.choice-btn{
+  appearance:none;width:100%;text-align:left;background:var(--panel-alt);color:var(--ink);
+  border:2px solid var(--line-strong);border-radius:11px;padding:9px 11px;font:inherit;
+  font-size:clamp(13.2px,1.02vw,14.3px);line-height:1.32;cursor:pointer;min-height:44px;
+  display:flex;align-items:flex-start;gap:9px;transition:border-color .15s,background-color .15s;
+}
+.choice-btn:hover:not(:disabled),.choice-btn:focus-visible:not(:disabled){border-color:var(--ink);background:#263750;outline:none}
+.choice-btn.selected{background:var(--select-bg);border-color:var(--select-line);box-shadow:inset 0 0 0 1px var(--select-line)}
+.choice-btn.revealed-ok{background:var(--ok-bg);border-color:var(--ok-line);opacity:1}
+.choice-btn.revealed-bad{background:var(--warn-bg);border-color:var(--warn-line);opacity:1}
+.choice-btn:disabled{cursor:default;opacity:.82}
+.choice-btn.revealed-ok:disabled,.choice-btn.revealed-bad:disabled{opacity:1}
+.choice-mark{
+  flex:0 0 22px;height:22px;margin-top:1px;border-radius:50%;border:2px solid var(--line-strong);
+  display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;
+}
+.choice-btn.selected .choice-mark{background:var(--ink);color:#101722;border-color:var(--ink)}
+.choice-btn.revealed-ok .choice-mark{background:var(--ok-line);color:#0b2118;border-color:var(--ok-line)}
+.choice-btn.revealed-bad .choice-mark{background:var(--warn-line);color:#2b110d;border-color:var(--warn-line)}
+
+/* Order builder (1 -> 5) */
+.order-slots{display:flex;flex-direction:column;gap:5px;background:#101927;border:1.5px solid var(--line);border-radius:11px;padding:9px 10px}
+.order-row{display:flex;align-items:center;gap:8px;font-size:13.4px;padding:5px 8px;border-radius:8px;background:#162233;border:1px solid var(--line)}
+.order-row.ok{background:var(--ok-bg);border-color:var(--ok-line)}
+.order-row.bad{background:var(--warn-bg);border-color:var(--warn-line)}
+.order-num{width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px}
+
+.case-box{background:#111a28;border:1.5px solid var(--line-strong);border-radius:10px;padding:9px 11px;font-size:13.8px;line-height:1.36}
+.outcome-box{border-radius:11px;padding:9px 11px;border:2px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.outcome-box.ok{background:var(--ok-bg);border-color:var(--ok-line)}
+.outcome-box.bad{background:var(--warn-bg);border-color:var(--warn-line)}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+
+/* TRAFFIC-LIGHT SCREEN ("Светофор" — 12 tasks) */
+.traffic-card{
+  border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:11px;
+  border:3.5px solid var(--line-strong);box-shadow:0 16px 38px rgba(0,0,0,.5);
+}
+.traffic-card.grade-5{background:linear-gradient(155deg,#104a33 0%,#0b2b1e 100%);border-color:#4ade80}
+.traffic-card.grade-4{background:linear-gradient(155deg,#133b60 0%,#0d2238 100%);border-color:#60a5fa}
+.traffic-card.grade-3{background:linear-gradient(155deg,#4f3612 0%,#2c1d09 100%);border-color:#fbbf24}
+.traffic-card.grade-2{background:linear-gradient(155deg,#591d1d 0%,#301010 100%);border-color:#f87171}
+
+.traffic-hero{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.traffic-grade{
+  font-size:clamp(44px,7vw,66px);font-weight:900;line-height:1;letter-spacing:-.02em;color:#fff;
+  text-shadow:0 3px 14px rgba(0,0,0,.35);
+}
+.traffic-score-sub{font-size:clamp(18px,2.4vw,24px);font-weight:800;color:rgba(255,255,255,.92)}
+.traffic-student{
+  font-size:clamp(20px,2.8vw,28px);font-weight:900;line-height:1.15;color:#fff;
+  text-transform:uppercase;letter-spacing:.02em;
+}
+.traffic-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.traffic-pill{
+  display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;
+  background:rgba(10,16,25,.65);border:1.5px solid rgba(255,255,255,.32);
+  color:#fff;font-size:13px;font-weight:800;white-space:nowrap;
+}
+.q-strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
+.q-pill{
+  display:flex;align-items:center;justify-content:center;gap:1px;padding:6px 2px;border-radius:9px;
+  font-size:12.2px;font-weight:800;border:1.5px solid rgba(255,255,255,.28);background:rgba(10,16,25,.55);color:#fff;
+}
+.q-pill.ok{background:rgba(34,197,94,.26);border-color:#86efac}
+.q-pill.bad{background:rgba(248,113,113,.28);border-color:#fca5a5}
+.traffic-action{
+  background:rgba(10,16,25,.58);border:1.5px dashed rgba(255,255,255,.45);border-radius:11px;
+  padding:8px 12px;font-size:13.4px;font-weight:700;color:#fff;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.check-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#fde68a;font-weight:800;letter-spacing:.05em}
+
+.review-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.review-card{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:5px}
+.review-card.ok{border-color:var(--ok-line)}
+.review-card.bad{border-color:var(--warn-line)}
+.oral-box{background:#142031;border:2px solid var(--line-strong);border-radius:12px;padding:11px 14px}
+details.cheat-details{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:10px 13px}
+details.cheat-details summary{cursor:pointer;font-weight:700;font-size:14.2px;color:#ffd285}
+.cheat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+
+.app,.spread,.splash,.stage-card,.side-card,.notebook-box,.term-item,.case-box,.outcome-box,.choice-btn,.review-card,.traffic-card,.oral-box,details.cheat-details{min-width:0;max-width:100%;overflow-wrap:break-word}
+.choice-btn>span:last-child{min-width:0;flex:1}
+.nav-row .badge{white-space:normal;text-align:center;line-height:1.25;max-width:100%}
+@media (max-width:920px){
+  .spread{grid-template-columns:minmax(0,1fr)}
+  .review-list,.cheat-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .app{padding:9px 10px 18px;gap:10px}
+  .topbar{padding:6px 10px;gap:6px;max-width:100%}
+  .brand{font-size:13.2px;gap:5px;min-width:0;max-width:100%}
+  .badge{font-size:11px;padding:2px 7px}
+  .progress-wrap{width:100%;justify-content:space-between;margin-left:0}
+  .progress-track{flex:1;max-width:165px}
+  .form-grid{grid-template-columns:minmax(0,1fr)}
+  .side-card{padding:11px 12px;gap:8px}
+  .choice-btn{padding:9px 10px;min-height:46px;font-size:13.6px;line-height:1.3}
+  .btn{width:100%;min-height:46px}
+  .btn.small-btn{width:auto;min-height:36px}
+  .nav-row{flex-direction:column-reverse;align-items:stretch}
+  .traffic-card{padding:13px 13px;gap:9px}
+  .traffic-pill{font-size:12px;padding:3px 8px;white-space:normal}
+  .q-strip{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+  .q-pill{font-size:11.5px;padding:5px 1px}
+  .pin{width:21px;height:21px;font-size:10.5px;border-width:1.5px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="badge accent">ОБЗР · 8–10 кл. · НВП</span>
+    <span>Подразделения армии, звания и погоны ВС РФ (40 мин)</span>
+  </div>
+  <div class="progress-wrap">
+    <span class="step-label" id="stepLabel">Экран 1 из 18</span>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</header>
+
+<main class="app" id="app" aria-live="polite"></main>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_STATE = 'obzr_ranks_squad_session_v1';
+
+  function hasResetFlag() {
+    try { return new URLSearchParams(window.location.search).get('reset') === '1'; } catch (e) { return false; }
+  }
+  function loadSession() {
+    try {
+      if (hasResetFlag()) { localStorage.removeItem(STORAGE_STATE); return null; }
+      const raw = localStorage.getItem(STORAGE_STATE);
+      if (!raw) return null;
+      const d = JSON.parse(raw);
+      return (d && typeof d === 'object' && d.started) ? d : null;
+    } catch (e) { return null; }
+  }
+  function saveSession() {
+    try {
+      localStorage.setItem(STORAGE_STATE, JSON.stringify({
+        variant: state.variant,
+        screen: state.screen,
+        studentName: state.studentName,
+        studentClass: state.studentClass,
+        started: state.started,
+        startedAt: state.startedAt,
+        finishedAt: state.finishedAt,
+        notesChecked: state.notesChecked,
+        answers: state.answers,
+        locked: state.locked
+      }));
+    } catch (e) {}
+  }
+
+  function initialVariant() {
+    try {
+      const p = new URLSearchParams(window.location.search).get('v');
+      if (p === '1') return 0;
+      if (p === '2') return 1;
+    } catch (e) {}
+    return Math.random() < 0.5 ? 0 : 1;
+  }
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function fmtDate(ts) { const d = new Date(ts); return `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}.${d.getFullYear()}`; }
+  function fmtTime(ts) { const d = new Date(ts); return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`; }
+  function fmtDuration(a, b) {
+    const sec = Math.max(0, Math.round((b - a) / 1000));
+    const min = Math.floor(sec / 60), rem = sec % 60;
+    return min === 0 ? `${rem} сек` : `${min} мин ${pad2(rem)} с`;
+  }
+  function escHtml(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function shortHash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return ((h >>> 0).toString(36).toUpperCase()).padStart(6, '0').slice(0, 6);
+  }
+
+  // Card 1: Army units hierarchy "Matryoshka" (mr_02_units_hierarchy.jpg) — 6 slots (2 rows x 3)
+  const UNIT_PINS = [
+    { id: 'squad',     n: 1, x: 18, y: 42.5, name: 'Отделение (8–10 чел., 1 БМП)', desc: 'Самая маленькая боевая единица армии. Типовой состав МСО на БМП (8 чел.): командир отделения, старший стрелок (зам. КО, ГП-25), пулемётчик (РПК-74), гранатомётчик (РПГ-7), помощник (3 выстрела РПГ-7), стрелок + механик-водитель и наводчик-оператор БМП.' },
+    { id: 'platoon',   n: 2, x: 50, y: 42.5, name: 'Взвод (3–4 отделения, ~30 чел.)', desc: 'По размеру примерно как один школьный класс. Объединяет 3–4 отделения (и 3–4 боевые машины). Обычно командует лейтенант или старший лейтенант.' },
+    { id: 'company',   n: 3, x: 82, y: 42.5, name: 'Рота (3 взвода, ~90–120 чел.)', desc: 'По размеру как целая параллель из 3–4 классов. Основное подразделение со своим хозяйством, казармой и старшиной роты. Командир роты — капитан.' },
+    { id: 'battalion', n: 4, x: 18, y: 89.5, name: 'Батальон (3 роты + обеспечение, ~400–500 чел.)', desc: 'По размеру как половина большой школы. Состоит из 3 боевых рот и подразделений обеспечения (связь, миномёты, медицина, снабжение). Командир — подполковник.' },
+    { id: 'regiment',  n: 5, x: 50, y: 89.5, name: 'Полк / Бригада (3 батальона, ~1 500–3 500 чел.)', desc: 'Самостоятельная воинская часть со своей артиллерией, разведкой, ПВО и Боевым знаменем. Командир полка или бригады — полковник.' },
+    { id: 'army_high', n: 6, x: 82, y: 89.5, name: 'Дивизия → Армия → Округ → ВС РФ', desc: 'Дивизия (~10–15 тыс. чел., несколько полков) → общевойсковая армия (~30–50+ тыс. чел.) → военный округ → Верховный Главнокомандующий ВС РФ (Президент РФ, ст. 87 Конституции РФ).' }
+  ];
+
+  // Squad detailed diagram (mr_05_squad_structure.jpg) — used in Block 1 practice
+  const SQUAD_PINS = [
+    { id: 'bmp',       n: 1, x: 24, y: 31, name: 'БМП и экипаж (механик-водитель и наводчик-оператор)', desc: '2 человека экипажа: механик-водитель ведёт машину, наводчик-оператор ведёт огонь из пушки и пулемёта БМП.' },
+    { id: 'ko',        n: 2, x: 56, y: 37, name: 'Командир отделения (КО)', desc: 'Вооружён АК-74М, биноклем и рацией. Управляет всеми бойцами отделения и огнём БМП. Основное звание — сержант.' },
+    { id: 'sr_rifle',  n: 3, x: 17, y: 70, name: 'Старший стрелок (заместитель КО)', desc: 'Вооружён АК-74М с подствольным гранатомётом ГП-25. Замещает командира отделения при его выбытии. Звание — ефрейтор.' },
+    { id: 'mgunner',   n: 4, x: 39, y: 76, name: 'Пулемётчик', desc: 'Вооружён ручным пулемётом РПК-74 на сошках. Создаёт плотный огонь по противнику.' },
+    { id: 'grenadier', n: 5, x: 69, y: 74, name: 'Гранатомётчик', desc: 'Вооружён ручным противотанковым гранатомётом РПГ-7. Поражает бронетехнику и укрытия.' },
+    { id: 'asst_gren', n: 6, x: 85, y: 58, name: 'Стрелок-помощник гранатомётчика', desc: 'Вооружён АК-74М, носит заплечную сумку с 3 выстрелами к РПГ-7 и прикрывает гранатомётчика.' }
+  ];
+
+  // Card 2: ALL 8 ranks of soldiers, sergeants, praporshchiks (mr_03_soldiers_serg_prap.jpg) — 2 rows x 4
+  const SOLDIER_PINS = [
+    { id: 'ryadovoy',        n: 1, x: 16,   y: 44.5, name: 'Рядовой (пустой погон)', desc: 'Состав солдат. 0 лычек, 0 просветов. Должности: стрелок, пулемётчик, гранатомётчик, механик-водитель.' },
+    { id: 'efreitor',        n: 2, x: 38.7, y: 44.5, name: 'Ефрейтор (1 узкая поперечная)', desc: 'Состав солдат. 1 узкая поперечная лычка, 0 просветов. Должности: старший стрелок (заместитель командира отделения), старший специалист.' },
+    { id: 'ml_serzhant',     n: 3, x: 61.3, y: 44.5, name: 'Младший сержант (2 узкие поперечные)', desc: 'Состав сержантов и старшин. 2 узкие поперечные лычки. Должности: командир отделения, командир БМП или танка.' },
+    { id: 'serzhant',        n: 4, x: 84,   y: 44.5, name: 'Сержант (3 узкие поперечные)', desc: 'Состав сержантов и старшин. 3 узкие поперечные лычки. Основное звание командира отделения (КО), командир расчёта/орудия.' },
+    { id: 'st_serzhant',     n: 5, x: 16,   y: 91.5, name: 'Старший сержант (1 широкая поперечная)', desc: 'Состав сержантов и старшин. 1 широкая поперечная лычка. Типовая должность: заместитель командира взвода (ЗКВ).' },
+    { id: 'starshina',       n: 6, x: 38.7, y: 91.5, name: 'Старшина (1 широкая продольная)', desc: 'Высшее звание сержантов и старшин. 1 широкая полоса ВДОЛЬ оси погона. Должность: старшина роты (главный по порядку, хозяйству, имуществу и дисциплине в роте).' },
+    { id: 'praporshchik',    n: 7, x: 61.3, y: 91.5, name: 'Прапорщик (0 просветов, 2×13 мм вдоль)', desc: 'Состав прапорщиков (звания «младший прапорщик» НЕТ!). 0 просветов, 2 малые звёзды 13 мм ВДОЛЬ оси. Должности: техник роты, старшина роты, начальник склада, командир взвода обеспечения.' },
+    { id: 'st_praporshchik', n: 8, x: 84,   y: 91.5, name: 'Старший прапорщик (0 просветов, 3×13 мм вдоль)', desc: 'Высшее звание состава прапорщиков. 0 просветов, 3 малые звёзды 13 мм ВДОЛЬ оси. Должность: старший техник, главный помощник офицеров по технике и хозяйству.' }
+  ];
+
+  // Card 3: ALL 7 junior & senior officer ranks (mr_04_officers_all7.jpg) — 4 top + 3 bottom
+  const OFF7_PINS = [
+    { id: 'ml_leytenant', n: 1, x: 16,   y: 44.5, name: 'Младший лейтенант (1 просвет, 1×13 мм)', desc: 'Младшие офицеры: 1 просвет, 1 малая звезда 13 мм на просвете. Типовая должность — командир взвода (~30 чел.).' },
+    { id: 'leytenant',    n: 2, x: 38.7, y: 44.5, name: 'Лейтенант (1 просвет, 2×13 мм)', desc: 'Младшие офицеры: 1 просвет, 2 малые звёзды 13 мм по бокам от просвета. Типовая должность — командир взвода (~30 чел.).' },
+    { id: 'st_leytenant', n: 3, x: 61.3, y: 44.5, name: 'Старший лейтенант (1 просвет, 3×13 мм)', desc: 'Младшие офицеры: 1 просвет, 3 малые звёзды 13 мм треугольником (2 по бокам + 1 на просвете). Командир взвода или заместитель командира роты.' },
+    { id: 'kapitan',      n: 4, x: 84,   y: 44.5, name: 'Капитан (1 просвет, 4×13 мм)', desc: 'Высшее звание младших офицеров: 1 просвет, 4 малые звёзды 13 мм (2 по бокам + 2 выше на просвете). Типовая должность — командир роты (~90–120 чел., 3 взвода).' },
+    { id: 'mayor',        n: 5, x: 24,   y: 91.5, name: 'Майор (2 просвета, 1×20 мм)', desc: 'Старшие офицеры: 2 просвета, 1 крупная звезда 20 мм между просветами. Заместитель командира батальона / начальник штаба батальона (или командир отдельной роты).' },
+    { id: 'podpolkovnik', n: 6, x: 50,   y: 91.5, name: 'Подполковник (2 просвета, 2×20 мм)', desc: 'Старшие офицеры: 2 просвета, 2 крупные звёзды 20 мм на просветах. Типовая должность — командир батальона (~400–500 чел., 3 роты).' },
+    { id: 'polkovnik',    n: 7, x: 76,   y: 91.5, name: 'Полковник (2 просвета, 3×20 мм)', desc: 'Высшее звание старших офицеров: 2 просвета, 3 крупные звёзды 20 мм треугольником (2 на просветах + 1 между ними). Командир полка или бригады (~1 500–3 500 чел., 3 батальона).' }
+  ];
+
+  // Card 4: ALL 5 highest officer ranks (mr_06_generals_all5.jpg) — 1 row of 5
+  const GEN5_PINS = [
+    { id: 'gen_mayor',     n: 1, x: 12.5,  y: 83, name: 'Генерал-майор (1 вышитая звезда 22 мм)', desc: '0 просветов, широкий красный кант, зигзаг-галун, 1 звезда 22 мм. Типовая должность — командир дивизии (~10–15 тыс. чел.) или бригады.' },
+    { id: 'gen_leytenant', n: 2, x: 31.25, y: 83, name: 'Генерал-лейтенант (2 вышитые звезды 22 мм)', desc: '0 просветов, 2 вышитые звезды 22 мм вдоль оси. Старше генерал-майора! Типовая должность — командующий армией (~30–50+ тыс. чел.) или корпусом.' },
+    { id: 'gen_polkovnik', n: 3, x: 50,    y: 83, name: 'Генерал-полковник (3 вышитые звезды 22 мм)', desc: '0 просветов, 3 вышитые звезды 22 мм вдоль оси. Типовая должность — командующий военным округом или видом войск.' },
+    { id: 'gen_armii',     n: 4, x: 68.75, y: 83, name: 'Генерал армии (1 звезда 40 мм + звезда в венке)', desc: 'По Указу № 165 от 2013 г.: 1 большая вышитая звезда 40 мм и выше вышитая звезда в венке (не 4 звезды!). Высшее руководство Минобороны, Генштаба и округов.' },
+    { id: 'marshal_rf',    n: 5, x: 87.5,  y: 83, name: 'Маршал Российской Федерации (40 мм + герб РФ)', desc: 'Высшее воинское звание РФ (за особые заслуги перед государством): 1 большая звезда 40 мм с сиянием + вышитый Государственный герб РФ (двуглавый орёл) сверху.' }
+  ];
+
+  const Q_REF_PINS = {
+    q2: UNIT_PINS,
+    q5: SOLDIER_PINS,
+    q6: SOLDIER_PINS,
+    q8: OFF7_PINS,
+    q9: OFF7_PINS,
+    q11: GEN5_PINS,
+    q12: GEN5_PINS
+  };
+
+  // Full 40-min lesson notebook: 4 crystal-clear blocks, 22 items (~890 words, ~2–2.5 handwritten pages)
+  const BLOCKS = [
+    {
+      id: 1, title: 'Блок 1 · Как устроена армия: подразделения от отделения до ВС РФ', est: '~6 мин изучения и записи',
+      img: 'img/mr_02_units_hierarchy.jpg', mode: 'explore_units',
+      captionLeft: 'Кликните по цифрам 1–6 на схеме-матрёшке, затем запишите весь Блок 1 в тетрадь',
+      captionRight: 'В тетрадь · 6 полных пунктов (~0,6 стр.)',
+      terms: [
+        ['1. Отделение (№1, 8–10 чел., 1 БМП) и состав МСО', 'самая маленькая боевая единица армии. Типовой состав мотострелкового отделения (МСО) на БМП (8 чел.): командир отделения (АК-74М), старший стрелок — заместитель КО (АК-74М с подствольным гранатомётом ГП-25), пулемётчик (РПК-74), гранатомётчик (РПГ-7), стрелок-помощник гранатомётчика (АК-74М + сумка с 3 выстрелами РПГ-7), стрелок (АК-74М) и 2 члена экипажа БМП (механик-водитель и наводчик-оператор).'],
+        ['2. Взвод (№2, 3–4 отделения, ~30 чел.)', 'по численности примерно как ОДИН ШКОЛЬНЫЙ КЛАСС. Взвод объединяет 3–4 отделения (и 3–4 боевые машины) под единым управлением.'],
+        ['3. Рота (№3, 3 взвода, ~90–120 чел.)', 'по размеру примерно как ЦЕЛАЯ ПАРАЛЛЕЛЬ из 3–4 классов. Рота — основное подразделение со своим хозяйством, казармой, техникой и старшиной роты.'],
+        ['4. Батальон (№4, 3 роты + обеспечение, ~400–500 чел.)', 'по численности как ПОЛОВИНА БОЛЬШОЙ ШКОЛЫ. Включает 3 боевые роты и подразделения обеспечения (связь, миномёты, медицина, снабжение).'],
+        ['5. Полк / Бригада (№5, 3 батальона, ~1 500–3 500 чел.)', 'самостоятельная воинская часть (3 батальона + своя артиллерия, разведка и ПВО), которая имеет штаб и собственное БОЕВОЕ ЗНАМЯ.'],
+        ['6. Дивизия → Армия → Округ → ВС РФ (№6)', 'дивизия (~10–15 тыс. чел.) объединяет несколько полков; общевойсковая армия (~30–50+ тыс. чел.) объединяет несколько дивизий/бригад; выше стоят военные округа и Верховный Главнокомандующий ВС РФ — Президент РФ (ст. 87 Конституции РФ).']
+      ]
+    },
+    {
+      id: 2, title: 'Блок 2 · Солдаты, сержанты и прапорщики: все 8 званий и должности', est: '~6 мин изучения и записи',
+      img: 'img/mr_03_soldiers_serg_prap.jpg', mode: 'explore_soldiers',
+      captionLeft: 'Кликните по цифрам 1–8 под погонами (все 8 званий!), затем запишите Блок 2 в тетрадь',
+      captionRight: 'В тетрадь · 6 полных пунктов (~0,6 стр.)',
+      terms: [
+        ['1. Шесть составов военнослужащих (ст. 46 ФЗ-53)', 'все войсковые звания в ВС РФ делятся на 6 составов: 1) солдаты; 2) сержанты и старшины; 3) прапорщики; 4) младшие офицеры; 5) старшие офицеры; 6) высшие офицеры.'],
+        ['2. Солдаты (№1–2, 0 просветов)', 'рядовой (№1) — пустой погон без лычек (стрелок, пулемётчик, гранатомётчик, механик-водитель); ефрейтор (№2) — 1 узкая поперечная лычка (старший стрелок — заместитель командира отделения, старший специалист).'],
+        ['3. Младший сержант и сержант (№3–4, 0 просветов)', 'младший сержант (№3) — 2 узкие поперечные лычки (командир отделения, командир БМП/танка); сержант (№4) — 3 узкие поперечные лычки (основное звание командира отделения, командир расчёта/орудия).'],
+        ['4. Старший сержант и старшина (№5–6, 0 просветов)', 'старший сержант (№5) — 1 широкая поперечная лычка (заместитель командира взвода — ЗКВ); старшина (№6) — 1 широкая ПРОДОЛЬНАЯ полоса вдоль оси (старшина роты — главный по порядку, хозяйству, имуществу и дисциплине в роте).'],
+        ['5. Прапорщики (№7–8, 0 просветов, звёзды 13 мм ВДОЛЬ оси)', 'прапорщик (№7) — 2 малые звёзды 13 мм вдоль оси БЕЗ просветов (техник роты, старшина роты, начальник склада, командир взвода обеспечения); старший прапорщик (№8) — 3 малые звёзды 13 мм вдоль оси БЕЗ просветов (старший техник, главный помощник офицеров по технике и хозяйству).'],
+        ['6. Важное правило про прапорщиков (ст. 46 ФЗ-53)', 'звания «МЛАДШИЙ ПРАПОРЩИК» в ВС РФ НЕ существует — в составе прапорщиков только два звания: прапорщик (2 звёзды вдоль) и старший прапорщик (3 звёзды вдоль). От офицеров их сразу отличают 0 просветов и звёзды строго вдоль оси.']
+      ]
+    },
+    {
+      id: 3, title: 'Блок 3 · Офицеры: младшие (1 просвет) и старшие (2 просвета) — все 7 званий', est: '~6 мин изучения и записи',
+      img: 'img/mr_04_officers_all7.jpg', mode: 'explore_off7',
+      captionLeft: 'Кликните по цифрам 1–7: сверху 4 младших офицера, снизу 3 старших, затем запишите Блок 3',
+      captionRight: 'В тетрадь · 5 полных пунктов (~0,5 стр.)',
+      terms: [
+        ['1. Главное правило чтения офицерских погон (Указ № 293)', 'сначала считай ПРОСВЕТЫ (продольные полосы вдоль погона), затем смотри размер звёзд и только потом их число: 1 просвет + малые звёзды 13 мм = младший офицер (№1–4); 2 просвета + крупные звёзды 20 мм = старший офицер (№5–7).'],
+        ['2. Командиры взводов: мл. лейтенант, лейтенант, ст. лейтенант (№1–3)', 'младший лейтенант (№1) — 1 звезда 13 мм на просвете → командир взвода (~30 чел.); лейтенант (№2) — 2 звёзды по бокам → командир взвода; старший лейтенант (№3) — 3 звёзды треугольником (2 по бокам + 1 на просвете) → командир взвода или замкомандира роты.'],
+        ['3. Капитан (№4, 1 просвет, 4×13 мм)', 'высшее звание младших офицеров: 4 малые звёзды 13 мм (2 по бокам + 2 выше друг над другом на просвете). Типовая должность — командир РОТЫ (~90–120 чел., 3 взвода).'],
+        ['4. Майор и подполковник (№5–6, 2 просвета, 20 мм)', 'майор (№5) — 1 крупная звезда 20 мм между просветами → заместитель командира батальона / начальник штаба батальона (или командир отдельной роты); подполковник (№6) — 2 крупные звёзды 20 мм на просветах → командир БАТАЛЬОНА (~400–500 чел., 3 роты).'],
+        ['5. Полковник (№7, 2 просвета, 3×20 мм) и отличие похожих погон', 'полковник (№7) — 3 крупные звёзды 20 мм треугольником (2 на просветах + 1 выше между ними) → командир ПОЛКА или БРИГАДЫ (~1 500–3 500 чел., 3 батальона). Похожие узоры (№1 и №5; №2 и №6; №3 и №7) всегда различаются по числу просветов (1 vs 2) и размеру звёзд (13 мм vs 20 мм).']
+      ]
+    },
+    {
+      id: 4, title: 'Блок 4 · Высшие офицеры (все 5 званий до Маршала РФ) и Верховный Главнокомандующий', est: '~6 мин изучения и записи',
+      img: 'img/mr_06_generals_all5.jpg', mode: 'explore_gen5',
+      captionLeft: 'Кликните по цифрам 1–5 под погонами генералов и Маршала РФ, затем запишите Блок 4',
+      captionRight: 'В тетрадь · 5 полных пунктов (~0,5 стр.)',
+      terms: [
+        ['1. Генерал-майор, генерал-лейтенант, генерал-полковник (№1–3, 0 просветов, 22 мм)', 'погоны без просветов, с широким красным кантом, зигзаг-галуном и вышитыми звёздами 22 мм вдоль оси: генерал-майор (№1, 1 звезда) → командир ДИВИЗИИ (~10–15 тыс. чел.) или бригады; генерал-лейтенант (№2, 2 звёзды) → командующий АРМИЕЙ (~30–50+ тыс. чел.) или корпусом; генерал-полковник (№3, 3 звёзды) → командующий военным округом или видом войск.'],
+        ['2. Генерал армии (№4) и Маршал Российской Федерации (№5)', 'по Указу № 165 от 2013 г. у генерала армии (№4) — 1 большая вышитая звезда 40 мм + вышитая звезда в венке сверху (НЕ 4 звезды!) → высшее руководство Минобороны, Генштаба и округов. У Маршала РФ (№5) — 1 большая звезда 40 мм с сиянием + вышитый Государственный герб РФ (двуглавый орёл) сверху → высшее воинское звание РФ (за особые заслуги).'],
+        ['3. Почему генерал-майор НИЖЕ генерал-лейтенанта, хотя майор старше лейтенанта?', 'исторически в XVII в. генерал-лейтенант (от фр. lieutenant — «заместитель») был первым заместителем главнокомандующего всей армией, а генерал-майор — сокращение от «сержант-майор-генерал» (главный помощник по строю и порядку, стоявший ступенью ниже заместителя). Позже слово «сержант» отпало, а порядок старшинства сохранился!'],
+        ['4. Верховный Главнокомандующий ВС РФ (ст. 87 Конституции РФ)', 'по статье 87 Конституции РФ им является ПРЕЗИДЕНТ Российской Федерации. Это высшая государственная должность (глава всей армии), а НЕ воинское звание, поэтому погоны он не носит.'],
+        ['5. Полная лестница командования (запомнить целиком)', 'отделение (сержант, 8–10 чел.) → взвод (лейтенант, ~30) → рота (капитан, ~90–120) → батальон (подполковник, ~400–500) → полк/бригада (полковник, ~1 500–3 500) → дивизия (генерал-майор) → армия (генерал-лейтенант) → округ (генерал-полковник / генерал армии) → Верховный Главнокомандующий (Президент РФ).']
+      ]
+    }
+  ];
+
+  // 12 clear practical tasks (3 per block), 100% strictly covered by the notebook! Mirrored V1 / V2
+  const QUESTIONS = [
+    {
+      id: 'q1', block: 1, num: 1, kind: 'hotspot', img: 'img/mr_02_units_hierarchy.jpg', pinsKey: 'units',
+      title: 'Задание 1 · Найди подразделение на схеме-матрёшке',
+      v: [
+        {
+          caseText: 'Кликните по цифре на схеме: какое подразделение состоит из 3 взводов (~90–120 человек), по размеру похоже на целую школьную параллель и имеет своего старшину?',
+          correctPin: 'company',
+          explain: 'Точка №3 — рота: 3 взвода (~90–120 чел.), по размеру как целая параллель из 3–4 классов, со своим хозяйством, казармой и старшиной роты.'
+        },
+        {
+          caseText: 'Кликните по цифре на схеме: какая самостоятельная воинская часть объединяет 3 батальона со своей артиллерией, разведкой и ПВО (~1 500–3 500 чел.) и имеет собственное Боевое знамя?',
+          correctPin: 'regiment',
+          explain: 'Точка №5 — полк / бригада: 3 батальона + артиллерия, разведка и ПВО (~1 500–3 500 чел.), самостоятельная воинская часть со своим Боевым знаменем.'
+        }
+      ]
+    },
+    {
+      id: 'q2', block: 1, num: 2, kind: 'order', img: 'img/mr_02_units_hierarchy.jpg',
+      title: 'Задание 2 · Собери матрёшку подразделений по возрастанию (1 → 5)',
+      v: [
+        {
+          caseText: 'Кликайте по подразделениям в правильном порядке ВОЗРАСТАНИЯ численности — от самого маленького (1) к самому крупному (5):',
+          steps: [
+            { id: 's1', text: 'Отделение (8–10 чел., 1 БМП)' },
+            { id: 's2', text: 'Взвод (3–4 отделения, ~30 чел.)' },
+            { id: 's3', text: 'Рота (3 взвода, ~90–120 чел.)' },
+            { id: 's4', text: 'Батальон (3 роты + обеспечение, ~400–500 чел.)' },
+            { id: 's5', text: 'Полк / Бригада (3 батальона, ~1 500–3 500 чел.)' }
+          ],
+          shuffledIdx: [2, 4, 0, 3, 1],
+          explain: 'Правильный рост подразделений: Отделение → Взвод → Рота → Батальон → Полк / Бригада.'
+        },
+        {
+          caseText: 'Кликайте по звеньям армии в правильном порядке ВОЗРАСТАНИЯ — от меньшего (1) к большему (5):',
+          steps: [
+            { id: 's1', text: 'Взвод (~30 чел., как 1 школьный класс)' },
+            { id: 's2', text: 'Рота (~90–120 чел., как параллель)' },
+            { id: 's3', text: 'Батальон (~400–500 чел., как полшколы)' },
+            { id: 's4', text: 'Полк / Бригада (~1 500–3 500 чел.)' },
+            { id: 's5', text: 'Дивизия (~10–15 тыс. чел., несколько полков)' }
+          ],
+          shuffledIdx: [3, 1, 4, 0, 2],
+          explain: 'Правильный рост подразделений и соединений: Взвод → Рота → Батальон → Полк / Бригада → Дивизия.'
+        }
+      ]
+    },
+    {
+      id: 'q3', block: 1, num: 3, kind: 'hotspot', img: 'img/mr_05_squad_structure.jpg', pinsKey: 'squad',
+      title: 'Задание 3 · Состав мотострелкового отделения (МСО) на схеме',
+      v: [
+        {
+          caseText: 'Кликните по цифре на схеме МСО: какой боец является СТАРШИМ СТРЕЛКОМ (заместителем командира отделения, вооружён АК-74М с подствольным гранатомётом ГП-25)?',
+          correctPin: 'sr_rifle',
+          explain: 'Точка №3 — старший стрелок: заместитель командира отделения, вооружён АК-74М с подствольным гранатомётом ГП-25.'
+        },
+        {
+          caseText: 'Кликните по цифре на схеме МСО: какой боец является СТРЕЛКОМ-ПОМОЩНИКОМ ГРАНАТОМЁТЧИКА (вооружён АК-74М и несёт заплечную сумку с 3 выстрелами РПГ-7)?',
+          correctPin: 'asst_gren',
+          explain: 'Точка №6 — стрелок-помощник гранатомётчика: вооружён АК-74М, прикрывает гранатомётчика и несёт сумку с 3 выстрелами РПГ-7.'
+        }
+      ]
+    },
+    {
+      id: 'q4', block: 2, num: 4, kind: 'hotspot', img: 'img/mr_03_soldiers_serg_prap.jpg', pinsKey: 'soldiers',
+      title: 'Задание 4 · Найди погон на карточке солдат, сержантов и прапорщиков',
+      v: [
+        {
+          caseText: 'Кликните по цифре под погоном СТАРШИНЫ (1 широкая продольная полоса вдоль оси; должность — старшина роты):',
+          correctPin: 'starshina',
+          explain: 'Точка №6 — старшина: 1 широкая продольная полоса вдоль оси, высшее звание сержантов и старшин (должность — старшина роты).'
+        },
+        {
+          caseText: 'Кликните по цифре под погоном СТАРШЕГО ПРАПОРЩИКА (0 просветов, 3 малые звёзды 13 мм строго вдоль оси):',
+          correctPin: 'st_praporshchik',
+          explain: 'Точка №8 — старший прапорщик: 0 просветов, 3 малые звёзды 13 мм вдоль оси (главный помощник офицеров по технике и хозяйству).'
+        }
+      ]
+    },
+    {
+      id: 'q5', block: 2, num: 5, kind: 'choice', img: 'img/mr_03_soldiers_serg_prap.jpg',
+      title: 'Задание 5 · Прапорщики и типовые должности (№1–8)',
+      v: [
+        {
+          caseText: 'Посмотрите на погоны №7 и №8. Какое утверждение о составе прапорщиков по ст. 46 ФЗ-53 является ТОЧНЫМ?',
+          opts: [
+            { id: 'ok', text: 'Звания «младший прапорщик» в ВС РФ НЕ существует: в этом составе только прапорщик (№7, 2 звёзды 13 мм вдоль) и старший прапорщик (№8, 3 звёзды 13 мм вдоль); у обоих 0 просветов.' },
+            { id: 'ml', text: 'В составе прапорщиков три звания: младший прапорщик (1 звезда), прапорщик (2 звёзды) и старший прапорщик (3 звёзды).' },
+            { id: 'off', text: 'Прапорщики (№7–8) входят в состав младших офицеров и отличаются от лейтенантов только тем, что носят 1 красный просвет.' },
+            { id: 'serg', text: 'Погон №7 (2 звёзды) принадлежит командиру взвода, а погон №8 (3 звёзды) — командиру роты.' }
+          ]
+        },
+        {
+          caseText: 'Сопоставьте погоны №1, №2, №4 и №6 с их типовыми должностями из конспекта. Какая связка полностью верна?',
+          opts: [
+            { id: 'ok', text: '№1 рядовой — стрелок/пулемётчик/механик-водитель; №2 ефрейтор — старший стрелок (зам. КО); №4 сержант — командир отделения; №6 старшина — старшина роты.' },
+            { id: 'err1', text: '№1 рядовой — командир отделения; №2 ефрейтор — старшина роты; №4 сержант — командир взвода; №6 старшина — командир батальона.' },
+            { id: 'err2', text: '№2 ефрейтор — заместитель командира взвода; №4 сержант — техник роты; №6 старшина — стрелок-гранатомётчик.' },
+            { id: 'err3', text: '№1 рядовой — старший стрелок; №4 сержант — старшина роты; №6 старшина — командир роты.' }
+          ]
+        }
+      ],
+      explain: 'Звания «младший прапорщик» в ВС РФ нет (только №7 прапорщик и №8 ст. прапорщик, 0 просветов, звёзды 13 мм вдоль). Должности: №1 рядовой (стрелок/механик), №2 ефрейтор (ст. стрелок, зам. КО), №4 сержант (КО), №5 ст. сержант (ЗКВ), №6 старшина (старшина роты).'
+    },
+    {
+      id: 'q6', block: 2, num: 6, kind: 'choice', img: 'img/mr_03_soldiers_serg_prap.jpg',
+      title: 'Задание 6 · Составы военнослужащих и лестница №1–8',
+      v: [
+        {
+          caseText: 'Посмотрите на погон №5 (1 широкая поперечная лычка). Какое это звание, какая у него типовая должность и сколько всего составов военнослужащих установлено ст. 46 ФЗ-53?',
+          opts: [
+            { id: 'ok', text: 'Старший сержант; типовая должность — заместитель командира взвода (ЗКВ); всего в ВС РФ 6 составов военнослужащих.' },
+            { id: 'err1', text: 'Старшина; типовая должность — командир роты; всего в ВС РФ 3 состава военнослужащих.' },
+            { id: 'err2', text: 'Сержант; типовая должность — старшина роты; всего в ВС РФ 4 состава военнослужащих.' },
+            { id: 'err3', text: 'Ефрейтор; типовая должность — командир батальона; всего в ВС РФ 8 составов военнослужащих.' }
+          ]
+        },
+        {
+          caseText: 'В какой строке ВСЕ звания от №2 до №8 перечислены по возрастанию БЕЗ пропусков и выдуманных званий?',
+          opts: [
+            { id: 'ok', text: 'Ефрейтор → младший сержант → сержант → старший сержант → старшина → прапорщик → старший прапорщик.' },
+            { id: 'err1', text: 'Ефрейтор → сержант → младший сержант → старший сержант → старшина → младший прапорщик → прапорщик.' },
+            { id: 'err2', text: 'Ефрейтор → младший сержант → сержант → старшина → старший сержант → прапорщик → старший прапорщик.' },
+            { id: 'err3', text: 'Ефрейтор → младший сержант → сержант → старший сержант → младший прапорщик → прапорщик → старший прапорщик.' }
+          ]
+        }
+      ],
+      explain: 'По ст. 46 ФЗ-53 в ВС РФ 6 составов. №5 — старший сержант (1 широкая поперечная, ЗКВ). Лестница без пропусков: рядовой → ефрейтор → мл. сержант → сержант → ст. сержант → старшина → прапорщик → ст. прапорщик.'
+    },
+    {
+      id: 'q7', block: 3, num: 7, kind: 'hotspot', img: 'img/mr_04_officers_all7.jpg', pinsKey: 'off7',
+      title: 'Задание 7 · Найди офицерский погон на карточке (все 7 званий)',
+      v: [
+        {
+          caseText: 'Кликните по цифре под погоном КАПИТАНА (1 просвет, 4 малые звёзды 13 мм; типовая должность — командир роты, ~90–120 чел.):',
+          correctPin: 'kapitan',
+          explain: 'Точка №4 — капитан: высшее звание младших офицеров (1 просвет, 4 малые звёзды 13 мм), типовой командир роты (3 взвода, ~90–120 чел.).'
+        },
+        {
+          caseText: 'Кликните по цифре под погоном ПОДПОЛКОВНИКА (2 просвета, 2 крупные звёзды 20 мм на просветах; типовой командир батальона, ~400–500 чел.):',
+          correctPin: 'podpolkovnik',
+          explain: 'Точка №6 — подполковник: старший офицер (2 просвета, 2 крупные звёзды 20 мм на просветах), типовой командир батальона (3 роты, ~400–500 чел.).'
+        }
+      ]
+    },
+    {
+      id: 'q8', block: 3, num: 8, kind: 'choice', img: 'img/mr_04_officers_all7.jpg',
+      title: 'Задание 8 · Как отличить похожие офицерские погоны (13 мм vs 20 мм)',
+      v: [
+        {
+          caseText: 'На погонах №3 и №7 звёзды стоят одинаковым треугольником (две внизу + одна выше). По каким двум главным признакам (Указ № 293) безошибочно отличить №3 от №7?',
+          opts: [
+            { id: 'ok', text: '№3 — старший лейтенант (младший офицер: 1 просвет, малые звёзды 13 мм); №7 — полковник (старший офицер: 2 просвета, крупные звёзды 20 мм).' },
+            { id: 'err1', text: 'У обоих по 2 просвета, но у №3 звёзды золотые, а у №7 — серебряные.' },
+            { id: 'err2', text: '№3 — полковник (1 просвет, 13 мм), а №7 — старший лейтенант (2 просвета, 20 мм).' },
+            { id: 'err3', text: 'Просветы роли не играют: звание определяют только по форме пуговицы вверху погона.' }
+          ]
+        },
+        {
+          caseText: 'На погонах №1 (младший лейтенант) и №5 (майор) ровно ПО ОДНОЙ звезде на центральной оси. Как отличить майора (№5) от младшего лейтенанта (№1)?',
+          opts: [
+            { id: 'ok', text: 'У майора (№5) — 2 просвета и 1 КРУПНАЯ звезда 20 мм между просветами (старший офицер); у младшего лейтенанта (№1) — 1 просвет и 1 МАЛАЯ звезда 13 мм прямо на просвете (младший офицер).' },
+            { id: 'err1', text: 'У майора (№5) 0 просветов и звезда 22 мм, а у младшего лейтенанта (№1) 2 просвета.' },
+            { id: 'err2', text: 'Оба имеют по 1 просвету, но у майора (№5) звезда расположена ближе к пуговице.' },
+            { id: 'err3', text: 'Младший лейтенант (№1) старше майора (№5), потому что звезда стоит прямо на просвете.' }
+          ]
+        }
+      ],
+      explain: 'Главное правило чтения офицерских погон: 1 просвет + малые звёзды 13 мм = младший офицер (№1–4); 2 просвета + крупные звёзды 20 мм = старший офицер (№5–7).'
+    },
+    {
+      id: 'q9', block: 3, num: 9, kind: 'choice', img: 'img/mr_04_officers_all7.jpg',
+      title: 'Задание 9 · Кто кем командует среди офицеров (№1–7)',
+      v: [
+        {
+          caseText: 'Сопоставьте подразделения из Блока 1 с типовыми званиями их командиров на карточке (№1–7). Какая связка полностью верна?',
+          opts: [
+            { id: 'ok', text: 'Взвод (~30 чел.) — мл. лейтенант/лейтенант/ст. лейтенант (№1–3); рота (~90–120 чел.) — капитан (№4); батальон (~400–500 чел.) — подполковник (№6); полк/бригада (~1 500–3 500 чел.) — полковник (№7).' },
+            { id: 'err1', text: 'Отделение — лейтенант (№2); взвод — капитан (№4); рота — подполковник (№6); батальон — полковник (№7).' },
+            { id: 'err2', text: 'Взвод — майор (№5); рота — подполковник (№6); батальон — полковник (№7); полк — капитан (№4).' },
+            { id: 'err3', text: 'Младшие офицеры (№1–4) подразделениями не командуют, а ротой всегда командует полковник (№7).' }
+          ]
+        },
+        {
+          caseText: 'Какая типовая должность соответствует погону №5 (майор) и почему капитан (№4, 4 звезды) МЛАДШЕ майора (№5, 1 звезда)?',
+          opts: [
+            { id: 'ok', text: 'Майор (№5) — заместитель командира батальона / начальник штаба батальона (или командир отдельной роты); он относится к старшим офицерам (2 просвета, 20 мм), а капитан (№4) — к младшим офицерам (1 просвет, 13 мм).' },
+            { id: 'err1', text: 'Капитан (№4) старше майора (№5), так как на его погоне больше звёзд (4 против 1).' },
+            { id: 'err2', text: 'Майор (№5) командует полком или дивизией, а капитан (№4) является командиром отделения.' },
+            { id: 'err3', text: 'Майор (№5) и капитан (№4) — равные по старшинству звания в одном составе младших офицеров.' }
+          ]
+        }
+      ],
+      explain: 'Типовые должности: взвод — №1–3, рота — капитан (№4), замкомбата / начштаба батальона — майор (№5), батальон — подполковник (№6), полк/бригада — полковник (№7). Майор (2 просвета) всегда старше капитана (1 просвет).'
+    },
+    {
+      id: 'q10', block: 4, num: 10, kind: 'hotspot', img: 'img/mr_06_generals_all5.jpg', pinsKey: 'gen5',
+      title: 'Задание 10 · Найди погон высшего офицера на карточке (№1–5)',
+      v: [
+        {
+          caseText: 'Кликните по цифре под погоном ГЕНЕРАЛА АРМИИ (по Указу № 165 от 2013 г.: 1 большая вышитая звезда 40 мм + вышитая звезда в венке сверху):',
+          correctPin: 'gen_armii',
+          explain: 'Точка №4 — генерал армии: 1 большая вышитая звезда 40 мм + вышитая звезда в венке сверху (а не 4 звезды!).'
+        },
+        {
+          caseText: 'Кликните по цифре под погоном ГЕНЕРАЛ-ЛЕЙТЕНАНТА (2 вышитые звезды 22 мм вдоль оси; типовая должность — командующий армией, ~30–50+ тыс. чел.):',
+          correctPin: 'gen_leytenant',
+          explain: 'Точка №2 — генерал-лейтенант: 0 просветов, широкий красный кант, 2 вышитые звезды 22 мм вдоль оси; командует армией или корпусом.'
+        }
+      ]
+    },
+    {
+      id: 'q11', block: 4, num: 11, kind: 'choice', img: 'img/mr_06_generals_all5.jpg',
+      title: 'Задание 11 · Загадка генерал-майора и отличие генерала армии от Маршала РФ',
+      v: [
+        {
+          caseText: 'Почему ГЕНЕРАЛ-МАЙОР (№1, 1 звезда) стоит НИЖЕ ГЕНЕРАЛ-ЛЕЙТЕНАНТА (№2, 2 звёзды), хотя среди обычных офицеров майор старше лейтенанта?',
+          opts: [
+            { id: 'ok', text: 'Исторически в XVII в. генерал-лейтенант (от фр. lieutenant — «заместитель») был первым заместителем главнокомандующего всей армией, а генерал-майор — сокращение от «сержант-майор-генерал» (помощник по строю, ступенью ниже). Слово «сержант» отпало, а порядок остался.' },
+            { id: 'err1', text: 'Это случайная опечатка в Указе № 293, которую решили не исправлять из-за старых погон.' },
+            { id: 'err2', text: 'Генерал-майор (№1) на самом деле старше генерал-лейтенанта (№2), просто у него одна большая звезда.' },
+            { id: 'err3', text: 'Потому что слово «майор» в переводе с французского означает «младший», а «лейтенант» — «старший».' }
+          ]
+        },
+        {
+          caseText: 'Сравните два высших погона на карточке — №4 (генерал армии) и №5 (Маршал РФ) по действующему Указу № 293 (в ред. № 165 от 2013 г.). В чём их точное отличие?',
+          opts: [
+            { id: 'ok', text: 'У обоих по 1 большой вышитой звезде 40 мм, но над ней у генерала армии (№4) вышитая звезда в венке (а не 4 звезды!), а у Маршала РФ (№5) — вышитый Государственный герб РФ (двуглавый орёл).' },
+            { id: 'err1', text: 'У генерала армии (№4) до сих пор 4 вышитые звезды по 22 мм в ряд, а звезда 40 мм бывает только у Маршала РФ (№5).' },
+            { id: 'err2', text: 'Погон №4 и погон №5 полностью одинаковы и различаются лишь шириной красного канта.' },
+            { id: 'err3', text: 'У генерала армии (№4) два просвета, а у Маршала РФ (№5) один просвет и две звезды 22 мм.' }
+          ]
+        }
+      ],
+      explain: 'Генерал-лейтенант («заместитель» главнокомандующего) исторически стоял выше «сержант-майор-генерала» (генерал-майора). С 2013 г. у генерала армии №4 — звезда 40 мм + звезда в венке; у Маршала РФ №5 — звезда 40 мм + Государственный герб РФ.'
+    },
+    {
+      id: 'q12', block: 4, num: 12, kind: 'choice', img: 'img/mr_06_generals_all5.jpg',
+      title: 'Задание 12 · Верховный Главнокомандующий и высшее командование (№1–5)',
+      v: [
+        {
+          caseText: 'Кто по статье 87 Конституции РФ является Верховным Главнокомандующим Вооружёнными Силами РФ и какие погоны он носит?',
+          opts: [
+            { id: 'ok', text: 'Президент Российской Федерации; это высшая государственная должность (глава всей армии), а НЕ воинское звание, поэтому погоны он не носит.' },
+            { id: 'err1', text: 'Президент РФ автоматически получает воинское звание Маршала РФ и обязан носить погон №5 с гербом РФ.' },
+            { id: 'err2', text: 'Верховным Главнокомандующим по Конституции всегда назначается старший по возрасту генерал армии (погон №4).' },
+            { id: 'err3', text: 'Верховный Главнокомандующий — это отдельное воинское звание выше Маршала РФ с пятью звёздами 22 мм.' }
+          ]
+        },
+        {
+          caseText: 'Сопоставьте погоны №1–3 и высшую должность страны с тем, чем они руководят (по Блоку 4). Какой вариант верен БЕЗ единой ошибки?',
+          opts: [
+            { id: 'ok', text: '№1 генерал-майор — дивизия (~10–15 тыс. чел.) или бригада; №2 генерал-лейтенант — армия (~30–50+ тыс.) или корпус; №3 генерал-полковник — военный округ или вид войск; глава всей армии — Верховный Главнокомандующий (Президент РФ).' },
+            { id: 'err1', text: '№1 генерал-майор — батальон; №2 генерал-лейтенант — полк; №3 генерал-полковник — дивизия; Маршал РФ — одна рота.' },
+            { id: 'err2', text: '№1 генерал-майор — армия; №2 генерал-лейтенант — дивизия; №3 генерал-полковник — бригада.' },
+            { id: 'err3', text: '№1–3 командуют только в военное время, а в мирное время округами руководят капитаны и майоры.' }
+          ]
+        }
+      ],
+      explain: 'По ст. 87 Конституции РФ Верховный Главнокомандующий ВС РФ — Президент РФ (высшая государственная должность, а не звание; погоны не носит). Дивизия — генерал-майор (№1), армия — генерал-лейтенант (№2), округ/вид войск — генерал-полковник (№3).'
+    }
+  ];
+
+  const ORDER_MAPS = {
+    0: { q5:[1,0,2,3], q6:[2,0,3,1], q8:[3,1,0,2], q9:[1,2,0,3], q11:[2,0,1,3], q12:[3,0,2,1] },
+    1: { q5:[2,3,0,1], q6:[1,2,0,3], q8:[0,2,3,1], q9:[3,0,2,1], q11:[1,3,0,2], q12:[2,1,0,3] }
+  };
+
+  // Full 18-screen 40-min lesson flow
+  const SCREENS = [
+    { type: 'start' },
+    { type: 'note', blockIndex: 0 },
+    { type: 'question', qIndex: 0 },
+    { type: 'question', qIndex: 1 },
+    { type: 'question', qIndex: 2 },
+    { type: 'note', blockIndex: 1 },
+    { type: 'question', qIndex: 3 },
+    { type: 'question', qIndex: 4 },
+    { type: 'question', qIndex: 5 },
+    { type: 'note', blockIndex: 2 },
+    { type: 'question', qIndex: 6 },
+    { type: 'question', qIndex: 7 },
+    { type: 'question', qIndex: 8 },
+    { type: 'note', blockIndex: 3 },
+    { type: 'question', qIndex: 9 },
+    { type: 'question', qIndex: 10 },
+    { type: 'question', qIndex: 11 },
+    { type: 'summary' }
+  ];
+
+  const saved = loadSession();
+  const state = {
+    variant: saved ? saved.variant : initialVariant(),
+    screen: saved ? (saved.finishedAt ? SCREENS.length - 1 : Math.min(saved.screen || 1, SCREENS.length - 1)) : 0,
+    studentName: saved ? (saved.studentName || '') : '',
+    studentClass: saved ? (saved.studentClass || '8А') : '8А',
+    started: saved ? !!saved.started : false,
+    startedAt: saved ? (saved.startedAt || null) : null,
+    finishedAt: saved ? (saved.finishedAt || null) : null,
+    exploreUnitsPin: 'squad',
+    exploreSoldiersPin: 'ryadovoy',
+    exploreOff7Pin: 'ml_leytenant',
+    exploreGen5Pin: 'gen_mayor',
+    notesChecked: saved && saved.notesChecked ? saved.notesChecked : { 1: false, 2: false, 3: false, 4: false },
+    draft: {},
+    orderDraft: {},
+    answers: saved && saved.answers ? saved.answers : {},
+    locked: saved && saved.locked ? saved.locked : {}
+  };
+
+  function getPinsByKey(key) {
+    if (key === 'units') return UNIT_PINS;
+    if (key === 'squad') return SQUAD_PINS;
+    if (key === 'soldiers') return SOLDIER_PINS;
+    if (key === 'off7') return OFF7_PINS;
+    return GEN5_PINS;
+  }
+
+  function getOrderedOpts(q) {
+    const base = q.v[state.variant].opts;
+    return ORDER_MAPS[state.variant][q.id].map((i) => base[i]);
+  }
+
+  function isQCorrect(q) {
+    const vData = q.v[state.variant];
+    const ans = state.answers[q.id];
+    if (q.kind === 'choice') return ans === 'ok';
+    if (q.kind === 'hotspot') return ans === vData.correctPin;
+    if (q.kind === 'order') return Array.isArray(ans) && ans.join(',') === vData.steps.map((s) => s.id).join(',');
+    return false;
+  }
+
+  function computeScore() {
+    const list = QUESTIONS.map((q) => isQCorrect(q));
+    return { list, total: list.filter(Boolean).length };
+  }
+
+  function gradeMeta(score) {
+    if (score >= 11) return { label: '«5»', cls: 'grade-5' };
+    if (score >= 9) return { label: '«4»', cls: 'grade-4' };
+    if (score >= 7) return { label: '«3»', cls: 'grade-3' };
+    return { label: '«2»', cls: 'grade-2' };
+  }
+
+  function renderNavRow(showBack, nextLabel, nextAction, nextDisabled) {
+    return `<div class="nav-row">
+      ${showBack ? '<button type="button" class="btn" id="backBtn">← Назад</button>' : '<span></span>'}
+      <button type="button" class="btn primary" id="nextBtn" data-action="${nextAction}" ${nextDisabled ? 'disabled' : ''}>${nextLabel}</button>
+    </div>`;
+  }
+
+  let lastRenderedScreen = -1;
+
+  function render() {
+    const app = document.getElementById('app');
+    const screenChanged = state.screen !== lastRenderedScreen;
+    const savedY = screenChanged ? 0 : (window.scrollY || window.pageYOffset || 0);
+    const totalScreens = SCREENS.length;
+    const scr = SCREENS[state.screen];
+
+    document.getElementById('stepLabel').textContent = `Экран ${state.screen + 1} из ${totalScreens}`;
+    document.getElementById('progressFill').style.width = `${Math.round(((state.screen + 1) / totalScreens) * 100)}%`;
+
+    let html = '';
+
+    if (scr.type === 'start') {
+      const classes = ['8А','8Б','8В','8Г','8Д','9А','9Б','9В','9Г','10А','10Б','11А','11Б'];
+      const canStart = state.studentName.trim().length >= 2;
+      html = `<section class="splash">
+        <div class="stage-card">
+          <div class="media-box"><img src="img/mr_01_cover.jpg" alt="Учебный класс ОБЗР/НВП: полевой планшет, устав, погоны и силуэт мотострелкового отделения с БМП"></div>
+          <div class="stage-caption">
+            <span>Полный конспект в тетрадь (~2–2,5 стр., 4 блока) + 12 заданий строго по конспекту</span>
+            <span>~40 мин (полный урок) · 1 вкладка · 0 ₽ · ФЗ-53 и Указ № 293</span>
+          </div>
+        </div>
+        <div class="side-card">
+          <div class="kicker accent">ОБЗР · 8–10 классы · НВП (КТП 8 кл. №19, №22–23; 9 кл. №22–24)</div>
+          <h1>Как устроена армия: подразделения, все воинские звания и погоны ВС РФ</h1>
+          <p><strong>Порядок работы на урок:</strong> сначала разберёмся, как устроена армия от отделения до Верховного Главнокомандующего, затем изучим ВСЕ 20 войсковых званий от рядового до Маршала РФ (кликайте по цифрам на схемах), перепишем 4 блока конспекта в тетрадь и выполним 12 заданий.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="studentNameInput">Фамилия и имя</label>
+              <input id="studentNameInput" class="input" type="text" maxlength="40" placeholder="Например: Соколов Артём" value="${escHtml(state.studentName)}" ${state.started ? 'disabled' : ''}>
+            </div>
+            <div class="field">
+              <label for="studentClassSelect">Класс</label>
+              <select id="studentClassSelect" class="select" ${state.started ? 'disabled' : ''}>
+                ${classes.map((c) => `<option value="${c}" ${state.studentClass === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="privacy-note">
+            <strong>Приватность (ФЗ-152):</strong> имя и класс никуда в сеть не отправляются — остаются только на вашем экране для показа учителю. Вариант назначается автоматически.
+          </div>
+          ${renderNavRow(false, state.started ? 'Продолжить урок →' : 'Начать урок →', 'startLesson', !canStart)}
+        </div>
+      </section>`;
+    } else if (scr.type === 'note') {
+      const b = BLOCKS[scr.blockIndex];
+      const checked = !!state.notesChecked[b.id];
+      let pins = UNIT_PINS, activeId = state.exploreUnitsPin;
+      if (b.mode === 'explore_soldiers') { pins = SOLDIER_PINS; activeId = state.exploreSoldiersPin; }
+      else if (b.mode === 'explore_off7') { pins = OFF7_PINS; activeId = state.exploreOff7Pin; }
+      else if (b.mode === 'explore_gen5') { pins = GEN5_PINS; activeId = state.exploreGen5Pin; }
+      const activePin = pins.find((p) => p.id === activeId) || pins[0];
+      const pinsHtml = pins.map((p) => `<button type="button" class="pin ${p.id === activePin.id ? 'active' : ''}" style="left:${p.x}%;top:${p.y}%" data-explore="${b.mode}:${p.id}" title="${escHtml(p.name)}">${p.n}</button>`).join('');
+      const pinInfoHtml = `<div class="pin-info"><strong>${activePin.n}. ${activePin.name}</strong><span>${activePin.desc}</span></div>`;
+
+      html = `<section class="spread">
+        <div class="stage-card">
+          <div class="media-box"><img src="${b.img}" alt="${escHtml(b.title)}">${pinsHtml}</div>
+          ${pinInfoHtml}
+          <div class="stage-caption"><span>${b.captionLeft}</span><span>${b.captionRight}</span></div>
+        </div>
+        <div class="side-card">
+          <div class="kicker accent">Конспект в тетрадь · ${b.est}</div>
+          <h2>${b.title}</h2>
+          <div class="notebook-box">
+            <div class="notebook-head">
+              <span class="notebook-title">Записать в тетрадь полностью</span>
+              <span class="badge accent">Блок ${b.id} из 4</span>
+            </div>
+            <ul class="term-list">
+              ${b.terms.map(([t, d]) => `<li class="term-item"><strong>${t}</strong> — ${d}</li>`).join('')}
+            </ul>
+          </div>
+          <label class="check-copy ${checked ? 'checked' : ''}">
+            <input type="checkbox" id="noteCheck" data-block="${b.id}" ${checked ? 'checked' : ''}>
+            <span>Записал(а) все пункты Блока ${b.id} в тетрадь</span>
+          </label>
+          ${renderNavRow(true, `К заданиям Блока ${b.id} →`, 'goNext', !checked)}
+        </div>
+      </section>`;
+    } else if (scr.type === 'question') {
+      const q = QUESTIONS[scr.qIndex];
+      const vData = q.v[state.variant];
+      const locked = !!state.locked[q.id];
+      const isOk = locked && isQCorrect(q);
+      const isLastQ = scr.qIndex === QUESTIONS.length - 1;
+      const explainText = vData.explain || q.explain;
+
+      let stageExtra = '', rightBody = '', canConfirm = false;
+
+      if (q.kind === 'choice') {
+        const cur = locked ? state.answers[q.id] : state.draft[q.id];
+        const opts = getOrderedOpts(q);
+        canConfirm = !!cur;
+        if (Q_REF_PINS[q.id]) {
+          stageExtra = Q_REF_PINS[q.id].map((p) => `<span class="pin static" style="left:${p.x}%;top:${p.y}%">${p.n}</span>`).join('');
+        }
+        rightBody = `<div class="choices">
+          ${opts.map((o, i) => {
+            let cls = '';
+            if (locked) { if (o.id === 'ok') cls = 'revealed-ok'; else if (o.id === cur) cls = 'revealed-bad'; }
+            else if (cur === o.id) cls = 'selected';
+            return `<button type="button" class="choice-btn ${cls}" data-pick="${q.id}:${o.id}" ${locked ? 'disabled' : ''}>
+              <span class="choice-mark">${String.fromCharCode(1040 + i)}</span><span>${o.text}</span>
+            </button>`;
+          }).join('')}
+        </div>`;
+      } else if (q.kind === 'hotspot') {
+        const pins = getPinsByKey(q.pinsKey);
+        const cur = locked ? state.answers[q.id] : state.draft[q.id];
+        canConfirm = !!cur;
+        const chosenPin = pins.find((p) => p.id === cur);
+        stageExtra = pins.map((p) => {
+          let cls = '';
+          if (locked) { if (p.id === vData.correctPin) cls = 'ok'; else if (p.id === cur) cls = 'bad'; }
+          else if (p.id === cur) cls = 'active';
+          return `<button type="button" class="pin ${cls}" style="left:${p.x}%;top:${p.y}%" data-pinpick="${q.id}:${p.id}" ${locked ? 'disabled' : ''}>${p.n}</button>`;
+        }).join('');
+        rightBody = `<div class="rule-strip"><strong>Выбрано на карточке:</strong> ${chosenPin ? `точка №${chosenPin.n}` : 'кликните по цифре прямо на рисунке слева (или ниже).'}</div>
+        <div class="variants">
+          ${pins.map((p) => {
+            let cls = '';
+            if (locked) { if (p.id === vData.correctPin) cls = 'ok'; else if (p.id === cur) cls = 'bad'; }
+            else if (p.id === cur) cls = 'selected';
+            return `<button type="button" class="btn small-btn ${cls}" style="${cls==='ok'?'background:var(--ok-bg);border-color:var(--ok-line)':cls==='bad'?'background:var(--warn-bg);border-color:var(--warn-line)':''}" data-pinpick="${q.id}:${p.id}" ${locked ? 'disabled' : ''}>№${p.n}</button>`;
+          }).join('')}
+        </div>`;
+      } else if (q.kind === 'order') {
+        const picked = locked ? (Array.isArray(state.answers[q.id]) ? state.answers[q.id] : []) : (state.orderDraft[q.id] || []);
+        const allSteps = vData.steps;
+        const shuffled = vData.shuffledIdx.map((i) => allSteps[i]);
+        canConfirm = picked.length === allSteps.length;
+        if (Q_REF_PINS[q.id]) {
+          stageExtra = Q_REF_PINS[q.id].map((p) => `<span class="pin static" style="left:${p.x}%;top:${p.y}%">${p.n}</span>`).join('');
+        }
+        rightBody = `<div class="order-slots">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span class="small" style="font-weight:700;color:#ffd285">Ваш порядок (${picked.length} из ${allSteps.length}):</span>
+            ${!locked && picked.length > 0 ? `<button type="button" class="btn small-btn" id="clearOrderBtn" data-qid="${q.id}">Сбросить</button>` : ''}
+          </div>
+          ${picked.length === 0 ? '<div class="small">Нажимайте подразделения ниже по возрастанию: 1 → 5.</div>' : picked.map((sid, idx) => {
+            const st = allSteps.find((s) => s.id === sid);
+            const rowCls = locked ? (allSteps[idx].id === sid ? 'ok' : 'bad') : '';
+            return `<div class="order-row ${rowCls}"><span class="order-num">${idx + 1}</span><span>${st ? st.text : sid}</span></div>`;
+          }).join('')}
+        </div>
+        <div class="choices">
+          ${shuffled.map((st) => {
+            const used = picked.includes(st.id);
+            return `<button type="button" class="choice-btn ${used ? 'selected' : ''}" data-orderadd="${q.id}:${st.id}" ${locked || used ? 'disabled' : ''}>
+              <span class="choice-mark">${used ? picked.indexOf(st.id) + 1 : '+'}</span><span>${st.text}</span>
+            </button>`;
+          }).join('')}
+        </div>`;
+      }
+
+      html = `<section class="spread">
+        <div class="stage-card">
+          <div class="media-box"><img src="${q.img}" alt="${escHtml(q.title)}">${stageExtra}</div>
+          <div class="stage-caption">
+            <span>Блок ${q.block} из 4 · Задание ${q.num} из ${QUESTIONS.length}</span>
+            <span>${locked ? 'Ответ зафиксирован' : (q.kind === 'hotspot' ? 'Кликните точку на карточке' : q.kind === 'order' ? 'Соберите порядок 1 → 5' : 'Выберите 1 точный ответ из 4')}</span>
+          </div>
+        </div>
+        <div class="side-card">
+          <div class="kicker">Проверка по конспекту · ${q.num} / ${QUESTIONS.length}</div>
+          <h2>${q.title}</h2>
+          <div class="case-box">${vData.caseText}</div>
+          ${rightBody}
+          ${locked ? `<div class="outcome-box ${isOk ? 'ok' : 'bad'}">
+            <strong>${isOk ? 'Верно (+1 балл)' : 'Ошибка (0 баллов)'}</strong>
+            <p class="small" style="color:var(--ink)">${explainText}</p>
+          </div>` : ''}
+          ${renderNavRow(true, locked ? (isLastQ ? 'Показать итог →' : 'Дальше →') : 'Подтвердить', locked ? 'goNext' : `confirmQ:${q.id}`, !locked && !canConfirm)}
+        </div>
+      </section>`;
+    } else {
+      const { list, total } = computeScore();
+      const gm = gradeMeta(total);
+      const notesDone = Object.values(state.notesChecked).filter(Boolean).length;
+      const startTs = state.startedAt || Date.now();
+      const finishTs = state.finishedAt || Date.now();
+      const bits = list.map((x) => (x ? '1' : '0')).join('');
+      const code = `RANKS-V${state.variant + 1}-${shortHash(`${state.studentName}|${state.studentClass}|${bits}|${fmtTime(startTs)}|${fmtTime(finishTs)}`)}`;
+
+      html = `<section class="splash" style="max-width:1000px">
+        <div class="traffic-card ${gm.cls}" id="screenshotCard">
+          <div class="traffic-hero">
+            <div>
+              <div class="kicker" style="color:rgba(255,255,255,.82)">ОБЗР · ПОДРАЗДЕЛЕНИЯ И ЗВАНИЯ ВС РФ (40 МИН) · СВЕТОФОР</div>
+              <div class="traffic-student" id="studentSummaryName">${escHtml(state.studentName)} · ${escHtml(state.studentClass)}</div>
+              <div class="traffic-meta">
+                <span class="traffic-pill" id="attemptBadge">Зафиксировано (1 попытка)</span>
+                <span class="traffic-pill">Время: ${fmtDuration(startTs, finishTs)}</span>
+                <span class="traffic-pill">Конспект: ${notesDone}/4</span>
+                <span class="traffic-pill">В${state.variant + 1}</span>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div class="traffic-grade" id="scoreBig">${gm.label}</div>
+              <div class="traffic-score-sub">${total} из ${QUESTIONS.length}</div>
+            </div>
+          </div>
+
+          <div class="q-strip" aria-label="Результаты 1-12">
+            ${list.map((ok, i) => `<div class="q-pill ${ok ? 'ok' : 'bad'}">${i + 1}${ok ? '✓' : '✗'}</div>`).join('')}
+          </div>
+
+          <div class="traffic-action">
+            <span>Откройте тетрадь (~2–2,5 стр. конспекта) рядом с экраном (или сделайте 1 скриншот)</span>
+            <span>${fmtDate(finishTs)} ${fmtTime(startTs)}→${fmtTime(finishTs)} · <span class="check-code">${code}</span></span>
+          </div>
+        </div>
+
+        <div class="oral-box">
+          <strong>Устный вопрос у доски (20 сек):</strong>
+          <p class="small" style="margin-top:4px;color:var(--ink)">«Назовите по порядку подразделения от отделения до дивизии и кто ими обычно командует? Почему генерал-майор ниже генерал-лейтенанта и кто является Верховным Главнокомандующим ВС РФ?»</p>
+        </div>
+
+        <details class="cheat-details">
+          <summary>Открыть полный сводный конспект (если нужно дописать в тетрадь)</summary>
+          <div class="cheat-grid">
+            ${BLOCKS.map((b) => `<div style="background:#101927;border:1px solid var(--line);border-radius:10px;padding:8px 10px">
+              <strong style="color:#ffd285">${b.title}</strong>
+              <ul style="margin:5px 0 0 16px;padding:0;font-size:12.4px;color:var(--ink)">
+                ${b.terms.map(([t, d]) => `<li style="margin-bottom:3px"><strong>${t}</strong> — ${d}</li>`).join('')}
+              </ul>
+            </div>`).join('')}
+          </div>
+        </details>
+
+        <div class="review-list">
+          ${QUESTIONS.map((q, i) => {
+            const ok = list[i];
+            const vData = q.v[state.variant];
+            let mine = '—', right = '—';
+            if (q.kind === 'choice') {
+              mine = (vData.opts.find((x) => x.id === state.answers[q.id]) || {}).text || '—';
+              right = vData.opts[0].text;
+            } else if (q.kind === 'hotspot') {
+              const pins = getPinsByKey(q.pinsKey);
+              const mp = pins.find((p) => p.id === state.answers[q.id]);
+              const rp = pins.find((p) => p.id === vData.correctPin);
+              mine = mp ? `№${mp.n} · ${mp.name}` : '—';
+              right = rp ? `№${rp.n} · ${rp.name}` : '—';
+            } else if (q.kind === 'order') {
+              const arr = Array.isArray(state.answers[q.id]) ? state.answers[q.id] : [];
+              mine = arr.length ? arr.map((sid) => ((vData.steps.find((s) => s.id === sid) || {}).text || sid).split(' (')[0]).join(' → ') : '—';
+              right = vData.steps.map((s) => s.text.split(' (')[0]).join(' → ');
+            }
+            return `<article class="review-card ${ok ? 'ok' : 'bad'}">
+              <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+                <strong>${q.num}. ${q.title.replace(/^Задание \d+ · /, '')}</strong>
+                <span class="badge ${ok ? 'ok' : 'bad'}">${ok ? '1 балл' : '0 баллов'}</span>
+              </div>
+              <p class="small" style="color:var(--ink)"><strong>Ваш ответ:</strong> ${mine}</p>
+              ${ok ? '' : `<p class="small"><strong>Верно:</strong> ${right}</p>`}
+            </article>`;
+          }).join('')}
+        </div>
+
+        <div class="nav-row">
+          <button type="button" class="btn" id="backBtn">← Вернуться к конспекту и разбору</button>
+          <span class="badge accent">Результат зафиксирован · повторное прохождение отключено</span>
+        </div>
+      </section>`;
+    }
+
+    if (!screenChanged) app.style.minHeight = `${app.offsetHeight}px`;
+    app.innerHTML = html;
+    bindEvents();
+    if (screenChanged) {
+      lastRenderedScreen = state.screen;
+      window.scrollTo(0, 0);
+    } else {
+      window.scrollTo(0, savedY);
+      app.style.minHeight = '';
+    }
+  }
+
+  function bindEvents() {
+    const app = document.getElementById('app');
+
+    const nameInp = document.getElementById('studentNameInput');
+    if (nameInp) {
+      nameInp.addEventListener('input', () => {
+        state.studentName = nameInp.value;
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = state.studentName.trim().length < 2;
+      });
+    }
+    const clsSel = document.getElementById('studentClassSelect');
+    if (clsSel) clsSel.addEventListener('change', () => { state.studentClass = clsSel.value; });
+
+    app.querySelectorAll('[data-explore]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [mode, pid] = btn.getAttribute('data-explore').split(':');
+        if (mode === 'explore_units') state.exploreUnitsPin = pid;
+        else if (mode === 'explore_soldiers') state.exploreSoldiersPin = pid;
+        else if (mode === 'explore_off7') state.exploreOff7Pin = pid;
+        else state.exploreGen5Pin = pid;
+        render();
+      });
+    });
+
+    const noteCheck = document.getElementById('noteCheck');
+    if (noteCheck) {
+      noteCheck.addEventListener('change', () => {
+        state.notesChecked[parseInt(noteCheck.getAttribute('data-block'), 10)] = noteCheck.checked;
+        saveSession();
+        const lbl = noteCheck.closest('.check-copy');
+        if (lbl) lbl.classList.toggle('checked', noteCheck.checked);
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = !noteCheck.checked;
+      });
+    }
+
+    app.querySelectorAll('[data-pick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [qid, val] = btn.getAttribute('data-pick').split(':');
+        if (state.locked[qid]) return;
+        state.draft[qid] = val;
+        app.querySelectorAll('[data-pick]').forEach((b) => {
+          b.classList.toggle('selected', b === btn);
+        });
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = false;
+      });
+    });
+
+    app.querySelectorAll('[data-pinpick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [qid, val] = btn.getAttribute('data-pinpick').split(':');
+        if (state.locked[qid]) return;
+        state.draft[qid] = val;
+        render();
+      });
+    });
+
+    app.querySelectorAll('[data-orderadd]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [qid, sid] = btn.getAttribute('data-orderadd').split(':');
+        if (state.locked[qid]) return;
+        if (!Array.isArray(state.orderDraft[qid])) state.orderDraft[qid] = [];
+        if (!state.orderDraft[qid].includes(sid)) {
+          state.orderDraft[qid].push(sid);
+          render();
+        }
+      });
+    });
+
+    const clearOrderBtn = document.getElementById('clearOrderBtn');
+    if (clearOrderBtn) {
+      clearOrderBtn.addEventListener('click', () => {
+        const qid = clearOrderBtn.getAttribute('data-qid');
+        if (state.locked[qid]) return;
+        state.orderDraft[qid] = [];
+        render();
+      });
+    }
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => { if (state.screen > 0) { state.screen -= 1; render(); } });
+    }
+
+    const nextBtn = document.getElementById('nextBtn');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        const act = nextBtn.getAttribute('data-action');
+        if (act === 'startLesson') {
+          if (state.studentName.trim().length < 2) return;
+          if (!state.started) { state.started = true; state.startedAt = Date.now(); }
+          state.screen = 1;
+          saveSession();
+          render();
+        } else if (act === 'goNext') {
+          if (state.screen < SCREENS.length - 1) { state.screen += 1; saveSession(); render(); }
+        } else if (act && act.startsWith('confirmQ:')) {
+          const qid = act.split(':')[1];
+          const q = QUESTIONS.find((x) => x.id === qid);
+          if (!q) return;
+          if (q.kind === 'order') {
+            const arr = state.orderDraft[qid] || [];
+            if (arr.length !== q.v[state.variant].steps.length) return;
+            state.answers[qid] = arr.slice();
+          } else {
+            if (!state.draft[qid]) return;
+            state.answers[qid] = state.draft[qid];
+          }
+          state.locked[qid] = true;
+          if (Object.keys(state.locked).length === QUESTIONS.length) state.finishedAt = Date.now();
+          saveSession();
+          render();
+        }
+      });
+    }
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

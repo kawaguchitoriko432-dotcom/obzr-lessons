@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ОБЗР · 8–11 классы · Компас Адрианова, азимут и топознаки (урок 40 мин)</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#0d131d;
+  --panel:#162030;
+  --panel-alt:#1d2a3d;
+  --ink:#f4efe4;
+  --muted:#b4c3d6;
+  --line:#364a66;
+  --line-strong:#7892b0;
+  --select-bg:#2a3c55;
+  --select-line:#f4efe4;
+  --accent:#e59a28;
+  --accent-ink:#141820;
+  --note-bg:#142235;
+  --ok-bg:#153629;
+  --ok-line:#5ed1a2;
+  --warn-bg:#3b2320;
+  --warn-line:#f08875;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;max-width:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.4;overflow-x:clip;-webkit-text-size-adjust:100%;touch-action:manipulation}
+button,label,input,select{touch-action:manipulation}
+body{min-height:100dvh;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:#0a1019;border-bottom:1px solid var(--line);
+  padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;flex-wrap:wrap}
+.badge{
+  display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);font-size:12px;font-weight:700;white-space:nowrap;
+}
+.badge.accent{border-color:var(--accent);color:#ffd894;background:#261f14}
+.badge.ok{border-color:var(--ok-line);background:var(--ok-bg);color:#d7ffef}
+.badge.bad{border-color:var(--warn-line);background:var(--warn-bg);color:#ffe1db}
+.progress-wrap{display:flex;align-items:center;gap:10px;margin-left:auto}
+.step-label{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+.progress-track{width:136px;height:7px;background:#1e2a3b;border-radius:999px;overflow:hidden;border:1px solid #304157}
+.progress-fill{height:100%;background:var(--accent);transition:width .2s ease}
+.app{width:min(1260px,100%);margin:0 auto;padding:12px 16px 24px;flex:1;display:flex;flex-direction:column;gap:12px}
+.spread{display:grid;grid-template-columns:1.12fr 1fr;gap:14px;align-items:start}
+.splash{max-width:880px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.stage-card{
+  background:#111926;border:2px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.42);
+}
+.media-box{position:relative;width:100%;aspect-ratio:16/9;background:#0b111b;overflow:hidden}
+.media-box img{display:block;width:100%;height:100%;object-fit:cover}
+.stage-caption{
+  padding:8px 12px;border-top:1px solid var(--line);background:#141e2c;
+  font-size:12.6px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+
+/* Interactive Pins strictly ON parts */
+.pin{
+  position:absolute;transform:translate(-50%,-50%);
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid #f4efe4;background:rgba(22,32,48,.92);color:#f4efe4;
+  font:inherit;font-size:12px;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 10px rgba(0,0,0,.65);transition:transform .15s,background-color .15s,border-color .15s;
+}
+.pin:hover:not(:disabled),.pin:focus-visible:not(:disabled){transform:translate(-50%,-50%) scale(1.16);border-color:var(--accent);background:#2a3c55;outline:none}
+.pin.active{background:var(--accent);color:var(--accent-ink);border-color:#fff5dc;transform:translate(-50%,-50%) scale(1.18);z-index:4}
+.pin.ok{background:var(--ok-line);color:#092117;border-color:#e9fff5;transform:translate(-50%,-50%) scale(1.18);z-index:5}
+.pin.bad{background:var(--warn-line);color:#2b110d;border-color:#ffe1db;transform:translate(-50%,-50%) scale(1.14);z-index:5}
+.pin.static{cursor:default;pointer-events:none}
+.pin:disabled{cursor:default}
+.pin-info{padding:9px 12px;background:#101927;border-top:1.5px solid var(--line);font-size:13.4px;line-height:1.36;display:flex;flex-direction:column;gap:3px}
+.pin-info strong{color:#ffd285;font-size:14.2px}
+
+.side-card{
+  background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);
+  padding:13px 15px;display:flex;flex-direction:column;gap:10px;
+}
+.kicker{font-size:11.6px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kicker.accent{color:#ffd285}
+h1{font-size:clamp(20px,2.2vw,27px);line-height:1.16;margin:0}
+h2{font-size:clamp(16px,1.45vw,19.5px);line-height:1.24;margin:0}
+p{margin:0;font-size:clamp(14px,1.1vw,15.2px)}
+.small{font-size:12.6px;color:var(--muted)}
+
+/* Full 40-min Notebook Box (~2 full handwritten pages) */
+.notebook-box{
+  background:var(--note-bg);border:2px solid var(--accent);border-radius:12px;
+  padding:10px 12px;display:flex;flex-direction:column;gap:7px;
+}
+.notebook-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding-bottom:5px;border-bottom:1px dashed rgba(229,154,40,.45);
+}
+.notebook-title{font-size:12.2px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#ffd285}
+.term-list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.term-item{
+  background:#0f1a29;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:6px 10px;font-size:13.3px;line-height:1.36;
+}
+.term-item strong{color:#ffe0a3}
+.rule-strip{background:#111c2b;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.2px;line-height:1.35}
+.check-copy{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:11px;
+  background:var(--panel-alt);border:2px solid var(--line-strong);cursor:pointer;font-size:14px;font-weight:700;
+}
+.check-copy input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:0 0 20px;cursor:pointer}
+.check-copy.checked{background:var(--ok-bg);border-color:var(--ok-line)}
+
+/* Form */
+.form-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;align-items:end}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12.8px;font-weight:700;color:var(--muted)}
+.input,.select{
+  width:100%;min-height:44px;padding:9px 12px;border-radius:10px;
+  border:2px solid var(--line-strong);background:#0f1826;color:var(--ink);
+  font:inherit;font-size:16px;font-weight:600;
+}
+.input:focus,.select:focus{outline:none;border-color:var(--accent);background:#121e30}
+.input:disabled,.select:disabled{opacity:.72;cursor:not-allowed}
+.privacy-note{font-size:12.2px;color:var(--muted);background:#101927;border:1px solid var(--line);border-radius:9px;padding:6px 10px;line-height:1.34}
+
+/* Buttons & Choices */
+.variants{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.btn{
+  appearance:none;border:2px solid var(--line-strong);background:var(--panel-alt);color:var(--ink);
+  font:inherit;font-size:14.5px;font-weight:600;padding:8px 14px;border-radius:11px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;text-align:center;
+  transition:border-color .15s,background-color .15s;
+}
+.btn:hover:not(:disabled),.btn:focus-visible:not(:disabled){border-color:var(--ink);background:#263750;outline:none}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:#f6bd60;font-weight:800}
+.btn.primary:hover:not(:disabled),.btn.primary:focus-visible:not(:disabled){background:#f2ae3d;border-color:#fff2d6}
+.btn.small-btn{min-height:34px;padding:5px 10px;font-size:12.8px}
+.btn.selected{background:var(--select-bg);border-color:var(--select-line);box-shadow:inset 0 0 0 1px var(--select-line)}
+
+.choices{display:flex;flex-direction:column;gap:7px}
+.choice-btn{
+  appearance:none;width:100%;text-align:left;background:var(--panel-alt);color:var(--ink);
+  border:2px solid var(--line-strong);border-radius:11px;padding:9px 11px;font:inherit;
+  font-size:clamp(13.2px,1.02vw,14.3px);line-height:1.32;cursor:pointer;min-height:44px;
+  display:flex;align-items:flex-start;gap:9px;transition:border-color .15s,background-color .15s;
+}
+.choice-btn:hover:not(:disabled),.choice-btn:focus-visible:not(:disabled){border-color:var(--ink);background:#263750;outline:none}
+.choice-btn.selected{background:var(--select-bg);border-color:var(--select-line);box-shadow:inset 0 0 0 1px var(--select-line)}
+.choice-btn.revealed-ok{background:var(--ok-bg);border-color:var(--ok-line);opacity:1}
+.choice-btn.revealed-bad{background:var(--warn-bg);border-color:var(--warn-line);opacity:1}
+.choice-btn:disabled{cursor:default;opacity:.82}
+.choice-btn.revealed-ok:disabled,.choice-btn.revealed-bad:disabled{opacity:1}
+.choice-mark{
+  flex:0 0 22px;height:22px;margin-top:1px;border-radius:50%;border:2px solid var(--line-strong);
+  display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;
+}
+.choice-btn.selected .choice-mark{background:var(--ink);color:#101722;border-color:var(--ink)}
+.choice-btn.revealed-ok .choice-mark{background:var(--ok-line);color:#0b2118;border-color:var(--ok-line)}
+.choice-btn.revealed-bad .choice-mark{background:var(--warn-line);color:#2b110d;border-color:var(--warn-line)}
+
+/* Order builder (1 -> 5) */
+.order-slots{display:flex;flex-direction:column;gap:5px;background:#101927;border:1.5px solid var(--line);border-radius:11px;padding:9px 10px}
+.order-row{display:flex;align-items:center;gap:8px;font-size:13.4px;padding:5px 8px;border-radius:8px;background:#162233;border:1px solid var(--line)}
+.order-row.ok{background:var(--ok-bg);border-color:var(--ok-line)}
+.order-row.bad{background:var(--warn-bg);border-color:var(--warn-line)}
+.order-num{width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px}
+
+.case-box{background:#111a28;border:1.5px solid var(--line-strong);border-radius:10px;padding:9px 11px;font-size:13.8px;line-height:1.36}
+.outcome-box{border-radius:11px;padding:9px 11px;border:2px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.outcome-box.ok{background:var(--ok-bg);border-color:var(--ok-line)}
+.outcome-box.bad{background:var(--warn-bg);border-color:var(--warn-line)}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+
+/* TRAFFIC-LIGHT SCREEN ("Светофор" — 12 tasks) */
+.traffic-card{
+  border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:11px;
+  border:3.5px solid var(--line-strong);box-shadow:0 16px 38px rgba(0,0,0,.5);
+}
+.traffic-card.grade-5{background:linear-gradient(155deg,#104a33 0%,#0b2b1e 100%);border-color:#4ade80}
+.traffic-card.grade-4{background:linear-gradient(155deg,#133b60 0%,#0d2238 100%);border-color:#60a5fa}
+.traffic-card.grade-3{background:linear-gradient(155deg,#4f3612 0%,#2c1d09 100%);border-color:#fbbf24}
+.traffic-card.grade-2{background:linear-gradient(155deg,#591d1d 0%,#301010 100%);border-color:#f87171}
+
+.traffic-hero{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.traffic-grade{
+  font-size:clamp(44px,7vw,66px);font-weight:900;line-height:1;letter-spacing:-.02em;color:#fff;
+  text-shadow:0 3px 14px rgba(0,0,0,.35);
+}
+.traffic-score-sub{font-size:clamp(18px,2.4vw,24px);font-weight:800;color:rgba(255,255,255,.92)}
+.traffic-student{
+  font-size:clamp(20px,2.8vw,28px);font-weight:900;line-height:1.15;color:#fff;
+  text-transform:uppercase;letter-spacing:.02em;
+}
+.traffic-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.traffic-pill{
+  display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;
+  background:rgba(10,16,25,.65);border:1.5px solid rgba(255,255,255,.32);
+  color:#fff;font-size:13px;font-weight:800;white-space:nowrap;
+}
+.q-strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
+.q-pill{
+  display:flex;align-items:center;justify-content:center;gap:1px;padding:6px 2px;border-radius:9px;
+  font-size:12.2px;font-weight:800;border:1.5px solid rgba(255,255,255,.28);background:rgba(10,16,25,.55);color:#fff;
+}
+.q-pill.ok{background:rgba(34,197,94,.26);border-color:#86efac}
+.q-pill.bad{background:rgba(248,113,113,.28);border-color:#fca5a5}
+.traffic-action{
+  background:rgba(10,16,25,.58);border:1.5px dashed rgba(255,255,255,.45);border-radius:11px;
+  padding:8px 12px;font-size:13.4px;font-weight:700;color:#fff;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.check-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#fde68a;font-weight:800;letter-spacing:.05em}
+
+.review-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.review-card{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:5px}
+.review-card.ok{border-color:var(--ok-line)}
+.review-card.bad{border-color:var(--warn-line)}
+.oral-box{background:#142031;border:2px solid var(--line-strong);border-radius:12px;padding:11px 14px}
+details.cheat-details{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:10px 13px}
+details.cheat-details summary{cursor:pointer;font-weight:700;font-size:14.2px;color:#ffd285}
+.cheat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+
+.app,.spread,.splash,.stage-card,.side-card,.notebook-box,.term-item,.case-box,.outcome-box,.choice-btn,.review-card,.traffic-card,.oral-box,details.cheat-details{min-width:0;max-width:100%;overflow-wrap:break-word}
+.choice-btn>span:last-child{min-width:0;flex:1}
+.nav-row .badge{white-space:normal;text-align:center;line-height:1.25;max-width:100%}
+@media (max-width:920px){
+  .spread{grid-template-columns:minmax(0,1fr)}
+  .review-list,.cheat-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .app{padding:9px 10px 18px;gap:10px}
+  .topbar{padding:6px 10px;gap:6px;max-width:100%}
+  .brand{font-size:13.2px;gap:5px;min-width:0;max-width:100%}
+  .badge{font-size:11px;padding:2px 7px}
+  .progress-wrap{width:100%;justify-content:space-between;margin-left:0}
+  .progress-track{flex:1;max-width:165px}
+  .form-grid{grid-template-columns:minmax(0,1fr)}
+  .side-card{padding:11px 12px;gap:8px}
+  .choice-btn{padding:9px 10px;min-height:46px;font-size:13.6px;line-height:1.3}
+  .btn{width:100%;min-height:46px}
+  .btn.small-btn{width:auto;min-height:36px}
+  .nav-row{flex-direction:column-reverse;align-items:stretch}
+  .traffic-card{padding:13px 13px;gap:9px}
+  .traffic-pill{font-size:12px;padding:3px 8px;white-space:normal}
+  .q-strip{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+  .q-pill{font-size:11.5px;padding:5px 1px}
+  .pin{width:21px;height:21px;font-size:10.5px;border-width:1.5px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="badge accent">ОБЗР · 8–11 кл.</span>
+    <span>Компас Адрианова, азимут и топознаки (урок 40 мин)</span>
+  </div>
+  <div class="progress-wrap">
+    <span class="step-label" id="stepLabel">Экран 1 из 18</span>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</header>
+
+<main class="app" id="app" aria-live="polite"></main>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_STATE = 'obzr_compass_topo_session_v1';
+
+  function hasResetFlag() {
+    try { return new URLSearchParams(window.location.search).get('reset') === '1'; } catch (e) { return false; }
+  }
+  function loadSession() {
+    try {
+      if (hasResetFlag()) { localStorage.removeItem(STORAGE_STATE); return null; }
+      const raw = localStorage.getItem(STORAGE_STATE);
+      if (!raw) return null;
+      const d = JSON.parse(raw);
+      return (d && typeof d === 'object' && d.started) ? d : null;
+    } catch (e) { return null; }
+  }
+  function saveSession() {
+    try {
+      localStorage.setItem(STORAGE_STATE, JSON.stringify({
+        variant: state.variant,
+        screen: state.screen,
+        studentName: state.studentName,
+        studentClass: state.studentClass,
+        started: state.started,
+        startedAt: state.startedAt,
+        finishedAt: state.finishedAt,
+        notesChecked: state.notesChecked,
+        answers: state.answers,
+        locked: state.locked
+      }));
+    } catch (e) {}
+  }
+
+  function initialVariant() {
+    try {
+      const p = new URLSearchParams(window.location.search).get('v');
+      if (p === '1') return 0;
+      if (p === '2') return 1;
+    } catch (e) {}
+    return Math.random() < 0.5 ? 0 : 1;
+  }
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function fmtDate(ts) { const d = new Date(ts); return `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}.${d.getFullYear()}`; }
+  function fmtTime(ts) { const d = new Date(ts); return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`; }
+  function fmtDuration(a, b) {
+    const sec = Math.max(0, Math.round((b - a) / 1000));
+    const min = Math.floor(sec / 60), rem = sec % 60;
+    return min === 0 ? `${rem} сек` : `${min} мин ${pad2(rem)} с`;
+  }
+  function escHtml(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function shortHash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return ((h >>> 0).toString(36).toUpperCase()).padStart(6, '0').slice(0, 6);
+  }
+
+  // Card 1: Adrianov compass (cat_02_adrianov_compass.jpg) — 6 pins strictly ON mechanical parts
+  const COMPASS_PINS = [
+    { id: 'body',   n: 1, x: 34, y: 20, name: 'Корпус компаса с ремешком', desc: 'Круглый защитный корпус из немагнитного материала со стеклом и ремешком для ношения на запястье. При работе корпус поворачивают, совмещая 0° с северным концом стрелки.' },
+    { id: 'limb',   n: 2, x: 34, y: 49, name: 'Лимб (круговая шкала 0°–360°)', desc: 'Содержит 120 делений: цена 1 деления = 3° (внутренняя оцифровка в градусах ПО часовой стрелке от 0° до 360°; внешняя — деления угломера 0–60 против часовой стрелки, 1 деление = 0-50).' },
+    { id: 'needle', n: 3, x: 50, y: 36, name: 'Магнитная стрелка (северный конец)', desc: 'Свободно вращается на острие вертикальной иглы. Северный конец покрыт светящейся светомассой (фосфором) и всегда указывает на магнитный Север (С = 0°).' },
+    { id: 'brake',  n: 4, x: 74, y: 65, name: 'Тормоз стрелки (арретир)', desc: 'Боковой рычажок-фиксатор, прижимающий стрелку к стеклу при переноске, чтобы не затупить острие иглы. Перед измерением тормоз ОБЯЗАТЕЛЬНО отпускают, после работы — зажимают.' },
+    { id: 'front',  n: 5, x: 68, y: 28, name: 'Мушка и указатель отсчёта (на крышке)', desc: 'Выступ-мушка на вращающейся крышке и светящийся треугольный указатель отсчёта внутри против неё. Именно по указателю у мушки считывают азимут на шкале лимба.' },
+    { id: 'rear',   n: 6, x: 31, y: 74, name: 'Визирная прорезь (целик)', desc: 'Расположена на вращающейся крышке строго напротив мушки (№5). При визировании глаз смотрит через прорезь на мушку и далее на выбранный ориентир.' }
+  ];
+
+  // Card 2: Azimuth circle (cat_03_azimuth_circle.jpg) — 6 pins strictly ON cardinal target marks
+  const AZIMUTH_PINS = [
+    { id: 'north', n: 1, x: 31.1, y: 21.3, name: 'Север · С = 0° (360°)', desc: 'Начальное направление отсчёта магнитного азимута. С ним всегда совмещают светящийся северный конец стрелки перед визированием.' },
+    { id: 'ne',    n: 2, x: 43.2, y: 30.2, name: 'Северо-Восток · СВ = 45°', desc: 'Промежуточный румб точно посередине между Севером (0°) и Востоком (90°). Обратный азимут для 45° равен 225° (ЮЗ).' },
+    { id: 'east',  n: 3, x: 48.1, y: 51.6, name: 'Восток · В = 90°', desc: 'Четверть круга по часовой стрелке от Севера. Обратный азимут для Востока (90°) — Запад (270°).' },
+    { id: 'se',    n: 4, x: 43.2, y: 73.0, name: 'Юго-Восток · ЮВ = 135°', desc: 'Промежуточный румб между Востоком (90°) и Югом (180°). Обратный азимут для 135° равен 315° (СЗ).' },
+    { id: 'south', n: 5, x: 31.1, y: 81.9, name: 'Юг · Ю = 180°', desc: 'Направление, строго противоположное Северу. Граничное значение для формулы обратного азимута (при Аз < 180° прибавляем 180°, при Аз ≥ 180° вычитаем 180°).' },
+    { id: 'west',  n: 6, x: 14.1, y: 51.6, name: 'Запад · З = 270°', desc: 'Три четверти полного круга по часовой стрелке от Севера. Частая ошибка — путать Запад (270°) и Восток (90°) при чтении шкалы против часовой стрелки.' }
+  ];
+
+  // Card 3: Topographic signs (cat_04_topo_signs.jpg) — 6 pins inside upper-left corner of each card
+  const TOPO_PINS = [
+    { id: 'conifer',   n: 1, x: 7.0,  y: 11.2, name: 'Хвойный лес (масштабный / площадной)', desc: 'Зелёная заливка в пунктирном контуре с классическими значками ели/сосны. Показывает контур и площадь лесного массива; в смешанном лесу рядом ставят и кружки лиственных пород.' },
+    { id: 'deciduous', n: 2, x: 38.8, y: 11.2, name: 'Лиственный лес (масштабный / площадной)', desc: 'Зелёная заливка в пунктирном контуре со значками округлой кроны на коротком стволе (берёза, дуб, осина). Рядом на карте часто дают формулу высоты, толщины и густоты деревьев.' },
+    { id: 'swamp',     n: 3, x: 70.7, y: 11.2, name: 'Болото (масштабный / площадной)', desc: 'Горизонтальные синие штрихи со значками травы/осоки. Прерывистые штрихи — проходимое болото; густые сплошные штрихи (часто с цифрой глубины) — непроходимое или труднопроходимое болото.' },
+    { id: 'lep',       n: 4, x: 7.0,  y: 58.0, name: 'Линия электропередачи — ЛЭП (линейный)', desc: 'Прямая чёрная линия с точками-опорами и характерными стрелками-«молниями». Длина выражается в масштабе, ширина — нет. Внимание: рядом с ЛЭП компас даёт сильную магнитную ошибку!' },
+    { id: 'bridge',    n: 5, x: 38.8, y: 58.0, name: 'Мост через реку и течение (линейный + пояснительный)', desc: 'Голубая полоса реки со стрелкой направления течения (пояснительный знак) и пересекающая её дорога с характерными расходящимися береговыми опорами («усами») моста.' },
+    { id: 'tree',      n: 6, x: 70.7, y: 58.0, name: 'Отдельно стоящее дерево (внемасштабный ориентир)', desc: 'Точечный знак одиночного дерева на открытой местности, имеющего значение ориентира. Его точное положение на карте задаётся главной точкой у основания ствола.' }
+  ];
+
+  // Card 4: Relief, bergstrich, scale & steps (cat_05_relief_bergstrich.jpg) — 4 pins cleanly placed
+  const RELIEF_PINS = [
+    { id: 'hill',  n: 1, x: 7.0,  y: 16.0, name: 'Холм / гора (бергштрихи НАРУЖУ)', desc: 'Замкнутые коричневые горизонтали с короткими штрихами (бергштрихами), направленными НАРУЖУ от центра: склон понижается во все стороны от вершины (вода стекает вниз наружу).' },
+    { id: 'pit',   n: 2, x: 7.0,  y: 57.8, name: 'Котловина / яма (бергштрихи ВНУТРЬ)', desc: 'Замкнутые горизонтали, у которых бергштрихи направлены ВНУТРЬ контура: поверхность земли опускается к центру углубления (дну ямы или воронки).' },
+    { id: 'slope', n: 3, x: 55.6, y: 16.0, name: 'Крутой и пологий склон (частота горизонталей)', desc: 'Чем ближе горизонтали расположены друг к другу, тем склон круче (слева); чем реже и шире интервал между линиями, тем склон положе (справа).' },
+    { id: 'scale', n: 4, x: 93.0, y: 70.0, name: 'Масштаб 1:25 000 и счёт парами шагов', desc: 'В масштабе 1:25 000 в 1 см карты — 250 м на местности (4 см = 1 км). На маршруте дистанцию считают парами шагов (под одну ногу): 1 пара ≈ 1,5 м, поэтому 100 м ≈ 65–67 пар шагов.' }
+  ];
+
+  // Card 5: Errors scene (cat_06_compass_errors.jpg) — 5 pins strictly ON each error zone
+  const ERROR_PINS = [
+    { id: 'lep_err',    n: 1, x: 23, y: 28, name: 'Высоковольтная ЛЭП прямо над головой', desc: 'Электромагнитное поле ЛЭП и металлические опоры искажают показания магнитной стрелки — отходить нужно минимум на 40–50 м.' },
+    { id: 'metal_err',  n: 2, x: 26, y: 79, name: 'Капот автомобиля, смартфон и стальной карабин', desc: 'Крупный металл (кузов авто) и электроника/магниты в смартфоне рядом с компасом резко уводят стрелку в сторону.' },
+    { id: 'tilt_err',   n: 3, x: 56, y: 44, name: 'Компас держат под сильным наклоном', desc: 'При наклоне корпуса магнитная стрелка цепляется за стекло или дно и не может свободно установиться на магнитный Север. Компас держат строго горизонтально!' },
+    { id: 'zero_err',   n: 4, x: 74, y: 50, name: 'Северный конец стрелки не совмещён с 0°', desc: 'Перед считыванием азимута корпус компаса не повернули до совмещения светящегося северного конца стрелки с нулевой отметкой шкалы.' },
+    { id: 'brake_err',  n: 5, x: 87, y: 80, name: 'Тормоз стрелки (арретир) остался зажатым', desc: 'Рычажок тормоза прижат внутрь — стрелка заблокирована и не реагирует на магнитное поле Земли.' }
+  ];
+
+  const Q_REF_PINS = {
+    q2: COMPASS_PINS,
+    q3: COMPASS_PINS,
+    q5: COMPASS_PINS,
+    q6: AZIMUTH_PINS,
+    q8: TOPO_PINS,
+    q9: TOPO_PINS,
+    q10: RELIEF_PINS,
+    q11: RELIEF_PINS,
+    q12: ERROR_PINS
+  };
+
+  // Full 40-min lesson notebook: 4 blocks, 22 detailed items (~890 words, ~2–2.5 notebook pages)
+  const BLOCKS = [
+    {
+      id: 1, title: 'Блок 1 · Устройство компаса Адрианова и правила обращения', est: '~6 мин изучения и записи',
+      img: 'img/cat_02_adrianov_compass.jpg', mode: 'explore_compass',
+      captionLeft: 'Кликните по цифрам 1–6 прямо на деталях компаса, затем запишите Блок 1 в тетрадь',
+      captionRight: 'В тетрадь · 6 полных пунктов (~0,6 стр.)',
+      terms: [
+        ['1. Назначение и корпус компаса Адрианова (№1)', 'классический армейский магнитный компас для ориентирования на местности, определения сторон света и измерения магнитных азимутов. Круглый корпус с ремешком защищает механизм и удерживает прибор на руке при переходах.'],
+        ['2. Лимб и цена деления (№2)', 'круговая шкала разделена на 120 делений (полный круг 360°), поэтому цена 1 деления = 3° (360° : 120). Внутренняя оцифровка идёт в градусах по часовой стрелке от 0° до 360°; внешняя шкала — деления угломера (тысячные, 0–60, против часовой стрелки, 1 деление лимба = 0-50, т.е. 50 малых делений угломера).'],
+        ['3. Магнитная стрелка (№3)', 'установлена на острие вертикальной иглы и свободно ориентируется вдоль магнитного меридиана. Северный конец стрелки покрыт светящейся светомассой (фосфором) и при отпущенном тормозе всегда указывает на магнитный Север (С = 0°).'],
+        ['4. Тормоз стрелки — арретир (№4)', 'боковой рычажок-фиксатор, который прижимает стрелку к стеклу в нерабочем положении, предохраняя острие иглы от износа и затупления. Перед каждым измерением тормоз обязательно отпускают, а сразу после работы — зажимают обратно.'],
+        ['5. Вращающаяся крышка с визиром и указателем (№5 и №6)', 'на крышке строго друг напротив друга расположены визирная прорезь (№6) и мушка (№5). Против мушки внутри закреплён светящийся указатель отсчёта (№5) — именно напротив него считывают значение азимута по лимбу.'],
+        ['6. Проверка исправности и защита от помех', 'компас держат строго горизонтально на уровне груди. Для проверки исправности к свободной стрелке подносят и убирают металлический предмет — исправная стрелка обязана чётко вернуться на прежнее деление. Нельзя работать рядом с ЛЭП, автомобилем, рельсами, смартфоном и крупным металлом.']
+      ]
+    },
+    {
+      id: 2, title: 'Блок 2 · Магнитный азимут, румбы, алгоритм взятия и обратный азимут', est: '~6 мин изучения и записи',
+      img: 'img/cat_03_azimuth_circle.jpg', mode: 'explore_azimuth',
+      captionLeft: 'Кликните по точкам 1–6 на компасной розе, затем запишите все формулы Блока 2',
+      captionRight: 'В тетрадь · 6 полных пунктов (~0,6 стр.)',
+      terms: [
+        ['1. Магнитный азимут (0°–360°)', 'горизонтальный угол, измеряемый строго по часовой стрелке от северного направления магнитного меридиана (С = 0°) до направления на выбранный ориентир на местности.'],
+        ['2. Восемь основных румбов (сторон света)', 'С (Север) = 0° (360°), СВ = 45°, В (Восток) = 90°, ЮВ = 135°, Ю (Юг) = 180°, ЮЗ = 225°, З (Запад) = 270°, СЗ = 315°. Шаг между соседними румбами составляет ровно 45°.'],
+        ['3. Алгоритм взятия азимута на предмет (6 шагов)', '1) встать лицом к ориентиру, держать компас горизонтально на уровне груди; 2) отпустить тормоз стрелки; 3) повернуть корпус компаса так, чтобы северный конец стрелки совпал с 0° (С); 4) не сбивая стрелку, повернуть крышку до совмещения линии «прорезь → мушка» с ориентиром; 5) считать градусы по указателю у мушки; 6) зафиксировать тормоз.'],
+        ['4. Обратный азимут (возврат назад, ±180°)', 'направление, строго противоположное прямому. Если прямой азимут меньше 180° — прибавляем 180° (пример: туда 60° → обратно 240°). Если прямой азимут больше или равен 180° — вычитаем 180° (пример: туда 290° → обратно 110°).'],
+        ['5. Движение по заданному азимуту', 'заранее установить указатель у мушки на заданный градус → отпустить тормоз → поворачиваться вместе с компасом до совмещения северного конца стрелки с 0° (С) → заметить дальний заметный ориентир на линии «прорезь → мушка» → зафиксировать тормоз и идти к нему, считая пары шагов.'],
+        ['6. Обход препятствия на маршруте', 'при встрече с болотом, озером или оврагом его обходят прямоугольником: поворачивают на ±90°, отсчитывают пары шагов в сторону, идут исходным азимутом мимо препятствия и возвращаются на прежнюю линию тем же числом пар шагов под противоположным углом 90°.']
+      ]
+    },
+    {
+      id: 3, title: 'Блок 3 · Топографические условные знаки (4 группы ГОСТ)', est: '~5 мин изучения и записи',
+      img: 'img/cat_04_topo_signs.jpg', mode: 'explore_topo',
+      captionLeft: 'Кликните по карточкам 1–6 (на них нет подписей — запомните каждый знак!), затем запишите Блок 3',
+      captionRight: 'В тетрадь · 5 полных пунктов (~0,5 стр.)',
+      terms: [
+        ['1. Четыре группы топографических знаков', '1) масштабные (площадные) — передают контур и площадь объекта (лес, болото, луг, озеро); 2) внемасштабные (точечные) — мелкие ориентиры, площадь которых не выражается в масштабе (отдельное дерево, родник, колодец, вышка); 3) линейные — длина в масштабе, ширина преувеличена (дороги, реки, ЛЭП); 4) пояснительные — цифры, буквы и стрелки характеристик (порода леса, течение реки, грузоподъёмность моста).'],
+        ['2. Леса и кустарник (№1 и №2)', 'лесные массивы выделяют зелёной заливкой в пунктирном контуре: хвойный лес (№1) заполняют значками ели/сосны, лиственный лес (№2) — круглой кроной на коротком стволе, смешанный лес — обоими знаками вместе. Кустарник обозначают группами мелких кружков без сплошной заливки.'],
+        ['3. Болота проходимые и непроходимые (№3)', 'обозначаются горизонтальными синими штрихами внутри пунктирного контура со значками травы. Прерывистые штрихи показывают проходимое болото, а густые сплошные штрихи (часто с цифрой глубины в метрах) — труднопроходимое или непроходимое болото.'],
+        ['4. Линейные знаки: ЛЭП и дороги (№4)', 'линию электропередачи (ЛЭП, №4) рисуют прямой чёрной линией с точками-опорами и характерными стрелками-«молниями» (в лесу под ЛЭП вырубают просеку). Шоссе обозначают двумя линиями с цветной заливкой, грунтовую дорогу — одной сплошной чёрной линией, пешеходную тропу — чёрным пунктиром.'],
+        ['5. Реки, мосты и точечные ориентиры (№5 и №6)', 'реки показаны голубой лентой, а стрелка внутри русла (№5) — пояснительный знак направления течения; мост (№5) изображают поперечными линиями с расходящимися «усами» опор. Отдельно стоящее дерево (№6) на открытом месте и родник (синий кружок с ручейком) — точные внемасштабные ориентиры.']
+      ]
+    },
+    {
+      id: 4, title: 'Блок 4 · Рельеф (горизонтали и бергштрихи), масштаб, шаги и ошибки', est: '~5 мин изучения и записи',
+      img: 'img/cat_05_relief_bergstrich.jpg', mode: 'explore_relief',
+      captionLeft: 'Кликните по цифрам 1–4 на схеме рельефа и масштаба, затем перепишите Блок 4 в тетрадь',
+      captionRight: 'В тетрадь · 5 полных пунктов (~0,5 стр.)',
+      terms: [
+        ['1. Горизонтали (линии равных высот)', 'плавные коричневые линии на топографической карте, соединяющие точки местности с одинаковой абсолютной высотой над уровнем моря. Разница высот между двумя соседними основными горизонталями называется высотой сечения рельефа (на карте 1:25 000 обычно 5 м).'],
+        ['2. Бергштрихи — отличие холма от котловины (№1 и №2)', 'короткие штрихи перпендикулярно горизонтали всегда показывают направление вниз по склону (куда стекает вода). У холма / горы (№1) бергштрихи направлены НАРУЖУ от замкнутой линии; у котловины / ямы (№2) — ВНУТРЬ замкнутого контура к дну углубления.'],
+        ['3. Крутизна склона (№3)', 'чем ближе горизонтали расположены друг к другу, тем склон круче (вплоть до обрыва или оврага с зубчатой линией края); чем дальше горизонтали друг от друга, тем склон положе и удобнее для подъёма или спуска.'],
+        ['4. Масштаб и перевод дистанции в пары шагов (№4)', 'при масштабе 1:25 000 в 1 см карты содержится 250 м на местности (в 1:50 000 — 500 м). В движении расстояние считают парами шагов (счёт под одну ногу): 1 пара шагов среднего старшеклассника ≈ 1,5 м, поэтому 100 м ≈ 65–67 пар шагов (300 м ≈ 200 пар).'],
+        ['5. Пять типичных ошибок работы с компасом', '1) не отпущен тормоз (арретир) — стрелка зажата; 2) рядом металл, автомобиль, смартфон или ЛЭП (магнитная аномалия); 3) компас держат под наклоном вместо горизонтали; 4) северный конец стрелки не совмещён с 0° перед визированием; 5) отсчёт угла ведётся против часовой стрелки либо перепутаны пары шагов с одиночными шагами.']
+      ]
+    }
+  ];
+
+  // 12 HARD practical tasks (3 per block), mirrored V1 / V2
+  const QUESTIONS = [
+    {
+      id: 'q1', block: 1, num: 1, kind: 'hotspot', img: 'img/cat_02_adrianov_compass.jpg', pinsKey: 'compass',
+      title: 'Задание 1 · Детали компаса Адрианова',
+      v: [
+        {
+          caseText: 'Кликните по цифре на компасе Адрианова: какую деталь ОБЯЗАТЕЛЬНО отпускают перед началом измерений и зажимают сразу после работы, чтобы не затупить опорную иглу стрелки?',
+          correctPin: 'brake',
+          explain: 'Точка №4 — тормоз стрелки (арретир): он прижимает магнитную стрелку к стеклу при переноске, защищая тонкое острие иглы.'
+        },
+        {
+          caseText: 'Кликните по цифре на компасе Адрианова: какой элемент на вращающейся крышке направляют на ориентир и используют вместе с указателем отсчёта для считывания градусов по лимбу?',
+          correctPin: 'front',
+          explain: 'Точка №5 — мушка и светящийся треугольный указатель отсчёта на вращающейся крышке: именно против мушки считывают магнитный азимут.'
+        }
+      ]
+    },
+    {
+      id: 'q2', block: 1, num: 2, kind: 'choice', img: 'img/cat_02_adrianov_compass.jpg',
+      title: 'Задание 2 · Цена деления лимба и точный отсчёт',
+      v: [
+        {
+          caseText: 'При взятии азимута на вышку указатель отсчёта (№5) остановился ровно на 5 малых делений по часовой стрелке после отметки «В» (90°). Какой магнитный азимут показывает компас Адрианова (120 делений на лимбе №2)?',
+          opts: [
+            { id: 'ok', text: '105° (так как цена 1 деления лимба Адрианова равна 3°: 90° + 5 × 3° = 105°).' },
+            { id: 'one', text: '95° (так как каждое малое деление шкалы равно 1°: 90° + 5 × 1° = 95°).' },
+            { id: 'two', text: '100° (так как лимб разделён на 180 делений по 2°: 90° + 5 × 2° = 100°).' },
+            { id: 'ccw', text: '75° (так как 5 делений по 3° нужно вычесть из 90° при чтении шкалы).' }
+          ]
+        },
+        {
+          caseText: 'При визировании на ориентир указатель отсчёта (№5) остановился ровно на 4 малых деления по часовой стрелке после отметки «Ю» (180°). Какой магнитный азимут показывает компас Адрианова (120 делений на лимбе №2)?',
+          opts: [
+            { id: 'ok', text: '192° (так как цена 1 деления лимба Адрианова равна 3°: 180° + 4 × 3° = 192°).' },
+            { id: 'one', text: '184° (так как цена 1 деления градусной шкалы равна 1°: 180° + 4 × 1° = 184°).' },
+            { id: 'two', text: '188° (так как цена 1 деления равна 2°: 180° + 4 × 2° = 188°).' },
+            { id: 'ccw', text: '168° (так как после 180° отсчёт ведётся в обратную сторону: 180° − 4 × 3° = 168°).' }
+          ]
+        }
+      ],
+      explain: 'Лимб компаса Адрианова имеет 120 делений (360° / 120 = 3° в одном делении), оцифровка в градусах идёт строго по часовой стрелке: 90° + 5×3° = 105° (В1) и 180° + 4×3° = 192° (В2).'
+    },
+    {
+      id: 'q3', block: 1, num: 3, kind: 'choice', img: 'img/cat_02_adrianov_compass.jpg',
+      title: 'Задание 3 · Проверка исправности и шкалы компаса',
+      v: [
+        {
+          caseText: 'Перед выходом в лес ученик отпустил тормоз (№4) на горизонтальном компасе, поднёс сбоку стальной ключ — стрелка (№3) отклонилась, — а когда убрал ключ, стрелка замерла на 20° в стороне от прежнего деления. Какой вывод верен?',
+          opts: [
+            { id: 'ok', text: 'Компас неисправен (тупая/погнутая опора иглы или размагниченная стрелка): исправная стрелка после удаления металла обязана вернуться точно на прежнее деление — брать такой прибор на маршрут нельзя.' },
+            { id: 'norm', text: 'Это нормальная работа арретира (№4): после любого отклонения магнитная стрелка всегда фиксируется со сдвигом на 15–20° для защиты от качки.' },
+            { id: 'cover', text: 'Ничего страшного: нужно просто повернуть вращающуюся крышку (№5) на 20° в ту же сторону, чтобы компенсировать ошибку.' },
+            { id: 'tilt', text: 'Компас исправен, но его нужно слегка наклонить на 30° вбок, чтобы стрелка соскользнула обратно на север.' }
+          ]
+        },
+        {
+          caseText: 'На лимбе (№2) компаса Адрианова нанесены две круговые оцифровки. По какой из них правильно считывать обычный магнитный азимут в градусах, и для чего нужна вторая шкала?',
+          opts: [
+            { id: 'ok', text: 'Азимут в градусах (0°–360°) считывают по внутренней шкале ПО часовой стрелке (цена деления 3°); внешняя шкала (0–60, против часовой стрелки, 1 деление = 0-50) служит для угломерных расчётов в тысячных.' },
+            { id: 'rev', text: 'Магнитный азимут в градусах считывают по внешней шкале против часовой стрелки, а внутренняя шкала показывает расстояние до ориентира в сотнях метров.' },
+            { id: 'same', text: 'Обе шкалы одинаково градусные и дублируют друг друга на случай стирания краски: можно читать любую из них в любую сторону.' },
+            { id: 'time', text: 'Внутренняя шкала показывает градусы только в светлое время суток, а внешняя (0–60) — минуты, оставшиеся до захода солнца.' }
+          ]
+        }
+      ],
+      explain: 'При проверке исправности отпущенная стрелка после поднесения и удаления стального предмета должна чётко вернуться на прежнее деление. Магнитный азимут в градусах читают по внутренней шкале строго по часовой стрелке (0°–360°).'
+    },
+    {
+      id: 'q4', block: 2, num: 4, kind: 'hotspot', img: 'img/cat_03_azimuth_circle.jpg', pinsKey: 'azimuth',
+      title: 'Задание 4 · Стороны света и румбы на круге азимута',
+      v: [
+        {
+          caseText: 'По заданию маршрутного листа учебная группа должна выдвигаться строго на Юго-Восток (135°). Кликните по соответствующей цифре на круге магнитного азимута.',
+          correctPin: 'se',
+          explain: 'Точка №4 — Юго-Восток (ЮВ = 135°), расположенный строго посередине между Востоком (90°) и Югом (180°) по часовой стрелке.'
+        },
+        {
+          caseText: 'Учебная группа возвращается на базу строго на Запад (270°). Кликните по соответствующей цифре на круге магнитного азимута.',
+          correctPin: 'west',
+          explain: 'Точка №6 — Запад (З = 270°), три четверти полного круга по часовой стрелке от Севера (0°).'
+        }
+      ]
+    },
+    {
+      id: 'q5', block: 2, num: 5, kind: 'order', img: 'img/cat_02_adrianov_compass.jpg',
+      title: 'Задание 5 · Собери алгоритм работы с компасом (1 → 5)',
+      v: [
+        {
+          caseText: 'Кликайте по шагам в правильном порядке (1 → 5) для ВЗЯТИЯ МАГНИТНОГО АЗИМУТА на ориентир (номера на компасе помогут свериться):',
+          steps: [
+            { id: 's1', text: 'Встать лицом к ориентиру, держать компас горизонтально и отпустить тормоз (№4)' },
+            { id: 's2', text: 'Повернуть корпус компаса так, чтобы северный конец стрелки (№3) совпал с 0° (С)' },
+            { id: 's3', text: 'Не сбивая стрелку, повернуть крышку, направив линию «прорезь №6 → мушка №5» на предмет' },
+            { id: 's4', text: 'Считать градусы по указателю отсчёта у мушки (№5) по часовой стрелке' },
+            { id: 's5', text: 'Зафиксировать стрелку тормозом (№4) перед началом перехода' }
+          ],
+          shuffledIdx: [2, 0, 4, 1, 3]
+        },
+        {
+          caseText: 'Кликайте по шагам в правильном порядке (1 → 5) для НАЧАЛА ДВИЖЕНИЯ ПО ЗАДАННОМУ АЗИМУТУ (номера на компасе помогут свериться):',
+          steps: [
+            { id: 's1', text: 'Поворотом крышки установить указатель у мушки (№5) на заданный градус лимба' },
+            { id: 's2', text: 'Отпустить тормоз стрелки (№4), удерживая компас строго горизонтально' },
+            { id: 's3', text: 'Поворачиваться вместе с компасом до совмещения северного конца стрелки (№3) с 0° (С)' },
+            { id: 's4', text: 'Заметить дальний ориентир на линии визирования «прорезь №6 → мушка №5»' },
+            { id: 's5', text: 'Зафиксировать тормоз (№4) и начать движение к ориентиру со счётом пар шагов' }
+          ],
+          shuffledIdx: [3, 1, 0, 4, 2]
+        }
+      ],
+      explain: 'При взятии азимута сначала отпускают тормоз и совмещают стрелку с 0°, затем визируют крышкой на предмет и читают отсчёт у мушки. При движении по заданному азимуту сначала выставляют градус крышкой, затем отпускают тормоз, поворачиваются сами до совпадения стрелки с 0° и замечают ориентир.'
+    },
+    {
+      id: 'q6', block: 2, num: 6, kind: 'choice', img: 'img/cat_03_azimuth_circle.jpg',
+      title: 'Задание 6 · Расчёт обратного азимута для возвращения',
+      v: [
+        {
+          caseText: 'Поисковая группа прошла от лесной дороги вглубь массива по прямому магнитному азимуту 65°. По какому обратному азимуту ей нужно двигаться, чтобы вернуться точно к исходной точке?',
+          opts: [
+            { id: 'ok', text: '245° (так как прямой азимут 65° меньше 180°, прибавляем 180°: 65° + 180° = 245°).' },
+            { id: 'sub180', text: '115° (так как нужно вычесть прямой азимут из 180°: 180° − 65° = 115°).' },
+            { id: 'sub360', text: '295° (так как обратный азимут находят вычитанием из полного круга: 360° − 65° = 295°).' },
+            { id: 'add90', text: '155° (так как для возврата направление поворачивают на прямой угол 90°: 65° + 90° = 155°).' }
+          ]
+        },
+        {
+          caseText: 'Турист ушёл от базового лагеря к озеру по прямому магнитному азимуту 290°. По какому обратному азимуту ему нужно идти, чтобы вернуться строго в лагерь?',
+          opts: [
+            { id: 'ok', text: '110° (так как прямой азимут 290° больше 180°, вычитаем 180°: 290° − 180° = 110°).' },
+            { id: 'sub360', text: '70° (так как обратный азимут находят вычитанием из 360°: 360° − 290° = 70°).' },
+            { id: 'sub90', text: '200° (так как для возврата из прямого азимута вычитают 90°: 290° − 90° = 200°).' },
+            { id: 'err', text: '130° (так как к разности 360° − 290° нужно прибавить 60°).' }
+          ]
+        }
+      ],
+      explain: 'Правило обратного азимута (±180°): если прямой азимут < 180° → прибавляем 180° (65° + 180° = 245°); если прямой ≥ 180° → вычитаем 180° (290° − 180° = 110°).'
+    },
+    {
+      id: 'q7', block: 3, num: 7, kind: 'hotspot', img: 'img/cat_04_topo_signs.jpg', pinsKey: 'topo',
+      title: 'Задание 7 · Узнай топографический знак без подписи',
+      v: [
+        {
+          caseText: 'Кликните по карточке, на которой изображён линейный знак линии электропередачи (ЛЭП) — важного ориентира, рядом с которым нельзя снимать показания компаса из-за магнитных помех.',
+          correctPin: 'lep',
+          explain: 'Карточка №4 — линия электропередачи (ЛЭП): прямая чёрная линия с точками-опорами и характерными стрелками-«молниями».'
+        },
+        {
+          caseText: 'Кликните по карточке, на которой изображён площадной (масштабный) условный знак хвойного леса.',
+          correctPin: 'conifer',
+          explain: 'Карточка №1 — хвойный лес: зелёная заливка в пунктирном контуре со значками ели/сосны (на карточке №2 — лиственный лес с круглыми кронами).'
+        }
+      ]
+    },
+    {
+      id: 'q8', block: 3, num: 8, kind: 'choice', img: 'img/cat_04_topo_signs.jpg',
+      title: 'Задание 8 · Четыре группы условных знаков',
+      v: [
+        {
+          caseText: 'Рассмотрите карточки №5 и №6. К каким группам топографических знаков правильно отнести стрелку внутри русла реки на карточке №5 и объект на карточке №6?',
+          opts: [
+            { id: 'ok', text: 'Стрелка течения реки на №5 — пояснительный знак, а отдельно стоящее дерево на №6 — внемасштабный (точечный) ориентир, точное положение которого задаётся основанием ствола.' },
+            { id: 'scale', text: 'Оба знака — масштабные (площадные): по ширине стрелки №5 измеряют глубину реки, а по диаметру кружка №6 — точную ширину кроны дерева в масштабе.' },
+            { id: 'lin', text: 'Стрелка на №5 — внемасштабный знак опасного водоворота, а дерево на №6 — линейный знак лесополосы.' },
+            { id: 'swap', text: 'Стрелка на №5 — знак направления на Север, а дерево на №6 — пояснительный знак породы леса для всей карты.' }
+          ]
+        },
+        {
+          caseText: 'Как правильно распределить условные знаки с карточек №1, №2, №3, №4 и №6 по классическим группам военной топографии?',
+          opts: [
+            { id: 'ok', text: '№1, №2, №3 (леса, болото) — масштабные (площадные); №4 (ЛЭП) — линейный (длина в масштабе, ширина нет); №6 (отдельное дерево) — внемасштабный (точечный).' },
+            { id: 'wrong1', text: '№1 и №2 — внемасштабные; №3 и №4 — пояснительные; №6 — масштабный площадной знак.' },
+            { id: 'wrong2', text: 'Все шесть карточек относятся к масштабным знакам, потому что их размеры на карте строго соответствуют размерам на местности.' },
+            { id: 'wrong3', text: '№4 (ЛЭП) и №6 (дерево) — масштабные знаки, а №3 (болото) — линейный знак по длине горизонтальных штрихов.' }
+          ]
+        }
+      ],
+      explain: 'Четыре группы: масштабные/площадные (леса №1–2, болото №3), линейные (ЛЭП №4, дороги, реки), внемасштабные/точечные (отдельное дерево №6, родник, колодец) и пояснительные (стрелка течения на №5, подписи пород, глубины и грузоподъёмности).'
+    },
+    {
+      id: 'q9', block: 3, num: 9, kind: 'choice', img: 'img/cat_04_topo_signs.jpg',
+      title: 'Задание 9 · Чтение местности и проходимости по карте',
+      v: [
+        {
+          caseText: 'На маршруте по карте впереди лежит участок со знаком №3, где горизонтальные синие штрихи идут густыми сплошными рядами с подписью «1,4», а справа — зелёный контур, где вместе нарисованы значки из №1 и №2. Что это за местность?',
+          opts: [
+            { id: 'ok', text: 'Впереди труднопроходимое/непроходимое болото глубиной около 1,4 м (требуется обход!), а справа — смешанный лес из хвойных и лиственных пород.' },
+            { id: 'lake', text: 'Впереди мелкий брод глубиной 14 см, пригодный для машин, а справа — искусственный парк с отдельно стоящими деревьями.' },
+            { id: 'meadow', text: 'Впереди сухой заливной луг длиной 1,4 км, а справа — сплошной кустарник без высоких деревьев.' },
+            { id: 'pass', text: 'Сплошные синие штрихи означают твёрдую дамбу через болото (высота 1,4 м), а значки №1+№2 — вырубленный лес.' }
+          ]
+        },
+        {
+          caseText: 'От моста на карточке №5 вдоль реки отходит тонкая чёрная пунктирная линия к объекту №4, который далее заходит в зелёный контур леса №1. Как правильно прочитать этот участок маршрута?',
+          opts: [
+            { id: 'ok', text: 'От моста идёт пешеходная тропа (пунктир) к линии электропередачи ЛЭП (№4); в хвойном лесу №1 под ЛЭП обычно проходит просека, но снимать азимут под проводами нельзя.' },
+            { id: 'highway', text: 'Чёрный пунктир обозначает скоростное шоссе с асфальтом, которое ведёт к железнодорожной ветке №4.' },
+            { id: 'river', text: 'Пунктирная линия — это пересохшее русло реки, а объект №4 — ограда заповедника с колючей проволокой.' },
+            { id: 'safe', text: 'ЛЭП (№4) служит идеальной точкой для точного взятия азимута компасом, потому что металлические опоры усиливают магнитное поле Земли.' }
+          ]
+        }
+      ],
+      explain: 'Густые сплошные синие штрихи на болоте (№3) обозначают труднопроходимое/непроходимое болото (цифра — глубина в метрах), сочетание значков №1 и №2 — смешанный лес, чёрный пунктир — пешеходная тропа, а ЛЭП (№4) в лесу идёт по просеке и искажает компас.'
+    },
+    {
+      id: 'q10', block: 4, num: 10, kind: 'choice', img: 'img/cat_05_relief_bergstrich.jpg',
+      title: 'Задание 10 · Чтение рельефа: горизонтали и бергштрихи',
+      v: [
+        {
+          caseText: 'На карте видны замкнутые коричневые горизонтали, у которых короткие бергштрихи направлены ВНУТРЬ контура, а с западного края линии сближены почти вплотную (как слева на №3). Что находится перед группой?',
+          opts: [
+            { id: 'ok', text: 'Котловина / яма (как на №2: бергштрихи внутрь показывают спуск к центру), причём её западный склон очень крутой (горизонтали тесно сближены).' },
+            { id: 'hill', text: 'Высокий холм с плоской вершиной (как на №1), западный склон которого пологий и удобный для подъёма.' },
+            { id: 'flat', text: 'Ровное плато без перепада высот: бергштрихи внутрь показывают границы лесного квартала.' },
+            { id: 'gentle', text: 'Котловина с очень пологим западным спуском, так как близкие горизонтали означают ровную поверхность.' }
+          ]
+        },
+        {
+          caseText: 'На маршруте замкнутые горизонтали имеют бергштрихи, направленные НАРУЖУ; с восточной стороны интервалы между горизонталями очень широкие, а с западной — узкие и тесные. Что это за форма рельефа и откуда легче подниматься?',
+          opts: [
+            { id: 'ok', text: 'Это холм / возвышенность (как на №1: бергштрихи наружу показывают спуск от вершины); подниматься легче и безопаснее с восточной стороны по пологому склону (редкие горизонтали, как справа на №3).' },
+            { id: 'pit', text: 'Это глубокая котловина / овраг (как на №2), поэтому подниматься на неё не нужно — нужно спускаться в центр.' },
+            { id: 'west', text: 'Это холм, но подниматься легче с западной стороны, потому что там горизонтали расположены близко и подъём короче и положе.' },
+            { id: 'water', text: 'Бергштрихи наружу означают направление ветра на перевале, а расстояние между горизонталями зависит только от масштаба карты.' }
+          ]
+        }
+      ],
+      explain: 'Бергштрихи всегда направлены вниз по склону: наружу — у холма (№1), внутрь — у котловины/ямы (№2). Тесные горизонтали означают крутой склон, редкие — пологий (№3).'
+    },
+    {
+      id: 'q11', block: 4, num: 11, kind: 'choice', img: 'img/cat_05_relief_bergstrich.jpg',
+      title: 'Задание 11 · Масштаб 1:25 000 и перевод в пары шагов',
+      v: [
+        {
+          caseText: 'На топографической карте масштаба 1:25 000 (см. №4) расстояние по прямой от опушки до моста равно 2,4 см. Сколько это метров на местности и сколько примерно ПАР ШАГОВ (1 пара ≈ 1,5 м) нужно отсчитать в пути?',
+          opts: [
+            { id: 'ok', text: '600 м на местности ≈ 400 пар шагов (2,4 см × 250 м = 600 м; 600 м : 1,5 м = 400 пар шагов).' },
+            { id: 'single', text: '600 м на местности ≈ 900 пар шагов (600 × 1,5 = 900).' },
+            { id: 'wrong_sc', text: '240 м на местности ≈ 160 пар шагов (в 1 см карты 1:25 000 якобы 100 м).' },
+            { id: 'half', text: '1200 м на местности ≈ 800 пар шагов (2,4 см × 500 м = 1200 м).' }
+          ]
+        },
+        {
+          caseText: 'На топографической карте масштаба 1:25 000 (см. №4) участок движения по азимуту имеет длину 1,8 см. Сколько это метров на местности и сколько примерно ПАР ШАГОВ (1 пара ≈ 1,5 м) надо отсчитать?',
+          opts: [
+            { id: 'ok', text: '450 м на местности ≈ 300 пар шагов (1,8 см × 250 м = 450 м; 450 м : 1,5 м = 300 пар шагов).' },
+            { id: 'single', text: '450 м на местности ≈ 675 пар шагов (450 × 1,5 = 675).' },
+            { id: 'wrong_sc', text: '180 м на местности ≈ 120 пар шагов (принято 1 см = 100 м).' },
+            { id: 'double', text: '900 м на местности ≈ 600 пар шагов (1,8 см × 500 м = 900 м).' }
+          ]
+        }
+      ],
+      explain: 'В масштабе 1:25 000 в 1 см — 250 м (убираем два нуля: 25 000 см = 250 м). При 1 паре шагов ≈ 1,5 м: 2,4 см = 600 м = 400 пар шагов (В1); 1,8 см = 450 м = 300 пар шагов (В2).'
+    },
+    {
+      id: 'q12', block: 4, num: 12, kind: 'choice', img: 'img/cat_06_compass_errors.jpg',
+      title: 'Задание 12 · Найди ВСЕ ошибки при работе с компасом',
+      v: [
+        {
+          caseText: 'Рассмотрите полевую сцену (№1–5). Какой вариант наиболее точно перечисляет ВСЕ пять грубых ошибок, допущенных при определении азимута?',
+          opts: [
+            { id: 'ok', text: '1) Над головой проходит ЛЭП (№1); 2) Рядом металлический капот авто, смартфон и стальной карабин (№2); 3) Компас держат под сильным наклоном, не горизонтально (№3); 4) Северный конец стрелки не совмещён с 0° (№4); 5) Тормоз стрелки остался зажатым (№5).' },
+            { id: 'only_lep', text: 'Допущена только одна ошибка — ЛЭП №1; смартфон №2 и капот на компас не влияют, а зажатый тормоз №5 наоборот стабилизирует стрелку во время визирования.' },
+            { id: 'tilt_ok', text: 'Ошибок всего две — №1 и №2; держать компас вертикально №3 и не совмещать стрелку с 0° №4 разрешено при быстром прицеливании.' },
+            { id: 'no_err', text: 'На сцене нет критических ошибок: автомобиль защищает от ветра, а зажатый арретир №5 не даёт стрелке дрожать.' }
+          ]
+        },
+        {
+          caseText: 'Из-за нарушений на сцене (№1–5) ученик получил азимут с ошибкой на 55° и рискует заблудиться. Какой комплекс действий полностью исправит ВСЕ пять ошибок?',
+          opts: [
+            { id: 'ok', text: 'Отойти подальше от ЛЭП (№1), автомобиля, смартфона и стального карабина (№2) → держать компас строго горизонтально на уровне груди (№3) → отпустить тормоз стрелки (№5) → повернуть корпус до точного совмещения северного конца стрелки с 0° (№4) и затем визировать крышкой.' },
+            { id: 'stay_car', text: 'Остаться у капота автомобиля (№2), положить компас прямо на ровный металл капота (чтобы убрать наклон №3) и сильнее зажать тормоз (№5).' },
+            { id: 'only_zero', text: 'Не отходить от ЛЭП (№1), просто вручную повернуть крышку так, чтобы мушка совпала со стрелкой (№4), не отпуская тормоз (№5).' },
+            { id: 'phone_app', text: 'Приложить смартфон (№2) вплотную к корпусу компаса Адрианова, чтобы перепроверить наклон (№3), и считывать угол против часовой стрелки.' }
+          ]
+        }
+      ],
+      explain: 'На сцене собраны все 5 классических ошибок: ЛЭП над головой (№1), металл/смартфон/авто рядом (№2), сильный наклон компаса (№3), стрелка не совмещена с 0° (№4), зажат тормоз-арретир (№5). Все 5 нужно устранить до визирования.'
+    }
+  ];
+
+  const ORDER_MAPS = {
+    0: { q2:[1,0,2,3], q3:[2,0,3,1], q6:[2,3,0,1], q8:[3,0,1,2], q9:[1,2,0,3], q10:[1,2,3,0], q11:[3,1,0,2], q12:[2,0,3,1] },
+    1: { q2:[2,3,0,1], q3:[1,2,0,3], q6:[1,0,3,2], q8:[0,2,3,1], q9:[3,0,2,1], q10:[3,0,1,2], q11:[2,0,3,1], q12:[1,3,2,0] }
+  };
+
+  // Full 18-screen 40-min lesson flow
+  const SCREENS = [
+    { type: 'start' },
+    { type: 'note', blockIndex: 0 },
+    { type: 'question', qIndex: 0 },
+    { type: 'question', qIndex: 1 },
+    { type: 'question', qIndex: 2 },
+    { type: 'note', blockIndex: 1 },
+    { type: 'question', qIndex: 3 },
+    { type: 'question', qIndex: 4 },
+    { type: 'question', qIndex: 5 },
+    { type: 'note', blockIndex: 2 },
+    { type: 'question', qIndex: 6 },
+    { type: 'question', qIndex: 7 },
+    { type: 'question', qIndex: 8 },
+    { type: 'note', blockIndex: 3 },
+    { type: 'question', qIndex: 9 },
+    { type: 'question', qIndex: 10 },
+    { type: 'question', qIndex: 11 },
+    { type: 'summary' }
+  ];
+
+  const saved = loadSession();
+  const state = {
+    variant: saved ? saved.variant : initialVariant(),
+    screen: saved ? (saved.finishedAt ? SCREENS.length - 1 : Math.min(saved.screen || 1, SCREENS.length - 1)) : 0,
+    studentName: saved ? (saved.studentName || '') : '',
+    studentClass: saved ? (saved.studentClass || '9А') : '9А',
+    started: saved ? !!saved.started : false,
+    startedAt: saved ? (saved.startedAt || null) : null,
+    finishedAt: saved ? (saved.finishedAt || null) : null,
+    exploreCompassPin: 'limb',
+    exploreAzimuthPin: 'north',
+    exploreTopoPin: 'conifer',
+    exploreReliefPin: 'hill',
+    notesChecked: saved && saved.notesChecked ? saved.notesChecked : { 1: false, 2: false, 3: false, 4: false },
+    draft: {},
+    orderDraft: [],
+    answers: saved && saved.answers ? saved.answers : {},
+    locked: saved && saved.locked ? saved.locked : {}
+  };
+
+  function getPinsByKey(key) {
+    if (key === 'compass') return COMPASS_PINS;
+    if (key === 'azimuth') return AZIMUTH_PINS;
+    if (key === 'topo') return TOPO_PINS;
+    return RELIEF_PINS;
+  }
+
+  function getOrderedOpts(q) {
+    const base = q.v[state.variant].opts;
+    return ORDER_MAPS[state.variant][q.id].map((i) => base[i]);
+  }
+
+  function isQCorrect(q) {
+    const vData = q.v[state.variant];
+    const ans = state.answers[q.id];
+    if (q.kind === 'choice') return ans === 'ok';
+    if (q.kind === 'hotspot') return ans === vData.correctPin;
+    if (q.kind === 'order') return Array.isArray(ans) && ans.join(',') === vData.steps.map((s) => s.id).join(',');
+    return false;
+  }
+
+  function computeScore() {
+    const list = QUESTIONS.map((q) => isQCorrect(q));
+    return { list, total: list.filter(Boolean).length };
+  }
+
+  function gradeMeta(score) {
+    if (score >= 11) return { label: '«5»', cls: 'grade-5' };
+    if (score >= 9) return { label: '«4»', cls: 'grade-4' };
+    if (score >= 7) return { label: '«3»', cls: 'grade-3' };
+    return { label: '«2»', cls: 'grade-2' };
+  }
+
+  function renderNavRow(showBack, nextLabel, nextAction, nextDisabled) {
+    return `<div class="nav-row">
+      ${showBack ? '<button type="button" class="btn" id="backBtn">← Назад</button>' : '<span></span>'}
+      <button type="button" class="btn primary" id="nextBtn" data-action="${nextAction}" ${nextDisabled ? 'disabled' : ''}>${nextLabel}</button>
+    </div>`;
+  }
+
+  let lastRenderedScreen = -1;
+
+  function render() {
+    const app = document.getElementById('app');
+    const screenChanged = state.screen !== lastRenderedScreen;
+    const savedY = screenChanged ? 0 : (window.scrollY || window.pageYOffset || 0);
+    const totalScreens = SCREENS.length;
+    const scr = SCREENS[state.screen];
+
+    document.getElementById('stepLabel').textContent = `Экран ${state.screen + 1} из ${totalScreens}`;
+    document.getElementById('progressFill').style.width = `${Math.round(((state.screen + 1) / totalScreens) * 100)}%`;
+
+    let html = '';
+
+    if (scr.type === 'start') {
+      const classes = ['8А','8Б','8В','8Г','8Д','9А','9Б','9В','9Г','10А','10Б','11А','11Б'];
+      const canStart = state.studentName.trim().length >= 2;
+      html = `<section class="splash">
+        <div class="stage-card">
+          <div class="media-box"><img src="img/cat_01_cover.jpg" alt="Полевой учебный стол ОБЗР: компас Адрианова, топографическая карта, транспортир и карандаш"></div>
+          <div class="stage-caption">
+            <span>Полный конспект в тетрадь (~2–2,5 стр., 4 блока) + 12 практических заданий</span>
+            <span>~40 мин (полный урок) · 1 вкладка · 0 ₽ · 9 кл. КТП №31–33 и «112»</span>
+          </div>
+        </div>
+        <div class="side-card">
+          <div class="kicker accent">ОБЗР · 8–11 классы и «112» / Школа безопасности · Полный урок ориентирования</div>
+          <h1>Компас Адрианова, магнитный азимут и топографические знаки</h1>
+          <p><strong>Порядок работы на урок:</strong> изучите схемы (кликайте по цифрам прямо на деталях компаса, круге азимута и топознаках), перепишите в тетрадь все 4 блока конспекта (~2–2,5 страницы), выполните 12 заданий и покажите учителю итоговый цветной экран рядом с открытой тетрадью.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="studentNameInput">Фамилия и имя</label>
+              <input id="studentNameInput" class="input" type="text" maxlength="40" placeholder="Например: Соколов Артём" value="${escHtml(state.studentName)}" ${state.started ? 'disabled' : ''}>
+            </div>
+            <div class="field">
+              <label for="studentClassSelect">Класс</label>
+              <select id="studentClassSelect" class="select" ${state.started ? 'disabled' : ''}>
+                ${classes.map((c) => `<option value="${c}" ${state.studentClass === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="privacy-note">
+            <strong>Приватность (ФЗ-152):</strong> имя и класс никуда в сеть не отправляются — остаются только на вашем экране для показа учителю. Вариант назначается автоматически.
+          </div>
+          ${renderNavRow(false, state.started ? 'Продолжить урок →' : 'Начать урок →', 'startLesson', !canStart)}
+        </div>
+      </section>`;
+    } else if (scr.type === 'note') {
+      const b = BLOCKS[scr.blockIndex];
+      const checked = !!state.notesChecked[b.id];
+      let pins = COMPASS_PINS, activeId = state.exploreCompassPin;
+      if (b.mode === 'explore_azimuth') { pins = AZIMUTH_PINS; activeId = state.exploreAzimuthPin; }
+      else if (b.mode === 'explore_topo') { pins = TOPO_PINS; activeId = state.exploreTopoPin; }
+      else if (b.mode === 'explore_relief') { pins = RELIEF_PINS; activeId = state.exploreReliefPin; }
+      const activePin = pins.find((p) => p.id === activeId) || pins[0];
+      const pinsHtml = pins.map((p) => `<button type="button" class="pin ${p.id === activePin.id ? 'active' : ''}" style="left:${p.x}%;top:${p.y}%" data-explore="${b.mode}:${p.id}" title="${escHtml(p.name)}">${p.n}</button>`).join('');
+      const pinInfoHtml = `<div class="pin-info"><strong>${activePin.n}. ${activePin.name}</strong><span>${activePin.desc}</span></div>`;
+
+      html = `<section class="spread">
+        <div class="stage-card">
+          <div class="media-box"><img src="${b.img}" alt="${escHtml(b.title)}">${pinsHtml}</div>
+          ${pinInfoHtml}
+          <div class="stage-caption"><span>${b.captionLeft}</span><span>${b.captionRight}</span></div>
+        </div>
+        <div class="side-card">
+          <div class="kicker accent">Конспект в тетрадь · ${b.est}</div>
+          <h2>${b.title}</h2>
+          <div class="notebook-box">
+            <div class="notebook-head">
+              <span class="notebook-title">Записать в тетрадь полностью</span>
+              <span class="badge accent">Блок ${b.id} из 4</span>
+            </div>
+            <ul class="term-list">
+              ${b.terms.map(([t, d]) => `<li class="term-item"><strong>${t}</strong> — ${d}</li>`).join('')}
+            </ul>
+          </div>
+          <label class="check-copy ${checked ? 'checked' : ''}">
+            <input type="checkbox" id="noteCheck" data-block="${b.id}" ${checked ? 'checked' : ''}>
+            <span>Записал(а) все пункты Блока ${b.id} в тетрадь</span>
+          </label>
+          ${renderNavRow(true, `К заданиям Блока ${b.id} →`, 'goNext', !checked)}
+        </div>
+      </section>`;
+    } else if (scr.type === 'question') {
+      const q = QUESTIONS[scr.qIndex];
+      const vData = q.v[state.variant];
+      const locked = !!state.locked[q.id];
+      const isOk = locked && isQCorrect(q);
+      const isLastQ = scr.qIndex === QUESTIONS.length - 1;
+      const explainText = vData.explain || q.explain;
+
+      let stageExtra = '', rightBody = '', canConfirm = false;
+
+      if (q.kind === 'choice') {
+        const cur = locked ? state.answers[q.id] : state.draft[q.id];
+        const opts = getOrderedOpts(q);
+        canConfirm = !!cur;
+        if (Q_REF_PINS[q.id]) {
+          stageExtra = Q_REF_PINS[q.id].map((p) => `<span class="pin static" style="left:${p.x}%;top:${p.y}%">${p.n}</span>`).join('');
+        }
+        rightBody = `<div class="choices">
+          ${opts.map((o, i) => {
+            let cls = '';
+            if (locked) { if (o.id === 'ok') cls = 'revealed-ok'; else if (o.id === cur) cls = 'revealed-bad'; }
+            else if (cur === o.id) cls = 'selected';
+            return `<button type="button" class="choice-btn ${cls}" data-pick="${q.id}:${o.id}" ${locked ? 'disabled' : ''}>
+              <span class="choice-mark">${String.fromCharCode(1040 + i)}</span><span>${o.text}</span>
+            </button>`;
+          }).join('')}
+        </div>`;
+      } else if (q.kind === 'hotspot') {
+        const pins = getPinsByKey(q.pinsKey);
+        const cur = locked ? state.answers[q.id] : state.draft[q.id];
+        canConfirm = !!cur;
+        const chosenPin = pins.find((p) => p.id === cur);
+        stageExtra = pins.map((p) => {
+          let cls = '';
+          if (locked) { if (p.id === vData.correctPin) cls = 'ok'; else if (p.id === cur) cls = 'bad'; }
+          else if (p.id === cur) cls = 'active';
+          return `<button type="button" class="pin ${cls}" style="left:${p.x}%;top:${p.y}%" data-pinpick="${q.id}:${p.id}" ${locked ? 'disabled' : ''}>${p.n}</button>`;
+        }).join('');
+        rightBody = `<div class="rule-strip"><strong>Выбрано на карточке:</strong> ${chosenPin ? `точка №${chosenPin.n}` : 'кликните по цифре прямо на рисунке слева (или ниже).'}</div>
+        <div class="variants">
+          ${pins.map((p) => {
+            let cls = '';
+            if (locked) { if (p.id === vData.correctPin) cls = 'ok'; else if (p.id === cur) cls = 'bad'; }
+            else if (p.id === cur) cls = 'selected';
+            return `<button type="button" class="btn small-btn ${cls}" style="${cls==='ok'?'background:var(--ok-bg);border-color:var(--ok-line)':cls==='bad'?'background:var(--warn-bg);border-color:var(--warn-line)':''}" data-pinpick="${q.id}:${p.id}" ${locked ? 'disabled' : ''}>№${p.n}</button>`;
+          }).join('')}
+        </div>`;
+      } else if (q.kind === 'order') {
+        const picked = locked ? (state.answers[q.id] || []) : state.orderDraft;
+        const allSteps = vData.steps;
+        const shuffled = vData.shuffledIdx.map((i) => allSteps[i]);
+        canConfirm = picked.length === allSteps.length;
+        if (Q_REF_PINS[q.id]) {
+          stageExtra = Q_REF_PINS[q.id].map((p) => `<span class="pin static" style="left:${p.x}%;top:${p.y}%">${p.n}</span>`).join('');
+        }
+        rightBody = `<div class="order-slots">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span class="small" style="font-weight:700;color:#ffd285">Ваш порядок (${picked.length} из ${allSteps.length}):</span>
+            ${!locked && picked.length > 0 ? '<button type="button" class="btn small-btn" id="clearOrderBtn">Сбросить</button>' : ''}
+          </div>
+          ${picked.length === 0 ? '<div class="small">Нажимайте этапы ниже в правильном порядке 1 → 5.</div>' : picked.map((sid, idx) => {
+            const st = allSteps.find((s) => s.id === sid);
+            const rowCls = locked ? (allSteps[idx].id === sid ? 'ok' : 'bad') : '';
+            return `<div class="order-row ${rowCls}"><span class="order-num">${idx + 1}</span><span>${st ? st.text : sid}</span></div>`;
+          }).join('')}
+        </div>
+        <div class="choices">
+          ${shuffled.map((st) => {
+            const used = picked.includes(st.id);
+            return `<button type="button" class="choice-btn ${used ? 'selected' : ''}" data-orderadd="${q.id}:${st.id}" ${locked || used ? 'disabled' : ''}>
+              <span class="choice-mark">${used ? picked.indexOf(st.id) + 1 : '+'}</span><span>${st.text}</span>
+            </button>`;
+          }).join('')}
+        </div>`;
+      }
+
+      html = `<section class="spread">
+        <div class="stage-card">
+          <div class="media-box"><img src="${q.img}" alt="${escHtml(q.title)}">${stageExtra}</div>
+          <div class="stage-caption">
+            <span>Блок ${q.block} из 4 · Задание ${q.num} из ${QUESTIONS.length}</span>
+            <span>${locked ? 'Ответ зафиксирован' : (q.kind === 'hotspot' ? 'Кликните точку на карточке' : q.kind === 'order' ? 'Соберите порядок 1 → 5' : 'Выберите 1 точный ответ из 4')}</span>
+          </div>
+        </div>
+        <div class="side-card">
+          <div class="kicker">Проверка по карточке · ${q.num} / ${QUESTIONS.length}</div>
+          <h2>${q.title}</h2>
+          <div class="case-box">${vData.caseText}</div>
+          ${rightBody}
+          ${locked ? `<div class="outcome-box ${isOk ? 'ok' : 'bad'}">
+            <strong>${isOk ? 'Верно (+1 балл)' : 'Ошибка (0 баллов)'}</strong>
+            <p class="small" style="color:var(--ink)">${explainText}</p>
+          </div>` : ''}
+          ${renderNavRow(true, locked ? (isLastQ ? 'Показать итог →' : 'Дальше →') : 'Подтвердить', locked ? 'goNext' : `confirmQ:${q.id}`, !locked && !canConfirm)}
+        </div>
+      </section>`;
+    } else {
+      const { list, total } = computeScore();
+      const gm = gradeMeta(total);
+      const notesDone = Object.values(state.notesChecked).filter(Boolean).length;
+      const startTs = state.startedAt || Date.now();
+      const finishTs = state.finishedAt || Date.now();
+      const bits = list.map((x) => (x ? '1' : '0')).join('');
+      const code = `TOPO-V${state.variant + 1}-${shortHash(`${state.studentName}|${state.studentClass}|${bits}|${fmtTime(startTs)}|${fmtTime(finishTs)}`)}`;
+
+      html = `<section class="splash" style="max-width:1000px">
+        <div class="traffic-card ${gm.cls}" id="screenshotCard">
+          <div class="traffic-hero">
+            <div>
+              <div class="kicker" style="color:rgba(255,255,255,.82)">ОБЗР · КОМПАС И ТОПОГРАФИЯ (40 МИН) · СВЕТОФОР</div>
+              <div class="traffic-student" id="studentSummaryName">${escHtml(state.studentName)} · ${escHtml(state.studentClass)}</div>
+              <div class="traffic-meta">
+                <span class="traffic-pill" id="attemptBadge">Зафиксировано (1 попытка)</span>
+                <span class="traffic-pill">Время: ${fmtDuration(startTs, finishTs)}</span>
+                <span class="traffic-pill">Конспект: ${notesDone}/4</span>
+                <span class="traffic-pill">В${state.variant + 1}</span>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div class="traffic-grade" id="scoreBig">${gm.label}</div>
+              <div class="traffic-score-sub">${total} из ${QUESTIONS.length}</div>
+            </div>
+          </div>
+
+          <div class="q-strip" aria-label="Результаты 1-12">
+            ${list.map((ok, i) => `<div class="q-pill ${ok ? 'ok' : 'bad'}">${i + 1}${ok ? '✓' : '✗'}</div>`).join('')}
+          </div>
+
+          <div class="traffic-action">
+            <span>Откройте тетрадь (~2–2,5 стр. конспекта) рядом с экраном (или сделайте 1 скриншот)</span>
+            <span>${fmtDate(finishTs)} ${fmtTime(startTs)}→${fmtTime(finishTs)} · <span class="check-code">${code}</span></span>
+          </div>
+        </div>
+
+        <div class="oral-box">
+          <strong>Устный вопрос у стола с компасом Адрианова (20 сек):</strong>
+          <p class="small" style="margin-top:4px;color:var(--ink)">«Чему равна цена 1 деления компаса Адрианова, как рассчитать обратный азимут для 75° и 250°, и как по бергштрихам на карте мгновенно отличить холм от котловины?»</p>
+        </div>
+
+        <details class="cheat-details">
+          <summary>Открыть полный сводный конспект (если нужно дописать в тетрадь)</summary>
+          <div class="cheat-grid">
+            ${BLOCKS.map((b) => `<div style="background:#101927;border:1px solid var(--line);border-radius:10px;padding:8px 10px">
+              <strong style="color:#ffd285">${b.title}</strong>
+              <ul style="margin:5px 0 0 16px;padding:0;font-size:12.4px;color:var(--ink)">
+                ${b.terms.map(([t, d]) => `<li style="margin-bottom:3px"><strong>${t}</strong> — ${d}</li>`).join('')}
+              </ul>
+            </div>`).join('')}
+          </div>
+        </details>
+
+        <div class="review-list">
+          ${QUESTIONS.map((q, i) => {
+            const ok = list[i];
+            const vData = q.v[state.variant];
+            let mine = '—', right = '—';
+            if (q.kind === 'choice') {
+              mine = (vData.opts.find((x) => x.id === state.answers[q.id]) || {}).text || '—';
+              right = vData.opts[0].text;
+            } else if (q.kind === 'hotspot') {
+              const pins = getPinsByKey(q.pinsKey);
+              const mp = pins.find((p) => p.id === state.answers[q.id]);
+              const rp = pins.find((p) => p.id === vData.correctPin);
+              mine = mp ? `№${mp.n} · ${mp.name}` : '—';
+              right = rp ? `№${rp.n} · ${rp.name}` : '—';
+            } else if (q.kind === 'order') {
+              mine = (state.answers[q.id] || []).map((id) => (vData.steps.find((s) => s.id === id) || {}).text).join(' → ');
+              right = vData.steps.map((s) => s.text).join(' → ');
+            }
+            return `<article class="review-card ${ok ? 'ok' : 'bad'}">
+              <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+                <strong>${q.num}. ${q.title.replace(/^Задание \d+ · /, '')}</strong>
+                <span class="badge ${ok ? 'ok' : 'bad'}">${ok ? '1 балл' : '0 баллов'}</span>
+              </div>
+              <p class="small" style="color:var(--ink)"><strong>Ваш ответ:</strong> ${mine}</p>
+              ${ok ? '' : `<p class="small"><strong>Верно:</strong> ${right}</p>`}
+            </article>`;
+          }).join('')}
+        </div>
+
+        <div class="nav-row">
+          <button type="button" class="btn" id="backBtn">← Вернуться к конспекту и разбору</button>
+          <span class="badge accent">Результат зафиксирован · повторное прохождение отключено</span>
+        </div>
+      </section>`;
+    }
+
+    if (!screenChanged) app.style.minHeight = `${app.offsetHeight}px`;
+    app.innerHTML = html;
+    bindEvents();
+    if (screenChanged) {
+      lastRenderedScreen = state.screen;
+      window.scrollTo(0, 0);
+    } else {
+      window.scrollTo(0, savedY);
+      app.style.minHeight = '';
+    }
+  }
+
+  function bindEvents() {
+    const app = document.getElementById('app');
+
+    const nameInp = document.getElementById('studentNameInput');
+    if (nameInp) {
+      nameInp.addEventListener('input', () => {
+        state.studentName = nameInp.value;
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = state.studentName.trim().length < 2;
+      });
+    }
+    const clsSel = document.getElementById('studentClassSelect');
+    if (clsSel) clsSel.addEventListener('change', () => { state.studentClass = clsSel.value; });
+
+    app.querySelectorAll('[data-explore]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [mode, pid] = btn.getAttribute('data-explore').split(':');
+        if (mode === 'explore_compass') state.exploreCompassPin = pid;
+        else if (mode === 'explore_azimuth') state.exploreAzimuthPin = pid;
+        else if (mode === 'explore_topo') state.exploreTopoPin = pid;
+        else state.exploreReliefPin = pid;
+        render();
+      });
+    });
+
+    const noteCheck = document.getElementById('noteCheck');
+    if (noteCheck) {
+      noteCheck.addEventListener('change', () => {
+        state.notesChecked[parseInt(noteCheck.getAttribute('data-block'), 10)] = noteCheck.checked;
+        saveSession();
+        const lbl = noteCheck.closest('.check-copy');
+        if (lbl) lbl.classList.toggle('checked', noteCheck.checked);
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = !noteCheck.checked;
+      });
+    }
+
+    app.querySelectorAll('[data-pick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [qid, val] = btn.getAttribute('data-pick').split(':');
+        if (state.locked[qid]) return;
+        state.draft[qid] = val;
+        app.querySelectorAll('[data-pick]').forEach((b) => {
+          b.classList.toggle('selected', b === btn);
+        });
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = false;
+      });
+    });
+
+    app.querySelectorAll('[data-pinpick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [qid, val] = btn.getAttribute('data-pinpick').split(':');
+        if (state.locked[qid]) return;
+        state.draft[qid] = val;
+        render();
+      });
+    });
+
+    app.querySelectorAll('[data-orderadd]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [qid, sid] = btn.getAttribute('data-orderadd').split(':');
+        if (state.locked[qid]) return;
+        if (!state.orderDraft.includes(sid)) { state.orderDraft.push(sid); render(); }
+      });
+    });
+
+    const clrOrder = document.getElementById('clearOrderBtn');
+    if (clrOrder) {
+      clrOrder.addEventListener('click', () => {
+        state.orderDraft = [];
+        render();
+      });
+    }
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => { if (state.screen > 0) { state.screen -= 1; render(); } });
+    }
+
+    const nextBtn = document.getElementById('nextBtn');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        const act = nextBtn.getAttribute('data-action');
+        if (act === 'startLesson') {
+          if (state.studentName.trim().length < 2) return;
+          if (!state.started) { state.started = true; state.startedAt = Date.now(); }
+          state.screen = 1;
+          saveSession();
+          render();
+        } else if (act === 'goNext') {
+          if (state.screen < SCREENS.length - 1) { state.screen += 1; saveSession(); render(); }
+        } else if (act && act.startsWith('confirmQ:')) {
+          const qid = act.split(':')[1];
+          const q = QUESTIONS.find((x) => x.id === qid);
+          if (!q) return;
+          if (q.kind === 'order') {
+            if (state.orderDraft.length !== q.v[state.variant].steps.length) return;
+            state.answers[qid] = [...state.orderDraft];
+          } else {
+            if (!state.draft[qid]) return;
+            state.answers[qid] = state.draft[qid];
+          }
+          state.locked[qid] = true;
+          if (Object.keys(state.locked).length === QUESTIONS.length) state.finishedAt = Date.now();
+          saveSession();
+          render();
+        }
+      });
+    }
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
