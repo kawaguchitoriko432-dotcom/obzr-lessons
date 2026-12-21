@@ -243,6 +243,32 @@ details.cheat-details summary{cursor:pointer;font-weight:700;font-size:14.2px;co
   .q-pill{font-size:11.5px;padding:5px 1px}
   .pin{width:21px;height:21px;font-size:10.5px;border-width:1.5px}
 }
+
+/* Clean teacher-visible report card & variant picker */
+.variant-pick-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.var-btn{
+  appearance:none;min-height:46px;padding:9px 12px;border-radius:10px;
+  border:2px solid var(--line-strong);background:#0f1826;color:var(--ink);
+  font:inherit;font-size:16px;font-weight:800;cursor:pointer;text-align:center;
+  transition:border-color .15s,background-color .15s;
+}
+.var-btn.selected{background:var(--accent);color:var(--accent-ink);border-color:#fff2d6}
+.var-btn:disabled{opacity:.72;cursor:not-allowed}
+.report-rows{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.report-row{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  background:rgba(10,16,25,.42);border:1.5px solid rgba(255,255,255,.22);
+  border-radius:12px;padding:10px 14px;
+}
+.report-k{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.78);white-space:nowrap}
+.report-v{font-size:clamp(19px,4.8vw,26px);font-weight:900;color:#fff;text-align:right;line-height:1.15;word-break:break-word}
+.report-grade-row{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  background:rgba(10,16,25,.58);border:2px solid rgba(255,255,255,.55);
+  border-radius:14px;padding:12px 16px;margin-top:2px;
+}
+.report-grade-big{font-size:clamp(46px,12vw,68px);font-weight:900;line-height:1;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.35)}
+.report-grade-sub{font-size:15px;font-weight:800;color:rgba(255,255,255,.9)}
 </style>
 </head>
 <body>
@@ -289,7 +315,8 @@ details.cheat-details summary{cursor:pointer;font-weight:700;font-size:14.2px;co
         finishedAt: state.finishedAt,
         notesChecked: state.notesChecked,
         answers: state.answers,
-        locked: state.locked
+        locked: state.locked,
+        optOrders: state.optOrders
       }));
     } catch (e) {}
   }
@@ -300,7 +327,7 @@ details.cheat-details summary{cursor:pointer;font-weight:700;font-size:14.2px;co
       if (p === '1') return 0;
       if (p === '2') return 1;
     } catch (e) {}
-    return Math.random() < 0.5 ? 0 : 1;
+    return null;
   }
 
   function pad2(n) { return String(n).padStart(2, '0'); }
@@ -763,7 +790,8 @@ details.cheat-details summary{cursor:pointer;font-weight:700;font-size:14.2px;co
     notesChecked: saved && saved.notesChecked ? saved.notesChecked : { 1: false, 2: false, 3: false, 4: false },
     draft: {},
     answers: saved && saved.answers ? saved.answers : {},
-    locked: saved && saved.locked ? saved.locked : {}
+    locked: saved && saved.locked ? saved.locked : {},
+    optOrders: saved && saved.optOrders ? saved.optOrders : {}
   };
 
   function getPinsByKey(key) {
@@ -774,8 +802,19 @@ details.cheat-details summary{cursor:pointer;font-weight:700;font-size:14.2px;co
   }
 
   function getOrderedOpts(q) {
-    const base = q.v[state.variant].opts;
-    return ORDER_MAPS[state.variant][q.id].map((i) => base[i]);
+    const vIdx = state.variant === 1 ? 1 : 0;
+    const base = q.v[vIdx].opts;
+    const key = `${vIdx}_${q.id}`;
+    if (!state.optOrders[key] || state.optOrders[key].length !== base.length) {
+      const idxs = base.map((_, i) => i);
+      for (let i = idxs.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [idxs[i], idxs[j]] = [idxs[j], idxs[i]];
+      }
+      state.optOrders[key] = idxs;
+      if (state.started) saveSession();
+    }
+    return state.optOrders[key].map((i) => base[i]);
   }
 
   function isQCorrect(q) {
@@ -821,7 +860,7 @@ details.cheat-details summary{cursor:pointer;font-weight:700;font-size:14.2px;co
 
     if (scr.type === 'start') {
       const classes = ['8А','8Б','8В','8Г','8Д','9А','9Б','9В','9Г','10А','10Б','11А','11Б'];
-      const canStart = state.studentName.trim().length >= 2;
+      const canStart = state.studentName.trim().length >= 2 && (state.variant === 0 || state.variant === 1);
       html = `<section class="splash">
         <div class="stage-card">
           <div class="media-box"><img src="img/fa_01_cover.jpg" alt="Учебный стол ОБЗР: жгут Эсмарха, турникет, бинты, перчатки и записка"></div>
@@ -846,8 +885,15 @@ details.cheat-details summary{cursor:pointer;font-weight:700;font-size:14.2px;co
               </select>
             </div>
           </div>
+          <div class="field">
+            <label>Выберите свой вариант (1 или 2)</label>
+            <div class="variant-pick-row">
+              <button type="button" class="var-btn ${state.variant === 0 ? 'selected' : ''}" data-pickvar="0" ${state.started ? 'disabled' : ''}>Вариант 1</button>
+              <button type="button" class="var-btn ${state.variant === 1 ? 'selected' : ''}" data-pickvar="1" ${state.started ? 'disabled' : ''}>Вариант 2</button>
+            </div>
+          </div>
           <div class="privacy-note">
-            <strong>Приватность (ФЗ-152):</strong> имя и класс никуда в сеть не отправляются — остаются только на вашем экране для показа учителю. Вариант назначается автоматически.
+            <strong>Приватность (ФЗ-152):</strong> ФИО и класс никуда в сеть не отправляются — остаются только на вашем экране для показа учителю. Порядок ответов перемешивается индивидуально.
           </div>
           ${renderNavRow(false, state.started ? 'Продолжить урок →' : 'Начать урок →', 'startLesson', !canStart)}
         </div>
@@ -968,33 +1014,33 @@ details.cheat-details summary{cursor:pointer;font-weight:700;font-size:14.2px;co
 
       html = `<section class="splash" style="max-width:1000px">
         <div class="traffic-card ${gm.cls}" id="screenshotCard">
-          <div class="traffic-hero">
-            <div>
-              <div class="kicker" style="color:rgba(255,255,255,.82)">ОБЗР · ПЕРВАЯ ПОМОЩЬ (40 МИН) · СВЕТОФОР</div>
-              <div class="traffic-student" id="studentSummaryName">${escHtml(state.studentName)} · ${escHtml(state.studentClass)}</div>
-              <div class="traffic-meta">
-                <span class="traffic-pill" id="attemptBadge">Зафиксировано (1 попытка)</span>
-                <span class="traffic-pill">Время: ${fmtDuration(startTs, finishTs)}</span>
-                <span class="traffic-pill">Конспект: ${notesDone}/4</span>
-                <span class="traffic-pill">В${state.variant + 1}</span>
+          <div class="kicker" style="color:rgba(255,255,255,.82)">ОБЗР · ПЕРВАЯ ПОМОЩЬ (40 МИН)</div>
+          <div class="report-rows">
+            <div class="report-row">
+              <span class="report-k">ФИО</span>
+              <span class="report-v" id="studentSummaryName">${escHtml(state.studentName)}</span>
+            </div>
+            <div class="report-row">
+              <span class="report-k">Класс</span>
+              <span class="report-v">${escHtml(state.studentClass)}</span>
+            </div>
+            <div class="report-row">
+              <span class="report-k">Вариант</span>
+              <span class="report-v">Вариант ${state.variant + 1}</span>
+            </div>
+            <div class="report-grade-row">
+              <div>
+                <div class="report-k">Оценка</div>
+                <div class="report-grade-sub">${total} из ${QUESTIONS.length}</div>
               </div>
+              <div class="report-grade-big" id="scoreBig">${gm.label}</div>
             </div>
-            <div style="text-align:right">
-              <div class="traffic-grade" id="scoreBig">${gm.label}</div>
-              <div class="traffic-score-sub">${total} из ${QUESTIONS.length}</div>
-            </div>
-          </div>
-
-          <div class="q-strip" aria-label="Результаты 1-12">
-            ${list.map((ok, i) => `<div class="q-pill ${ok ? 'ok' : 'bad'}">${i + 1}${ok ? '✓' : '✗'}</div>`).join('')}
-          </div>
-
-          <div class="traffic-action">
-            <span>Откройте тетрадь (~2 стр. конспекта) рядом с экраном (или сделайте 1 скриншот)</span>
-            <span>${fmtDate(finishTs)} ${fmtTime(startTs)}→${fmtTime(finishTs)} · <span class="check-code">${code}</span></span>
           </div>
         </div>
 
+        <details class="cheat-details">
+          <summary>Показать подробный разбор и конспект</summary>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
         <div class="oral-box">
           <strong>Устный вопрос у стола со жгутом (20 сек):</strong>
           <p class="small" style="margin-top:4px;color:var(--ink)">«Куда накладывают жгут по пособию Минздрава 2025 (допустимы ли предплечье и голень, куда нельзя?), каков безопасный срок независимо от погоды и что делать, если эвакуация задерживается дольше 2 часов?»</p>
@@ -1038,6 +1084,9 @@ details.cheat-details summary{cursor:pointer;font-weight:700;font-size:14.2px;co
           }).join('')}
         </div>
 
+        </div>
+        </details>
+
         <div class="nav-row">
           <button type="button" class="btn" id="backBtn">← Вернуться к конспекту и разбору</button>
           <span class="badge accent">Результат зафиксирован · повторное прохождение отключено</span>
@@ -1065,11 +1114,21 @@ details.cheat-details summary{cursor:pointer;font-weight:700;font-size:14.2px;co
       nameInp.addEventListener('input', () => {
         state.studentName = nameInp.value;
         const nb = document.getElementById('nextBtn');
-        if (nb) nb.disabled = state.studentName.trim().length < 2;
+        if (nb) nb.disabled = state.studentName.trim().length < 2 || (state.variant !== 0 && state.variant !== 1);
       });
     }
     const clsSel = document.getElementById('studentClassSelect');
     if (clsSel) clsSel.addEventListener('change', () => { state.studentClass = clsSel.value; });
+
+    app.querySelectorAll('[data-pickvar]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (state.started) return;
+        state.variant = parseInt(btn.getAttribute('data-pickvar'), 10);
+        app.querySelectorAll('[data-pickvar]').forEach((b) => b.classList.toggle('selected', b === btn));
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = state.studentName.trim().length < 2 || (state.variant !== 0 && state.variant !== 1);
+      });
+    });
 
     app.querySelectorAll('[data-explore]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1126,7 +1185,7 @@ details.cheat-details summary{cursor:pointer;font-weight:700;font-size:14.2px;co
       nextBtn.addEventListener('click', () => {
         const act = nextBtn.getAttribute('data-action');
         if (act === 'startLesson') {
-          if (state.studentName.trim().length < 2) return;
+          if (state.studentName.trim().length < 2 || (state.variant !== 0 && state.variant !== 1)) return;
           if (!state.started) { state.started = true; state.startedAt = Date.now(); }
           state.screen = 1;
           saveSession();
