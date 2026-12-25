@@ -1,0 +1,1684 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ДО ТЕМНОТЫ · Автономное выживание в природе (ОБЗР 9 кл., v3.0)</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#0b1119;
+  --pine:#122422;
+  --panel:#131d2b;
+  --panel-alt:#1a283a;
+  --ink:#f4efe4;
+  --muted:#a9bdb9;
+  --line:#2d4259;
+  --line-strong:#466280;
+  --accent:#e59a28;
+  --accent-ink:#141820;
+  --cold:#6cc6f5;
+  --ok:#5ed1a2;
+  --ok-bg:#143528;
+  --warn:#f08875;
+  --warn-bg:#3b201d;
+  --paper:#e9e0c9;
+  --paper-ink:#1b232c;
+  --paper-muted:#4a5560;
+  --paper-line:#c5b89a;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;padding:0;width:100%;max-width:100%;
+  background:radial-gradient(120% 80% at 50% 0%, #142b27 0%, #0b1119 55%, #070b11 100%);
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:16px;line-height:1.45;
+  overflow-x:clip;-webkit-text-size-adjust:100%;touch-action:manipulation;
+  min-height:100vh;
+}
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:rgba(9,15,23,.93);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+  padding:9px 12px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.brand{display:flex;align-items:center;gap:7px;min-width:0;font-weight:800;font-size:13.5px;white-space:nowrap}
+.pill{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;
+  border:1px solid var(--accent);background:#251d12;color:#ffd894;font-size:11px;font-weight:800;white-space:nowrap;
+}
+.pill.pine{border-color:#3a6b61;background:#122925;color:#a9e5d7}
+.pill.cold{border-color:var(--cold);background:#102536;color:#bde6ff}
+.pill.ok{border-color:var(--ok);background:var(--ok-bg);color:#d7ffef}
+.pill.warn{border-color:var(--warn);background:var(--warn-bg);color:#ffe1db}
+.prog{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.prog-txt{font-size:11.5px;color:var(--muted);font-weight:700;white-space:nowrap}
+.prog-bar{width:66px;height:6px;background:#1a2738;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.prog-fill{height:100%;background:linear-gradient(90deg,#e59a28,#f6bd60);transition:width .35s ease}
+
+.app{max-width:880px;width:100%;margin:0 auto;padding:12px 12px 42px;display:flex;flex-direction:column;gap:14px}
+
+@keyframes sceneIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.scene-anim{animation:sceneIn .32s ease-out both}
+
+/* Cinema Hero */
+.hero-card{
+  position:relative;border-radius:18px;overflow:hidden;
+  border:1.5px solid var(--line-strong);background:#090e15;
+  box-shadow:0 16px 40px rgba(0,0,0,.55);
+}
+.hero-media{position:relative;aspect-ratio:16/9;min-height:220px;width:100%;overflow:hidden;background:#090e15}
+.hero-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.hero-vignette{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg, rgba(8,13,20,.14) 0%, rgba(8,13,20,.26) 40%, rgba(8,13,20,.93) 86%, #0b1119 100%);
+}
+.hero-overlay{position:absolute;left:0;right:0;bottom:0;padding:16px 18px 14px;display:flex;flex-direction:column;gap:6px}
+.time-tag{
+  display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+  font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+  color:#ffd68a;background:rgba(12,18,27,.78);border:1px solid rgba(229,154,40,.55);
+  padding:3px 10px;border-radius:999px;
+}
+.hero-title{margin:0;font-size:clamp(24px,5vw,36px);line-height:1.06;font-weight:900;letter-spacing:.02em;text-shadow:0 3px 14px rgba(0,0,0,.85)}
+.hero-sub{margin:0;font-size:14.2px;color:#d6e3df;font-weight:600}
+.hero-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:13px;background:linear-gradient(180deg,#0f1824 0%,#131e2d 100%)}
+
+.dialogue{
+  background:rgba(20,43,39,.74);border-left:4px solid var(--accent);
+  border-radius:0 12px 12px 0;padding:11px 14px;font-size:15px;line-height:1.42;color:#f7f1e3;
+}
+.dialogue b{color:#ffd68a}
+.dialogue .speaker{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#a9bdb9;margin-bottom:3px;font-weight:800}
+
+/* Form controls (16px for iOS Safari) */
+.form-row{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:10px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.input,.select{
+  width:100%;min-height:46px;padding:10px 12px;border-radius:11px;
+  border:2px solid var(--line-strong);background:#0c141f;color:var(--ink);
+  font:inherit;font-size:16px;font-weight:600;
+}
+.input:focus,.select:focus{outline:none;border-color:var(--accent);background:#101c2b}
+.var-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.var-btn{
+  min-height:48px;border-radius:12px;border:2px solid var(--line-strong);
+  background:var(--panel-alt);color:var(--ink);font:inherit;font-size:15px;font-weight:800;
+  cursor:pointer;transition:border-color .15s,background-color .15s;
+}
+.var-btn.selected{border-color:var(--accent);background:rgba(229,154,40,.18);color:#ffe2a8;box-shadow:inset 0 0 0 1px var(--accent)}
+
+/* Buttons */
+.btn{
+  appearance:none;min-height:46px;padding:10px 15px;border-radius:12px;
+  border:2px solid var(--line-strong);background:var(--panel-alt);color:var(--ink);
+  font:inherit;font-size:15px;font-weight:800;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:border-color .15s,background-color .15s;
+}
+.btn:hover:not(:disabled){border-color:var(--ink);background:#24364f}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn.primary{background:linear-gradient(180deg,#f0a835 0%,#dc8d1d 100%);color:var(--accent-ink);border-color:#ffd07b}
+.btn.primary:hover:not(:disabled){background:linear-gradient(180deg,#f7b64a 0%,#e59a28 100%)}
+.btn.ghost{background:rgba(19,29,43,.85);border-color:var(--line)}
+.btn.active-tab{border-color:var(--accent);background:#261f14;color:#ffd894}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px}
+
+/* Interactive Coded Scene Card */
+.stage-card{
+  background:var(--panel);border:1.5px solid var(--line-strong);border-radius:18px;
+  overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.45);
+}
+.stage-head{
+  padding:12px 16px;background:linear-gradient(90deg, #132524 0%, #131e2d 100%);
+  border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+.stage-head h2{margin:0;font-size:clamp(17.5px,3vw,22px);line-height:1.22}
+.stage-frame{position:relative;width:100%;aspect-ratio:16/9;background:#080d14;overflow:hidden}
+.stage-frame img.scene-img{display:block;width:100%;height:100%;object-fit:cover}
+.stage-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* CSS Keyframes (0 video, 0 timers) */
+@keyframes rainFall{0%{transform:translate(16px,-24px);opacity:0}20%{opacity:.85}85%{opacity:.85}100%{transform:translate(-18px,46px);opacity:0}}
+@keyframes windDash{0%{stroke-dashoffset:160}100%{stroke-dashoffset:0}}
+@keyframes routeDraw{0%{stroke-dashoffset:900}100%{stroke-dashoffset:0}}
+@keyframes coldPulse{0%,100%{opacity:.45;transform:translateY(0)}50%{opacity:.95;transform:translateY(4px)}}
+@keyframes warmGlow{0%,100%{opacity:.45}50%{opacity:.86}}
+@keyframes fireFlicker{0%,100%{transform:scaleY(1) scaleX(1);opacity:.9}50%{transform:scaleY(1.12) scaleX(.94);opacity:1}}
+@keyframes smokeRise{0%{transform:translateY(12px) scale(.86);opacity:0}25%{opacity:.78}80%{opacity:.5}100%{transform:translateY(-36px) scale(1.22);opacity:0}}
+@keyframes beaconPulse{0%{r:10;opacity:.95;stroke-width:3.5}100%{r:46;opacity:0;stroke-width:1}}
+@keyframes whistleWave{0%{r:8;opacity:.9}100%{r:58;opacity:0}}
+.rain-drop{animation:rainFall 1.15s linear infinite}
+.rain-drop.d2{animation-delay:.38s}
+.rain-drop.d3{animation-delay:.76s}
+.wind-flow{stroke-dasharray:26 14;animation:windDash 1.35s linear infinite}
+.wind-flow.w2{animation-duration:1.05s}
+.wind-flow.w3{animation-duration:1.65s}
+.route-line{stroke-dasharray:18 10;animation:windDash 1.8s linear infinite}
+.cold-wave{animation:coldPulse 1.6s ease-in-out infinite}
+.warm-aura{animation:warmGlow 2.1s ease-in-out infinite}
+.flame-anim{transform-box:fill-box;transform-origin:bottom center;animation:fireFlicker .9s ease-in-out infinite}
+.smoke-puff{animation:smokeRise 2.4s ease-out infinite}
+.smoke-puff.s2{animation-delay:.8s}
+.smoke-puff.s3{animation-delay:1.6s}
+.beacon-ring{animation:beaconPulse 1.6s ease-out infinite}
+.whistle-ring{animation:whistleWave 1.5s ease-out infinite}
+.whistle-ring.r2{animation-delay:.5s}
+.whistle-ring.r3{animation-delay:1.0s}
+.svg-layer{transition:opacity .35s ease}
+.svg-layer.off{opacity:0}
+
+/* On-scene clickable scenario chips */
+.scene-chip{
+  position:absolute;transform:translate(-50%,-50%);z-index:8;
+  min-height:36px;padding:5px 11px;border-radius:999px;
+  border:2px solid #f4efe4;background:rgba(11,17,25,.88);color:#f4efe4;
+  font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;
+  box-shadow:0 4px 14px rgba(0,0,0,.72);transition:transform .15s,border-color .15s,background-color .15s;
+}
+.scene-chip:hover{transform:translate(-50%,-50%) scale(1.06);border-color:var(--accent)}
+.scene-chip.active{background:var(--accent);color:var(--accent-ink);border-color:#fff5dc}
+.scene-chip.danger-chip.active{background:var(--warn);color:#2b110d;border-color:#ffe1db}
+.scene-chip.ok-chip.active{background:var(--ok);color:#092117;border-color:#e9fff5}
+
+.status-bar{
+  padding:11px 15px;border-top:1px solid var(--line);
+  display:flex;align-items:flex-start;gap:10px;
+}
+.status-bar.danger{background:#2d1817;border-top-color:#8a3e35}
+.status-bar.partial{background:#282113;border-top-color:#8c6322}
+.status-bar.safe{background:#122b21;border-top-color:#2e7d5d}
+.status-dot{width:11px;height:11px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.status-bar.danger .status-dot{background:var(--warn);box-shadow:0 0 10px var(--warn)}
+.status-bar.partial .status-dot{background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.status-bar.safe .status-dot{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.status-text{font-size:14px;line-height:1.38}
+.status-text b{display:block;font-size:14.8px;margin-bottom:2px}
+
+.controls-pad{padding:13px 15px;display:flex;flex-direction:column;gap:10px;background:#101926}
+.toggle-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.toggle-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tog-btn{
+  min-height:50px;padding:8px 10px;border-radius:12px;
+  border:2px solid var(--line-strong);background:#172435;color:var(--ink);
+  font:inherit;font-size:13.3px;font-weight:700;text-align:left;cursor:pointer;
+  display:flex;flex-direction:column;justify-content:center;gap:2px;transition:all .15s;
+}
+.tog-btn .tog-state{font-size:10.8px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tog-btn.on{border-color:var(--ok);background:#133126}
+.tog-btn.on .tog-state{color:var(--ok)}
+.tog-btn.bad-on{border-color:var(--warn);background:#341917}
+.tog-btn.bad-on .tog-state{color:var(--warn)}
+.tog-btn.accent-on{border-color:var(--accent);background:#282012}
+.tog-btn.accent-on .tog-state{color:#ffd894}
+
+.scenario-box{
+  background:#0d1623;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.scenario-title{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#ffd68a}
+.scenario-res{font-size:13.8px;line-height:1.4;padding:9px 11px;border-radius:10px;border:1px solid var(--line)}
+.scenario-res.ok{background:var(--ok-bg);border-color:var(--ok);color:#e6fff4}
+.scenario-res.bad{background:var(--warn-bg);border-color:var(--warn);color:#ffebe6}
+.scenario-res.info{background:#122436;border-color:var(--cold);color:#ddf2ff}
+
+.pov-tabs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:12px 15px 0;background:#101926}
+.pov-tab{
+  min-height:46px;padding:8px 10px;border-radius:11px;
+  border:2px solid var(--line-strong);background:#172435;color:var(--muted);
+  font:inherit;font-size:13.8px;font-weight:800;cursor:pointer;transition:all .15s;
+}
+.pov-tab.active{border-color:var(--accent);background:#261f14;color:#ffd894}
+
+/* Light Field Notebook */
+.notebook{
+  background:linear-gradient(180deg, #efe7d3 0%, #e4d8bd 100%);
+  color:var(--paper-ink);border-radius:16px;border:2px solid #b5a37e;
+  box-shadow:0 12px 30px rgba(0,0,0,.42);overflow:hidden;
+}
+.nb-head{
+  background:#222c37;color:#f5edd9;padding:12px 15px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  border-bottom:3px solid var(--accent);
+}
+.nb-head h3{margin:0;font-size:17px;line-height:1.25}
+.nb-body{padding:14px 15px;display:flex;flex-direction:column;gap:10px}
+.nb-lead{margin:0;font-size:13.8px;color:var(--paper-muted);font-weight:700}
+.nb-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.nb-item{
+  background:rgba(255,255,255,.58);border-left:4px solid #b86f12;
+  border-radius:0 10px 10px 0;padding:9px 11px;font-size:14.6px;line-height:1.38;
+}
+.nb-item strong{color:#121922}
+.nb-check{
+  display:flex;align-items:center;gap:11px;min-height:48px;padding:9px 13px;
+  background:#fffaf0;border:2px solid #9e8a62;border-radius:12px;cursor:pointer;
+  font-size:14.8px;font-weight:800;color:#1b232c;
+}
+.nb-check.checked{background:#d7f2e3;border-color:#267855;color:#103a28}
+.nb-check input{width:22px;height:22px;accent-color:#1f7a54;flex-shrink:0}
+
+/* Questions */
+.q-card{
+  background:var(--panel);border:1.5px solid var(--line-strong);border-radius:18px;
+  padding:15px;display:flex;flex-direction:column;gap:11px;
+  box-shadow:0 12px 30px rgba(0,0,0,.45);
+}
+.q-prompt{margin:0;font-size:15.6px;line-height:1.44;font-weight:600;color:#f6f1e6}
+.choice-list{display:flex;flex-direction:column;gap:8px}
+.choice-btn{
+  width:100%;min-height:50px;text-align:left;padding:10px 12px;border-radius:12px;
+  border:2px solid var(--line-strong);background:#182536;color:var(--ink);
+  font:inherit;font-size:14.6px;line-height:1.35;cursor:pointer;
+  display:flex;align-items:flex-start;gap:10px;transition:all .15s;
+}
+.choice-btn:hover:not(:disabled){border-color:var(--ink);background:#213247}
+.choice-btn.selected{border-color:#69b3ff;background:#162e49}
+.choice-btn.ok{border-color:var(--ok);background:var(--ok-bg);color:#e4fff3}
+.choice-btn.bad{border-color:var(--warn);background:var(--warn-bg);color:#ffe5df}
+.opt-ltr{
+  width:25px;height:25px;border-radius:7px;background:#0e1622;border:1px solid var(--line-strong);
+  display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:12.5px;flex-shrink:0;margin-top:1px;
+}
+.feedback{border-radius:12px;padding:11px 13px;font-size:14.2px;line-height:1.4;border:1.5px solid var(--line)}
+.feedback.ok{background:var(--ok-bg);border-color:var(--ok);color:#e6fff4}
+.feedback.bad{background:var(--warn-bg);border-color:var(--warn);color:#ffebe6}
+
+/* Hotspot 44x44 touch pins */
+.pin-hit{
+  position:absolute;transform:translate(-50%,-50%);
+  width:44px;height:44px;border:0;background:transparent;padding:0;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:6;
+}
+.pin-dot{
+  width:30px;height:30px;border-radius:50%;
+  border:2.5px solid #f4efe4;background:rgba(15,24,36,.92);color:#f4efe4;
+  font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 12px rgba(0,0,0,.78);transition:transform .15s,background-color .15s,border-color .15s;
+}
+.pin-hit:hover:not(:disabled) .pin-dot{transform:scale(1.14);border-color:var(--accent)}
+.pin-hit.selected .pin-dot{background:var(--accent);color:var(--accent-ink);border-color:#fff5dc;transform:scale(1.18)}
+.pin-hit.ok .pin-dot{background:var(--ok);color:#092117;border-color:#e9fff5;transform:scale(1.18)}
+.pin-hit.bad .pin-dot{background:var(--warn);color:#2b110d;border-color:#ffe1db;transform:scale(1.14)}
+
+/* Order builder */
+.order-slots{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:12px;background:#0d1623;border:1.5px dashed var(--line-strong)}
+.order-picked{
+  display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:9px;
+  background:#162538;border:1px solid var(--line-strong);font-size:14px;line-height:1.35;
+}
+.order-picked.ok{background:var(--ok-bg);border-color:var(--ok)}
+.order-picked.bad{background:var(--warn-bg);border-color:var(--warn)}
+.order-num{
+  width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);
+  font-weight:900;font-size:13px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+
+/* Summary Traffic Light */
+.traffic-card{border-radius:18px;padding:16px 18px;border:3px solid var(--ok);background:#112b21;display:flex;flex-direction:column;gap:9px}
+.traffic-card.grade-4{border-color:#69b3ff;background:#12253d}
+.traffic-card.grade-3{border-color:var(--accent);background:#2b2111}
+.traffic-card.grade-2{border-color:var(--warn);background:#341917}
+.t-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 14px;align-items:baseline}
+.t-k{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.t-v{font-weight:900;font-size:clamp(18px,4.2vw,23px);overflow-wrap:break-word}
+.grade-big{font-size:clamp(24px,5.5vw,32px);color:#7ef2c2}
+.traffic-card.grade-4 .grade-big{color:#9ad0ff}
+.traffic-card.grade-3 .grade-big{color:#ffd68a}
+.traffic-card.grade-2 .grade-big{color:#ff9e8c}
+.mini-strip{display:flex;flex-wrap:wrap;gap:5px;padding-top:4px}
+.mini-chip{font-size:12px;font-weight:800;padding:2px 7px;border-radius:6px;border:1px solid var(--line)}
+.mini-chip.ok{background:var(--ok-bg);border-color:var(--ok);color:#d7ffef}
+.mini-chip.bad{background:var(--warn-bg);border-color:var(--warn);color:#ffe1db}
+
+.review-details{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:11px 14px}
+.review-details summary{cursor:pointer;font-weight:800;font-size:14.5px;color:#ffd894}
+
+@media (max-width:560px){
+  .toggle-grid{grid-template-columns:1fr}
+  .toggle-grid.two{grid-template-columns:1fr}
+  .form-row{grid-template-columns:minmax(0,1fr) 90px}
+  .scene-chip{font-size:11px;padding:4px 8px;min-height:32px}
+}
+@media (prefers-reduced-motion: reduce){
+  .scene-anim,.rain-drop,.wind-flow,.route-line,.cold-wave,.warm-aura,.flame-anim,.smoke-puff,.beacon-ring,.whistle-ring{animation:none !important}
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="pill">ОБЗР · 9 кл. · v3.0</span>
+    <span>ДО ТЕМНОТЫ</span>
+  </div>
+  <div class="prog">
+    <span class="prog-txt" id="stepLabel">Экран 1 из 16</span>
+    <div class="prog-bar" aria-hidden="true"><div class="prog-fill" id="progressFill" style="width:6%"></div></div>
+  </div>
+</header>
+
+<main class="app" id="app" aria-live="polite"></main>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_STATE = 'obzr_wilderness_survival_v3_1';
+
+  // Single image registry (each file embedded once in offline HTML!)
+  const IMG = {
+    cover:   'img/ws_01_cover.jpg',
+    map:     'img/ws_02_lost_map.jpg',
+    shelter: 'img/ws_03_shelter.jpg',
+    water:   'img/ws_04_water_fire.jpg',
+    tourist: 'img/ws_05_pov_tourist.jpg',
+    rescuer: 'img/ws_06_pov_rescuer.jpg'
+  };
+
+  function hasResetFlag() {
+    try { return new URLSearchParams(window.location.search).get('reset') === '1'; } catch (e) { return false; }
+  }
+  function loadSession() {
+    try {
+      if (hasResetFlag()) {
+        localStorage.removeItem(STORAGE_STATE);
+        try {
+          const u = new URL(window.location.href);
+          u.searchParams.delete('reset');
+          const cleanUrl = u.pathname + (u.searchParams.toString() ? '?' + u.searchParams.toString() : '') + u.hash;
+          window.history.replaceState({}, '', cleanUrl);
+        } catch (e) {}
+        return null;
+      }
+      const raw = localStorage.getItem(STORAGE_STATE);
+      if (!raw) return null;
+      const d = JSON.parse(raw);
+      return (d && typeof d === 'object' && d.started) ? d : null;
+    } catch (e) { return null; }
+  }
+  function saveSession() {
+    try {
+      localStorage.setItem(STORAGE_STATE, JSON.stringify({
+        variant: state.variant,
+        screen: state.screen,
+        studentName: state.studentName,
+        studentClass: state.studentClass,
+        started: state.started,
+        startedAt: state.startedAt,
+        finishedAt: state.finishedAt,
+        notesChecked: state.notesChecked,
+        answers: state.answers,
+        locked: state.locked,
+        optOrders: state.optOrders
+      }));
+    } catch (e) {}
+  }
+  function initialVariant() {
+    try {
+      const p = new URLSearchParams(window.location.search).get('v');
+      if (p === '1') return 0;
+      if (p === '2') return 1;
+    } catch (e) {}
+    return null;
+  }
+  function escHtml(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // Hotspot pin sets for 3 advanced Grade 9 scenes
+  const MAP_PINS = [
+    { id: 'fork',   n: 1, x: 35, y: 74, name: 'Развилка тропы у поваленного ствола', desc: 'Приметный ориентир, где стоит остановиться по правилу «СТОП», оценить обстановку и связаться со 112.' },
+    { id: 'bog',    n: 2, x: 20, y: 38, name: 'Тёмный бурелом и болотистая низина', desc: 'Опасный участок: высокий риск промочить обувь, получить травму в сумерках и потерять ориентировку.' },
+    { id: 'hill',   n: 3, x: 76, y: 26, name: 'Открытая возвышенная поляна на холме', desc: 'Открытая точка: выше шанс поймать сотовую сеть для вызова 112 при безопасном подъёме без потери ориентировки.' },
+    { id: 'stream', n: 4, x: 82, y: 78, name: 'Ручей в каменистой низине', desc: 'Источник проточной воды (перед питьём обеззаразить), но у самого русла нельзя ночевать из-за сырости и подъёма воды.' }
+  ];
+
+  const CAMP_PINS = [
+    { id: 'stagnant', n: 1, x: 31, y: 49, name: 'Заводь со стоячей водой и ряской', desc: 'Стоячий участок с ряской, которого следует избегать при выборе источника питьевой воды из-за высокого риска биологического загрязнения.' },
+    { id: 'brook',    n: 2, x: 24, y: 76, name: 'Проточный ручей и металлический котелок', desc: 'Предпочтительнее стоячей воды, но прозрачность не гарантирует чистоту — перед питьём воду процеживают и кипятят.' },
+    { id: 'pit',      n: 3, x: 60, y: 75, name: 'Расчищенное кострище на почве', desc: 'В разрешённой зоне по п. 8 ПП РФ № 591 площадка должна быть вне крон деревьев и отделена минполосой до минерального слоя почвы ≥0,5 м.' },
+    { id: 'branches', n: 4, x: 84, y: 28, name: 'Сухие ветви под кроной ели над валежником', desc: 'Запретная зона для открытого огня по п. 8 ПП РФ № 591: под кронами любых деревьев и в местах с подсохшей травой разводить костёр запрещено.' }
+  ];
+
+  const RESCUER_PINS = [
+    { id: 'thicket',  n: 1, x: 15, y: 55, name: 'Плотная стена тёмного ельника слева', desc: 'Густые кроны закрывают обзор спасателям и с воздуха.' },
+    { id: 'ridge',    n: 2, x: 34, y: 24, name: 'Далёкий лесистый склон на горизонте', desc: 'Удалённый участок; уход туда в сумерках ведёт к потере сил и выходу из района поиска.' },
+    { id: 'clearing', n: 3, x: 62, y: 69, name: 'Открытый уступ с фигурой туриста', desc: 'Более открытая точка на линии обзора спасателей, где яркий контраст и знак «земля–воздух» (V / X) заметны лучше всего.' },
+    { id: 'hollow',   n: 4, x: 34, y: 65, name: 'Затуманенная лесная низина в центре слева', desc: 'Низина ниже линии обзора: ухудшает видимость туриста для поисковой группы и накапливает холодный сырой воздух.' }
+  ];
+
+  const Q_REF_PINS = {
+    q1: MAP_PINS,
+    q2: MAP_PINS,
+    q6: CAMP_PINS,
+    q7: CAMP_PINS,
+    q8: RESCUER_PINS,
+    q10: RESCUER_PINS
+  };
+
+  function getPinsByKey(key) {
+    if (key === 'map') return MAP_PINS;
+    if (key === 'camp') return CAMP_PINS;
+    return RESCUER_PINS;
+  }
+
+  // 4 Chapters / 16 structured points (~820 words total; single source of truth for notebook, 10 online Qs, 50Q test & PDF)
+  const BLOCKS = [
+    {
+      id: 1,
+      title: 'Блок 1 · Потеря ориентировки в лесу: правило «СТОП», связь 112 и рельеф',
+      est: '4 мин записи',
+      img: IMG.map,
+      mode: 'explore_map',
+      captionLeft: '1 — развилка (СТОП), 2 — бурелом/болото, 3 — открытый холм (связь), 4 — ручей',
+      captionRight: 'Главное правило МЧС: не уходить наугад в темноту',
+      terms: [
+        ['Учебная мнемоника «СТОП» при потере ориентировки', 'С — стой (не идти в панике); Т — трезвая оценка (успокоить дыхание, оценить светлое время, погоду и воду); О — осмотрись (запомнить ориентир, проверить сеть); П — планируй (остаться на месте и готовить укрытие до темноты).'],
+        ['Почему опасно идти наугад в сумерках', 'без ориентира и компаса высок риск отклониться и ходить кругами, уйти из района поиска спасателей, потратить силы, получить травму или промокнуть в буреломе и болотистой низине (где связь также хуже).'],
+        ['Вызов 112 и сбережение заряда', '112 работает без SIM и через чужую сеть (нужен сигнал хотя бы одной вышки; без SIM обратный звонок невозможен). При безопасном маршруте без потери ориентировки допустим короткий подъём на открытую возвышенность. Сообщить место входа, ориентиры, состав группы, состояние; выполнять указания диспетчера и включить энергосбережение с сохранением связи.'],
+        ['Ожидание помощи и выбор стоянки', 'без прямой угрозы жизни (пожар, паводок) оставайтесь у ориентира — это сужает район поиска. Для стоянки выбирайте сухой ровный участок, избегая болот, бурелома, одиноких и сухих деревьев (падение при ветре, молния в грозу) и русел рек/ручьёв (сырость и подъём воды).']
+      ]
+    },
+    {
+      id: 2,
+      title: 'Блок 2 · Укрытие (3 контура тепла) и первая помощь при переохлаждении',
+      est: '4 мин записи',
+      img: IMG.shelter,
+      mode: 'static',
+      captionLeft: 'Разрез укрытия: дождь сверху, ветер сбоку, отток тепла в сырую землю снизу',
+      captionRight: 'Переохлаждение возможно и при +5 °C под дождём без мороза',
+      terms: [
+        ['Почему переохлаждение возможно даже при +5 °C', 'гипотермия наступает, когда потеря тепла превышает его выработку. Мокрая одежда (испарение влаги), ветер (сдувает согретый воздух — конвекция) и контакт с холодным сырым грунтом (теплопроводность) ускоряют охлаждение даже при плюсовой температуре.'],
+        ['Учебная модель 3 контуров укрытия и порядок (1 → 5)', 'одной крыши мало: нужны 3 контура — навес сверху (дождь), боковая стенка с наветренной стороны (ветер) и толстая подстилка снизу (лапник, сухой мох, рюкзак от земли). Порядок: 1) выбрать сухое ровное место вдали от сухих деревьев и русел → 2) поставить каркас и крышу → 3) закрыть наветренную сторону стенкой → 4) уложить подстилку от грунта → 5) разместиться в сухой/утеплённой одежде.'],
+        ['Признаки и первая помощь при переохлаждении (МЧС РФ, 1 → 5)', 'признаки: сильная дрожь, бледность, неловкость пальцев, замедленная речь, затем заторможенность и нарушение сознания. Порядок: 1) укрыть от холода и ветра → 2) изолировать от земли и заменить мокрую одежду на сухую → 3) укутать (постепенное согревание, сухое тепло) → 4) вызвать 112/103 → 5) только при ясном сознании и безопасном глотании дать тёплое (не горячее) сладкое питьё и следить за дыханием.'],
+        ['Запреты при переохлаждении (почему нельзя)', 'запрещено: любое растирание кожи, включая снег, спирт и жёсткую ткань (травмирует охлаждённые ткани и сосуды); алкоголь (расширяет поверхностные сосуды — ложное тепло при ускоренном охлаждении внутренних органов); резкий жар в горячей ванне или вплотную у огня (перепад давления и опасный приток холодной крови к сердцу).']
+      ]
+    },
+    {
+      id: 3,
+      title: 'Блок 3 · Вода, костры, ПП РФ № 591 и летний тепловой удар',
+      est: '4 мин записи',
+      img: IMG.water,
+      mode: 'explore_camp',
+      captionLeft: '1 — стоячая заводь, 2 — проточный ручей, 3 — кострище (минполоса ≥0,5 м), 4 — ветви под кроной',
+      captionRight: 'ПП РФ от 23.05.2026 № 591 (с 01.09.2026) · кипячение 5–10 мин',
+      terms: [
+        ['Выбор и обработка природной воды', 'прозрачная вода не гарантирует чистоту: возможны бактерии, паразиты и химзагрязнение. Лучше родники и проточные ручьи (избегать стоячих заводей с ряской и водоёмов у стоков; дождевую воду собирать в чистую тару). Воду процеживают через ткань и кипятят (в походной практике 5–10 мин — убивает микробов, но не убирает химию); фильтры/таблетки — по инструкции. Снег и лёд не есть (усиливают потерю тепла, возможны загрязнения) — растапливать и кипятить.'],
+        ['Типы костров и их назначение', '«Шалаш» (конус) — быстрое высокое пламя для кипячения воды и света; «Колодец» (сруб) — жаркие угли для готовки и сушки; «Нодья» (толстые брёвна) — долгое ровное тепло при ночёвке; «Дымовой» (сырые ветки, хвоя, листва) — густой дым днём (только при разрешённом огне).'],
+        ['Пожарная безопасность (ПП РФ от 23.05.2026 № 591, с 01.09.2026, п. 8)', 'со схода снега до устойчивой дождливой осени или снега открытый огонь запрещён: в хвойных молодняках, на гарях, участках повреждённого леса, торфяниках, лесосеках, не очищенных от порубочных остатков и древесины, в местах с подсохшей травой и под кронами любых деревьев; нельзя бросать стеклянные бутылки и другое стекло (линза). При особом противопожарном режиме (ст. 30 ФЗ № 69-ФЗ) действуют доп. территориальные запреты — костёр не разводим. Порядок в разрешённом месте (1 → 5): 1) проверить отсутствие особого режима и всех запретных зон п. 8 → 2) расчистить площадку, сделать минполосу до минерального слоя почвы ≥0,5 м → 3) заранее запасти воду или грунт → 4) сложить костёр под присмотром → 5) засыпать землёй или залить водой до прекращения тления.'],
+        ['Тепловой удар летом (МЧС РФ)', 'признаки: слабость, головная боль, головокружение, тошнота/рвота, учащённое дыхание, красная или бледная влажная кожа; в тяжёлых случаях — спутанность/потеря сознания, судороги. При подозрении на тепловой удар сразу вызвать 112/103! Перенести в тень, расстегнуть одежду, проверить сознание и дыхание (в сознании — уложить с приподнятыми головой и ногами; без сознания при наличии дыхания — устойчивое боковое положение; нет нормального дыхания — СЛР); охлаждать водой и прохладными компрессами (лоб, шея, подмышки, пах); поить прохладной водой мелкими глотками строго при ясном сознании и безопасном глотании.']
+      ]
+    },
+    {
+      id: 4,
+      title: 'Блок 4 · Заметность в лесу, сигналы бедствия «земля–воздух» и выход к спасателям',
+      est: '4 мин записи',
+      img: IMG.rescuer,
+      mode: 'explore_rescuer',
+      captionLeft: '1 — стена ельника, 2 — дальний склон, 3 — открытый уступ, 4 — туманная низина',
+      captionRight: 'Яркий контраст + открытый участок + знаки ICAO (V / X / ↑ / N / Y)',
+      terms: [
+        ['Заметность в лесу и роль яркой одежды', 'в сумерках среди хвои и теней (в нашей сцене — со 150 м) тёмная, зелёная и камуфляжная одежда сливается с фоном. Яркая ветровка, жилет, оранжевый пакет или лента на открытом участке заметно выделяют силуэт.'],
+        ['Звуковые, световые и дымовые сигналы', 'для звука лучше свисток (слышен дальше крика и бережёт голос) или удары палкой по дереву/металлу; подают серии с паузой для ответа (в лесу — «правило трёх», 3 сигнала подряд; в горноспасательной практике — 6 сигналов в минуту и 1 минута паузы). Днём используют зеркало (солнечный зайчик) и — если огонь разрешён — густой дым (сырые ветки/хвоя); ночью — серии вспышек фонаря.'],
+        ['Международные знаки «земля–воздух» (ICAO) и площадка', 'выкладывают крупно и контрастно (ветки, камни, яркая ткань, снег) на открытой поляне/уступе — не в чаще и не в туманной низине/овраге, где хуже обзор и копится холодный сырой воздух: V — «нужна помощь», X — «нужна медицинская помощь», ↑ — «движусь в этом направлении», N — «нет», Y — «да».'],
+        ['Сквозной алгоритм до прихода спасателей (1 → 5)', '1) Остановиться по «СТОП» → 2) Позвонить 112 (при безопасном подъёме — с возвышенности), сообщить ориентиры и включить экономию заряда с сохранением связи → 3) На сухом ровном месте у ориентира сделать укрытие из 3 контуров → 4) Подготовить кипячёную воду и при отсутствии запретов ПП № 591 — костёр (минполоса ≥0,5 м) → 5) Обозначить себя ярким цветом, подавать сигналы и при звуке голосов спасателей оставаться на открытом месте (не бежать в чащу), отвечая сигналами.']
+      ]
+    }
+  ];
+
+  // 10 Grade-9 anti-guess questions (5 choice + 3 advanced hotspot + 2 order)
+  // Scale: 9-10 = "5", 8 = "4", 6-7 = "3", 0-5 = "2"
+  const QUESTIONS = [
+    // Block 1 (q1..q2)
+    {
+      id: 'q1', num: 1, block: 1, kind: 'choice',
+      img: IMG.map,
+      title: 'Задание 1 · Правило «СТОП», связь 112 и выбор тактики',
+      v: [
+        {
+          caseText: 'За час до заката подростки потеряли тропу; на телефоне 18% заряда и слабое деление чужой сети. Какая тактика полностью соответствует Блоку 1?',
+          opts: [
+            { id: 'ok', text: 'Остановиться у ориентира по «СТОП», позвонить 112, передать ориентиры, следовать указаниям диспетчера и включить экономию заряда.' },
+            { id: 'b', text: 'Остановиться у ориентира по «СТОП», позвонить 112, а сразу после звонка включить авиарежим на телефоне, чтобы сохранить 18% батареи.' },
+            { id: 'c', text: 'Сразу без остановки вернуться назад по лесу до заката, оставив вызов службы 112 на момент, когда удастся выйти на просёлочную дорогу.' },
+            { id: 'd', text: 'Извлечь SIM-карту ради поиска чужой сети для вызова 112, затем остаться у ориентира и ждать обратного звонка диспетчера на этот номер.' }
+          ],
+          explain: 'По Блоку 1 останавливаются у ориентира, звонят 112 (работает через чужую сеть), выполняют указания диспетчера и включают энергосбережение С СОХРАНЕНИЕМ связи (авиарежим и извлечение SIM лишают обратного звонка).'
+        },
+        {
+          caseText: 'Почему при потере ориентировки без прямой угрозы жизни МЧС рекомендует оставаться у приметного ориентира, а не пытаться быстро выйти наугад до темноты?',
+          opts: [
+            { id: 'ok', text: 'Без компаса велик риск уйти кругами из района поиска, потратить силы и получить травму или промокнуть в буреломе.' },
+            { id: 'b', text: 'На месте у развилки сотовая связь 112 всегда стабильнее, чем на открытой возвышенной поляне, даже при слабой сети.' },
+            { id: 'c', text: 'По правилам безопасности в лесу выход на открытую возвышенность запрещён даже для кратковременного звонка в 112.' },
+            { id: 'd', text: 'Движение вдоль лесного ручья всегда безопасно в сумерках, так как русло служит ровной и сухой дорогой прямо к людям.' }
+          ],
+          explain: 'Ходьба наугад в сумерках несёт риск блуждания по кругу, потери сил, травм в буреломе и расширения зоны поиска; остановка у ориентира сужает район поиска спасателей.'
+        }
+      ]
+    },
+    {
+      id: 'q2', num: 2, block: 1, kind: 'hotspot',
+      img: IMG.map,
+      pinsKey: 'map',
+      title: 'Задание 2 · Тактический выбор точки на карте местности',
+      v: [
+        {
+          caseText: 'Укажите на панораме участок, куда особенно опасно сбиться при поспешном движении в сумерках: там велик риск промочить обувь, получить травму и ухудшить связь.',
+          correctPin: 'bog',
+          explain: 'Это точка №2 — тёмный бурелом и болотистая низина слева вверху.'
+        },
+        {
+          caseText: 'Укажите на панораме точку, куда допустимо кратковременно подняться при безопасном маршруте без потери ориентировки, если у развилки не ловит сеть для вызова 112.',
+          correctPin: 'hill',
+          explain: 'Это точка №3 — открытая возвышенная поляна на холме справа вверху: там выше шанс поймать сигнал сотовой вышки.'
+        }
+      ]
+    },
+    // Block 2 (q3..q5)
+    {
+      id: 'q3', num: 3, block: 2, kind: 'choice',
+      img: IMG.shelter,
+      title: 'Задание 3 · Физика охлаждения при +5 °C и помощь при переохлаждении',
+      v: [
+        {
+          caseText: 'Температура +5 °C, мороза нет, но подросток промок под дождём и сидит на сыром грунте под простым навесом на ветру. Почему ему всё равно грозит переохлаждение?',
+          opts: [
+            { id: 'ok', text: 'Испарение влаги с одежды, конвекция от ветра и теплопроводность сырого грунта отводят тепло быстрее, чем тело его вырабатывает.' },
+            { id: 'b', text: 'При +5 °C переохлаждение вызывает только контакт с сырым грунтом, а боковой ветер под навесом перестаёт охлаждать влажную одежду.' },
+            { id: 'c', text: 'При плюсовой температуре гипотермия развивается лишь при полной неподвижности, а при наличии верхнего навеса она исключена.' },
+            { id: 'd', text: 'Влажная одежда под дождём охлаждает тело медленнее сухой, поэтому главной угрозой при +5 °C становится недостаток тёплого питья.' }
+          ],
+          explain: 'Гипотермия развивается, когда потеря тепла превышает его выработку: испарение влаги, конвекция (ветер) и теплопроводность (сырой грунт) резко ускоряют охлаждение даже при +5 °C.'
+        },
+        {
+          caseText: 'У продрогшего подростка сильная дрожь, бледная кожа и замедленная речь. Какая тактика первой помощи верна по пособию МЧС РФ (Блок 2)?',
+          opts: [
+            { id: 'ok', text: 'Укрыть от ветра и земли, переодеть в сухое, укутать, вызвать 112/103 и лишь при ясном сознании и глотании дать тёплое сладкое питьё.' },
+            { id: 'b', text: 'Укрыть от ветра, переодеть в сухое, сначала энергично растереть кисти сухой шерстяной тканью для притока крови и затем вызвать 112.' },
+            { id: 'c', text: 'Укрыть от ветра, переодеть в сухое, сразу напоить очень горячим чаем для быстрого согрева и только при ухудшении набрать номер 112.' },
+            { id: 'd', text: 'Укрыть от ветра, переодеть в сухое, вызвать 112/103 и для быстрого прогрева усадить пострадавшего вплотную к высокому открытому огню.' }
+          ],
+          explain: 'По МЧС РФ: защита от холода и земли → сухая одежда и постепенное укутывание → вызов 112/103 → тёплое (не горячее!) сладкое питьё строго при ясном сознании и глотании. Любое растирание, резкий жар и алкоголь запрещены.'
+        }
+      ]
+    },
+    {
+      id: 'q4', num: 4, block: 2, kind: 'order',
+      img: IMG.shelter,
+      title: 'Задание 4 · Соберите правильную последовательность (1 → 5)',
+      v: [
+        {
+          caseText: 'Соберите верный порядок обустройства временного укрытия в сыром лесу по Блоку 2 (1 → 5):',
+          steps: [
+            { id: 'u1', text: 'Выбрать сухое ровное место вдали от сухих деревьев и русел рек.' },
+            { id: 'u2', text: 'Поставить каркас и крышу-навес для защиты от дождя сверху.' },
+            { id: 'u3', text: 'Закрыть наветренную боковую сторону ветрозащитной стенкой-заслоном.' },
+            { id: 'u4', text: 'Уложить на землю толстую подстилку из лапника, сухого мха или рюкзака.' },
+            { id: 'u5', text: 'Разместиться внутри в сухой или утеплённой одежде, сохраняя тепло.' }
+          ],
+          shuffledIdx: [2, 4, 0, 3, 1],
+          explain: 'Безопасное сухое ровное место → 3 контура (крыша сверху → стенка от ветра → подстилка от грунта) → размещение в сухой одежде.'
+        },
+        {
+          caseText: 'Соберите верный порядок первой помощи при выраженном общем переохлаждении по МЧС РФ из Блока 2 (1 → 5):',
+          steps: [
+            { id: 'c1', text: 'Прекратить воздействие холода и ветра, переместив пострадавшего в укрытие.' },
+            { id: 'c2', text: 'Изолировать пострадавшего от холодной земли и заменить мокрую одежду на сухую.' },
+            { id: 'c3', text: 'Укутать пострадавшего для постепенного согревания (сухое тепло).' },
+            { id: 'c4', text: 'Вызвать скорую медицинскую помощь по номеру 112 или 103.' },
+            { id: 'c5', text: 'При ясном сознании и глотании дать тёплое сладкое питьё и следить за дыханием.' }
+          ],
+          shuffledIdx: [3, 1, 4, 0, 2],
+          explain: 'Укрыть от холода/ветра → изолировать от земли и переодеть в сухое → постепенное укутывание → вызов 112/103 → тёплое сладкое питьё только при ясном сознании и безопасном глотании.'
+        }
+      ]
+    },
+    {
+      id: 'q5', num: 5, block: 2, kind: 'choice',
+      img: IMG.shelter,
+      title: 'Задание 5 · Выбор площадки под укрытие и запреты при переохлаждении',
+      v: [
+        {
+          caseText: 'Перед дождём группа выбирает место и конструкцию временного укрытия. Какой вариант соответствует всем требованиям Блоков 1–2?',
+          opts: [
+            { id: 'ok', text: 'Сухой ровный участок вдали от сухих/одиноких деревьев и русел, с навесом, ветрозащитной стенкой и подстилкой.' },
+            { id: 'b', text: 'Сухой ровный участок под кроной старой одинокой сосны с навесом, ветрозащитной стенкой и подстилкой из лапника.' },
+            { id: 'c', text: 'Сухой участок у самого русла горного ручья с навесом, боковой стенкой и подстилкой, чтобы не ходить далеко за водой.' },
+            { id: 'd', text: 'Сухой ровный участок вдали от русел и сухих деревьев, но только с высоким верхним навесом без бокового заслона.' }
+          ],
+          explain: 'Одинокие/сухие деревья опасны падением при ветре и молнией в грозу, русло ручья — сыростью и внезапным подъёмом воды, а без бокового заслона ветер сдувает согретый воздух.'
+        },
+        {
+          caseText: 'Почему при общем переохлаждении по рекомендациям МЧС РФ запрещено любое растирание кожи и употребление алкоголя?',
+          opts: [
+            { id: 'ok', text: 'Растирание травмирует охлаждённые ткани и сосуды, а алкоголь расширяет поверхностные сосуды и ускоряет потерю тепла внутри.' },
+            { id: 'b', text: 'Растирание запрещено только снегом, тогда как сухой шерстяной варежкой кисти можно растирать; алкоголь ускоряет потерю тепла.' },
+            { id: 'c', text: 'Растирание безопасно при плюсовой температуре воздуха, но алкоголь препятствует усвоению тёплого сладкого питья при согреве.' },
+            { id: 'd', text: 'Оба запрета действуют только при потере сознания, а на стадии сильной дрожи допустимы для быстрого восстановления кровотока.' }
+          ],
+          explain: 'Любое растирание (снегом, спиртом или тканью) травмирует охлаждённые ткани и сосуды, а алкоголь расширяет поверхностные сосуды: создаётся ложное тепло при ускоренном охлаждении внутренних органов.'
+        }
+      ]
+    },
+    // Block 3 (q6..q7)
+    {
+      id: 'q6', num: 6, block: 3, kind: 'hotspot',
+      img: IMG.water,
+      pinsKey: 'camp',
+      title: 'Задание 6 · Проверка пожарной и водной безопасности на привале',
+      v: [
+        {
+          caseText: 'Укажите на иллюстрации привала участок, где разведение открытого огня прямо запрещено п. 8 ПП РФ № 591 как место под кронами деревьев рядом с сухой травой и валежником.',
+          correctPin: 'branches',
+          explain: 'Это точка №4 — сухие ветви под кроной ели над валежником и подсохшей травой (прямой запрет п. 8 ПП РФ № 591).'
+        },
+        {
+          caseText: 'Укажите на иллюстрации привала водный участок, который по Блоку 3 нежелательно использовать как источник питьевой воды из-за высокого риска биологического загрязнения.',
+          correctPin: 'stagnant',
+          explain: 'Это точка №1 — стоячая заводь с ряской; предпочтительнее проточный ручей (точка №2), но любую природную воду перед питьём процеживают и кипятят.'
+        }
+      ]
+    },
+    {
+      id: 'q7', num: 7, block: 3, kind: 'choice',
+      img: IMG.water,
+      title: 'Задание 7 · Пожарные правила (ПП РФ № 591), вода и тепловой удар',
+      v: [
+        {
+          caseText: 'В разрешённой зоне леса (без особого режима и запретных участков п. 8 ПП РФ № 591) группе нужно вскипятить воду из ручья. Какие требования верны по Блоку 3?',
+          opts: [
+            { id: 'ok', text: 'Очистить минполосу до минерального слоя ≥0,5 м, запасти воду/грунт, процедить и кипятить воду 5–10 мин, костёр потушить до конца тления.' },
+            { id: 'b', text: 'Очистить минполосу шириной 0,2 м до минерального слоя, запасти воду/грунт, кипятить воду 5–10 мин и потушить костёр до конца тления.' },
+            { id: 'c', text: 'Очистить минполосу до минерального слоя ≥0,5 м, процедить прозрачную воду из ручья и пить без кипячения, а костёр засыпать землёй после углей.' },
+            { id: 'd', text: 'Очистить минполосу до минерального слоя ≥0,5 м, запасти воду/грунт и прокипятить воду 5–10 мин, чтобы полностью убрать химическое загрязнение.' }
+          ],
+          explain: 'По п. 8 ПП РФ № 591 минполоса ≥0,5 м до минерального слоя, запрет под кронами и в местах с подсохшей травой, тушение до полного прекращения тления; кипячение 5–10 мин обеззараживает от микробов (но не от химии).'
+        },
+        {
+          caseText: 'Летом на жаре у участника похода сильная головная боль, головокружение, тошнота и бледная влажная кожа (подозрение на тепловой удар). Какой порядок действий верен по Блоку 3?',
+          opts: [
+            { id: 'ok', text: 'Срочно вызвать 112/103, перенести в тень, расстегнуть одежду, проверить сознание/дыхание, начать охлаждение; поить — только в сознании при глотании.' },
+            { id: 'b', text: 'Перенести в тень, расстегнуть одежду, положить влажные компрессы и сразу напоить водой, а вызов 112/103 отложить до возможной потери сознания.' },
+            { id: 'c', text: 'Срочно вызвать 112/103, перенести в тень, уложить с приподнятыми ногами независимо от наличия сознания и дать выпить воду небольшими глотками.' },
+            { id: 'd', text: 'Перенести в тень, расстегнуть одежду, оценить цвет кожи и, если кожа бледная, а не красная, считать это переутомлением без вызова скорой 112.' }
+          ],
+          explain: 'При подозрении на тепловой удар вызывают 112/103 сразу (бледная влажная кожа тоже бывает при тепловом ударе!). Охлаждение начинают сразу; без сознания, если есть дыхание — устойчивое боковое положение (нет нормального дыхания — СЛР); питьё — строго при ясном сознании и безопасном глотании.'
+        }
+      ]
+    },
+    // Block 4 (q8..q10)
+    {
+      id: 'q8', num: 8, block: 4, kind: 'hotspot',
+      img: IMG.rescuer,
+      pinsKey: 'rescuer',
+      title: 'Задание 8 · Обзор склона глазами поисковой группы',
+      v: [
+        {
+          caseText: 'Укажите точку на панораме, которая по Блоку 4 наиболее подходит для подачи визуального сигнала ярким контрастом и выкладки знака «земля–воздух» (V или X).',
+          correctPin: 'clearing',
+          explain: 'Это точка №3 — более открытый уступ на линии обзора спасателей (в стене ельника №1 и туманной низине №4 видимость резко хуже).'
+        },
+        {
+          caseText: 'Укажите участок рельефа на панораме, спуск в который ухудшит обзор для поисковой группы и усилит охлаждение из-за накопления холодного сырого воздуха.',
+          correctPin: 'hollow',
+          explain: 'Это точка №4 — туманная лесная низина в центре слева: ниже линии обзора и с накоплением холодного сырого воздуха.'
+        }
+      ]
+    },
+    {
+      id: 'q9', num: 9, block: 4, kind: 'order',
+      img: IMG.rescuer,
+      title: 'Задание 9 · Соберите сквозной алгоритм безопасности (1 → 5)',
+      v: [
+        {
+          caseText: 'Соберите полный сквозной алгоритм действий при потере ориентировки в лесу до прихода поисковой группы (1 → 5):',
+          steps: [
+            { id: 'w1', text: 'Остановиться по правилу «СТОП», успокоиться и оценить обстановку до темноты.' },
+            { id: 'w2', text: 'Позвонить 112 (при безопасном подъёме — с возвышенности), сообщить ориентиры и включить экономию заряда.' },
+            { id: 'w3', text: 'Выбрать сухое ровное место у ориентира и обустроить укрытие из 3 контуров.' },
+            { id: 'w4', text: 'Подготовить кипячёную воду и при отсутствии запретов ПП № 591 — безопасный костёр (минполоса ≥0,5 м).' },
+            { id: 'w5', text: 'Обозначить себя ярким цветом, подавать регулярные сигналы и при звуке голосов оставаться на месте, отвечая.' }
+          ],
+          shuffledIdx: [4, 1, 3, 0, 2],
+          explain: 'СТОП → связь 112 с экономией заряда → сухое место и укрытие 3 контуров → кипячёная вода и безопасный костёр по ПП № 591 → яркий контраст, сигналы и ожидание на месте.'
+        },
+        {
+          img: IMG.water,
+          caseText: 'Соберите верный порядок безопасного разведения и ликвидации костра в разрешённом месте по ПП РФ от 23.05.2026 № 591 (1 → 5):',
+          steps: [
+            { id: 'f1', text: 'Проверить отсутствие особого режима и всех запретных зон п. 8 (молодняк, гарь, повреждённый лес, торфяник, неочищенная лесосека, сухая трава, любые кроны).' },
+            { id: 'f2', text: 'Расчистить площадку и отделить её минполосой, очищенной до минерального слоя почвы шириной не менее 0,5 м.' },
+            { id: 'f3', text: 'Заранее подготовить рядом запас воды или грунта для контроля и тушения огня.' },
+            { id: 'f4', text: 'Сложить нужный тип костра («Шалаш» / «Колодец» / «Нодья») и не оставлять огонь без присмотра.' },
+            { id: 'f5', text: 'После использования засыпать кострище землёй или залить водой до полного прекращения тления.' }
+          ],
+          shuffledIdx: [1, 4, 2, 0, 3],
+          explain: 'Проверка всех запретов п. 8 ПП № 591 → минполоса до минерального слоя ≥0,5 м → заранее запас воды/грунта → костёр под присмотром → тушение до полного прекращения тления.'
+        }
+      ]
+    },
+    {
+      id: 'q10', num: 10, block: 4, kind: 'choice',
+      img: IMG.rescuer,
+      title: 'Задание 10 · Международные знаки «земля–воздух» и сигналы спасателям',
+      v: [
+        {
+          caseText: 'В группе есть пострадавший с травмой ноги, которому требуется врач; над открытой поляной идёт поисковый борт. Как правильно подать визуальный и звуковой сигналы по Блоку 4?',
+          opts: [
+            { id: 'ok', text: 'Выложить контрастный знак «X» (нужна медицинская помощь), а звуковой сигнал подавать свистком сериями с паузой для ответа.' },
+            { id: 'b', text: 'Выложить контрастный знак «V» (нужна медицинская помощь), а звуковой сигнал подавать свистком сериями с паузой для ответа.' },
+            { id: 'c', text: 'Выложить знак «X» на открытой поляне и подавать непрерывный сигнал свистком без пауз, пока не появятся спасатели.' },
+            { id: 'd', text: 'Выложить контрастный знак «X» на открытой поляне, а днём обязательно разжечь дымовой костёр даже при особом противопожарном режиме.' }
+          ],
+          explain: 'По таблице ICAO: X — «нужна медицинская помощь» (V — просто «нужна помощь», Y — «да»). Свисток подают сериями с паузой для прослушивания ответа; дымовой костёр допустим только если открытый огонь разрешён.'
+        },
+        {
+          caseText: 'В сумерках потерявшийся подросток на открытом уступе услышал голоса и увидел огни фонарей поисковой группы вдалеке. Какое действие верно по Блоку 4?',
+          opts: [
+            { id: 'ok', text: 'Остаться на открытом участке, надеть яркий элемент одежды и подавать регулярные ответные сигналы свистком и вспышками фонаря.' },
+            { id: 'b', text: 'Пойти напрямик сквозь сумеречный лес навстречу огням фонарей с включённым фонариком, чтобы сократить дистанцию до спасателей.' },
+            { id: 'c', text: 'Спуститься в ближайшую туманную низину ближе к голосам и подавать оттуда регулярные ответные сигналы свистком с паузами.' },
+            { id: 'd', text: 'Остаться на открытом месте и подавать непрерывные крики голосом без пауз, чтобы поисковая группа точно не потеряла направление.' }
+          ],
+          explain: 'Нельзя уходить с открытого места в чащу или низину: оставайтесь на открытом участке, обозначьте себя ярким контрастом и подавайте регулярные серии сигналов свистком/фонарём с паузами для ответа.'
+        }
+      ]
+    }
+  ];
+
+  // 16 Screens: Start + 4 Chapters (Scene+Notebook + 2-3 Qs) + Finale
+  const SCREENS = [
+    { type: 'start' },
+    { type: 'chapter', blockIndex: 0 },
+    { type: 'question', qIndex: 0 },
+    { type: 'question', qIndex: 1 },
+    { type: 'chapter', blockIndex: 1 },
+    { type: 'question', qIndex: 2 },
+    { type: 'question', qIndex: 3 },
+    { type: 'question', qIndex: 4 },
+    { type: 'chapter', blockIndex: 2 },
+    { type: 'question', qIndex: 5 },
+    { type: 'question', qIndex: 6 },
+    { type: 'chapter', blockIndex: 3 },
+    { type: 'question', qIndex: 7 },
+    { type: 'question', qIndex: 8 },
+    { type: 'question', qIndex: 9 },
+    { type: 'summary' }
+  ];
+
+  const saved = loadSession();
+  const state = {
+    variant: saved ? saved.variant : initialVariant(),
+    screen: saved ? Math.min(saved.screen || 0, SCREENS.length - 1) : 0,
+    studentName: saved ? (saved.studentName || '') : '',
+    studentClass: saved ? (saved.studentClass || '9А') : '9А',
+    started: saved ? !!saved.started : false,
+    startedAt: saved ? saved.startedAt : null,
+    finishedAt: saved ? saved.finishedAt : null,
+    notesChecked: saved ? (saved.notesChecked || {}) : {},
+    answers: saved ? (saved.answers || {}) : {},
+    locked: saved ? (saved.locked || {}) : {},
+    optOrders: saved ? (saved.optOrders || {}) : {},
+    draft: {},
+    orderDraft: [],
+    // Interactive v3.0 coded scene states
+    ch1Choice: 'none', // 'none' | 'run' | 'stop'
+    shelter: { roof: true, wind: false, ground: false, reelStep: 0 },
+    ch2Help: 'none',   // 'none' | 'snow' | 'alcohol' | 'gradual'
+    camp: { mode: 'water', fireType: 'shalash', heatCase: false }, // mode: 'water'|'fire'|'safety'
+    pov: { mode: 'tourist', jacket: false, smoke: false, sign: false, voices: 'none' }
+  };
+
+  function getOrderedOpts(q) {
+    const vIdx = state.variant === 1 ? 1 : 0;
+    const base = q.v[vIdx].opts;
+    const key = `${vIdx}_${q.id}`;
+    if (!state.optOrders[key] || state.optOrders[key].length !== base.length) {
+      const idxs = base.map((_, i) => i);
+      for (let i = idxs.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [idxs[i], idxs[j]] = [idxs[j], idxs[i]];
+      }
+      state.optOrders[key] = idxs;
+      if (state.started) saveSession();
+    }
+    return state.optOrders[key].map(i => base[i]);
+  }
+
+  function isQCorrect(q) {
+    const vData = q.v[state.variant === 1 ? 1 : 0];
+    const ans = state.answers[q.id];
+    if (q.kind === 'choice') return ans === 'ok';
+    if (q.kind === 'hotspot') return ans === vData.correctPin;
+    if (q.kind === 'order') return Array.isArray(ans) && ans.join(',') === vData.steps.map(s => s.id).join(',');
+    return false;
+  }
+
+  function computeScore() {
+    const list = QUESTIONS.map(q => isQCorrect(q));
+    return { list, total: list.filter(Boolean).length };
+  }
+
+  // Grade scale for 10 questions (approved mathematically: 9-10=5, 8=4, 6-7=3, 0-5=2)
+  function gradeMeta(score) {
+    if (score >= 9) return { label: '«5»', cls: 'grade-5' };
+    if (score === 8) return { label: '«4»', cls: 'grade-4' };
+    if (score >= 6) return { label: '«3»', cls: 'grade-3' };
+    return { label: '«2»', cls: 'grade-2' };
+  }
+
+  // --- Coded Interactive Scene Renderers (pure CSS + SVG, 0 video, 0 timers) ---
+  function renderChapter1Scene() {
+    const c = state.ch1Choice;
+    const svg = `<svg class="stage-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g class="svg-layer ${c==='run'?'':'off'}">
+        <path class="route-line" d="M 450 535 Q 340 440 270 360 Q 170 290 250 230 Q 330 270 220 310" fill="none" stroke="#f08875" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="220" cy="310" r="14" fill="#f08875"/>
+        <rect x="65" y="135" width="420" height="46" rx="10" fill="rgba(59,32,29,.92)" stroke="#f08875" stroke-width="2.5"/>
+        <text x="275" y="165" text-anchor="middle" fill="#ffe1db" font-size="20" font-weight="800" font-family="system-ui,sans-serif">ПЕТЛЯ В БУРЕЛОМ И БОЛОТО!</text>
+      </g>
+      <g class="svg-layer ${c==='stop'?'':'off'}">
+        <circle class="beacon-ring" cx="445" cy="530" r="16" fill="none" stroke="#5ed1a2"/>
+        <circle cx="445" cy="530" r="12" fill="#5ed1a2" stroke="#e9fff5" stroke-width="3"/>
+        <path class="route-line" d="M 455 520 Q 670 370 960 195" fill="none" stroke="#ffd68a" stroke-width="4.5" stroke-linecap="round" opacity=".85"/>
+        <circle class="beacon-ring" cx="970" cy="188" r="14" fill="none" stroke="#ffd68a"/>
+        <rect x="520" y="95" width="430" height="44" rx="10" fill="rgba(18,43,33,.92)" stroke="#5ed1a2" stroke-width="2"/>
+        <text x="735" y="124" text-anchor="middle" fill="#d8ffef" font-size="19" font-weight="800" font-family="system-ui,sans-serif">ХОЛМ: СВЯЗЬ 112 · ОРИЕНТИР ЗАФИКСИРОВАН</text>
+      </g>
+    </svg>`;
+
+    const status = c === 'run'
+      ? { cls: 'danger', t: 'Сценарий ошибки: потеря сил и уход из зоны поиска', d: 'В сумерках без компаса группа начала кружить, промочила обувь в болотистой низине и потеряла сотовую связь.' }
+      : (c === 'stop'
+        ? { cls: 'safe', t: 'Правильный сценарий: правило «СТОП» + звонок 112', d: 'Вы остановились у приметного ориентира, кратковременно поймали сигнал 112 с открытого холма, передали координаты и включили экономию батареи.' }
+        : { cls: 'partial', t: 'Выбор сценария прямо на карте леса', d: 'Нажмите на одну из двух кнопок прямо на кадре (или ниже), чтобы увидеть, к чему приводит решение.' });
+
+    return `<section class="stage-card">
+      <div class="stage-head">
+        <div>
+          <span class="pill pine">17:40 · Глава 1 · Интерактивный выбор сценария</span>
+          <h2 style="margin-top:5px">Мы здесь уже были. Куда идти?</h2>
+        </div>
+        <span class="pill">18% заряда · 1 ч до темноты</span>
+      </div>
+      <div class="stage-frame">
+        <img class="scene-img" src="${IMG.map}" alt="Панорама уральского леса сверху с развилкой, болотом, холмом и ручьём">
+        ${svg}
+        <button type="button" class="scene-chip danger-chip ${c==='run'?'active':''}" style="left:27%;top:46%" data-ch1="run">🏃 Идти наугад</button>
+        <button type="button" class="scene-chip ok-chip ${c==='stop'?'active':''}" style="left:45%;top:74%" data-ch1="stop">🛑 СТОП + 112</button>
+      </div>
+      <div class="status-bar ${status.cls}">
+        <span class="status-dot"></span>
+        <div class="status-text"><b>${status.t}</b>${status.d}</div>
+      </div>
+      <div class="controls-pad">
+        <div class="toggle-grid two">
+          <button type="button" class="tog-btn ${c==='run'?'bad-on':''}" data-ch1="run">
+            <span>Сценарий А · Ускориться в чащу</span>
+            <span class="tog-state">${c==='run'?'ВЫБРАНО · РИСК ПОТЕРЯТЬСЯ':'Нажмите, чтобы проверить'}</span>
+          </button>
+          <button type="button" class="tog-btn ${c==='stop'?'on':''}" data-ch1="stop">
+            <span>Сценарий Б · Правило «СТОП» + 112</span>
+            <span class="tog-state">${c==='stop'?'ВЫБРАНО · ВЕРНАЯ ТАКТИКА':'Нажмите, чтобы проверить'}</span>
+          </button>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  function renderChapter2Scene() {
+    const { roof, wind, ground, reelStep } = state.shelter;
+    const h = state.ch2Help;
+    const svg = `<svg class="stage-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g class="svg-layer">
+        ${[120,250,380,520,680,840,980,1140].map((x,i)=>`<line class="rain-drop ${i%3===1?'d2':i%3===2?'d3':''}" x1="${x}" y1="18" x2="${x-22}" y2="90" stroke="#8fd3ff" stroke-width="2.5" stroke-linecap="round"/>`).join('')}
+        ${roof
+          ? `<path d="M 595 196 L 1040 348" stroke="#5ed1a2" stroke-width="6" stroke-linecap="round" opacity=".82"/>
+             <text x="820" y="232" fill="#d8ffef" font-size="20" font-weight="800" font-family="system-ui,sans-serif">ДОЖДЬ ОТСЕЧЁН СВЕРХУ</text>`
+          : `<g opacity=".88">
+               ${[705,775,845,905].map((x,i)=>`<line class="rain-drop ${i%2?'d2':''}" x1="${x}" y1="275" x2="${x-16}" y2="450" stroke="#6cc6f5" stroke-width="4" stroke-linecap="round"/>`).join('')}
+               <rect x="650" y="205" width="320" height="40" rx="9" fill="rgba(59,32,29,.9)" stroke="#f08875" stroke-width="2"/>
+               <text x="810" y="232" text-anchor="middle" fill="#ffe1db" font-size="19" font-weight="800" font-family="system-ui,sans-serif">ПРЯМОЙ ДОЖДЬ НА ТЕЛО</text>
+             </g>`}
+      </g>
+      <g class="svg-layer ${wind?'off':''}">
+        <path class="wind-flow" d="M 24 372 Q 300 356 580 410 T 900 462" fill="none" stroke="#6cc6f5" stroke-width="5.5" stroke-linecap="round"/>
+        <path class="wind-flow w2" d="M 10 442 Q 320 428 610 472 T 915 516" fill="none" stroke="#8cd6ff" stroke-width="6.2" stroke-linecap="round"/>
+        <path class="wind-flow w3" d="M 35 518 Q 330 505 590 540 T 880 568" fill="none" stroke="#4daee6" stroke-width="5" stroke-linecap="round"/>
+        <rect x="65" y="295" width="345" height="42" rx="9" fill="rgba(16,37,54,.9)" stroke="#6cc6f5" stroke-width="2"/>
+        <text x="237" y="323" text-anchor="middle" fill="#d4f0ff" font-size="19.5" font-weight="800" font-family="system-ui,sans-serif">ВЕТЕР ПРОДУВАЕТ СБОКУ</text>
+      </g>
+      <g class="svg-layer ${wind?'':'off'}">
+        <rect x="622" y="234" width="26" height="376" rx="7" fill="rgba(46,125,93,.74)" stroke="#5ed1a2" stroke-width="3.5"/>
+        <path class="wind-flow" d="M 24 410 Q 360 400 552 332 Q 620 208 752 132" fill="none" stroke="#7dd1ff" stroke-width="4.5" stroke-linecap="round" opacity=".78"/>
+        <path class="wind-flow w2" d="M 16 485 Q 350 475 542 380 Q 610 256 725 170" fill="none" stroke="#7dd1ff" stroke-width="4" stroke-linecap="round" opacity=".62"/>
+        <rect x="65" y="295" width="345" height="42" rx="9" fill="rgba(18,43,33,.9)" stroke="#5ed1a2" stroke-width="2"/>
+        <text x="237" y="323" text-anchor="middle" fill="#d8ffef" font-size="19.5" font-weight="800" font-family="system-ui,sans-serif">СТЕНКА ОТСЕКАЕТ ВЕТЕР</text>
+      </g>
+      <g class="svg-layer ${ground?'off':''}">
+        <ellipse class="cold-wave" cx="858" cy="614" rx="158" ry="24" fill="rgba(240,136,117,.45)" stroke="#f08875" stroke-width="3"/>
+        <path class="cold-wave" d="M 790 614 L 790 672 M 858 618 L 858 678 M 926 614 L 926 672" stroke="#f08875" stroke-width="5" stroke-linecap="round"/>
+        <rect x="175" y="640" width="430" height="42" rx="9" fill="rgba(59,32,29,.92)" stroke="#f08875" stroke-width="2"/>
+        <text x="390" y="668" text-anchor="middle" fill="#ffe1db" font-size="19.5" font-weight="800" font-family="system-ui,sans-serif">СЫРАЯ ЗЕМЛЯ ТЯНЕТ ТЕПЛО СНИЗУ</text>
+      </g>
+      <g class="svg-layer ${ground?'':'off'}">
+        <rect x="710" y="592" width="286" height="32" rx="13" fill="rgba(229,154,40,.54)" stroke="#ffd68a" stroke-width="3.5"/>
+        <ellipse class="warm-aura" cx="868" cy="486" rx="128" ry="112" fill="rgba(229,154,40,.16)" stroke="#e59a28" stroke-width="2.5" stroke-dasharray="10 8"/>
+        <rect x="175" y="640" width="430" height="42" rx="9" fill="rgba(18,43,33,.92)" stroke="#5ed1a2" stroke-width="2"/>
+        <text x="390" y="668" text-anchor="middle" fill="#d8ffef" font-size="19.5" font-weight="800" font-family="system-ui,sans-serif">ЛАПНИК ИЗОЛИРУЕТ ОТ ХОЛОДА ЗЕМЛИ</text>
+      </g>
+    </svg>`;
+
+    const cnt = (roof?1:0)+(wind?1:0)+(ground?1:0);
+    const st = cnt===3
+      ? { cls:'safe', t:'Все 3 контура закрыты — потеря тепла резко снижена', d:'Дождь отсечён сверху, боковая стенка убрала ветер (конвекцию), а толстая подстилка изолировала тело от холодного грунта.' }
+      : (cnt===2
+        ? { cls:'partial', t:'Частичная защита — остаётся открытый канал потерь', d:'Включите все три контура (сверху, сбоку и снизу), чтобы увидеть разницу.' }
+        : { cls:'danger', t:'Опасно: озноб и быстрая потеря тепла даже при +5 °C', d:'Одной крыши сверху мало: ветер сбоку и голая сырая земля снизу быстро охлаждают тело.' });
+
+    const helpText = h === 'snow'
+      ? `<div class="scenario-res bad"><strong>Ошибка (МЧС запрещает!):</strong> любое растирание кожи (снегом, спиртом или тканью) травмирует охлаждённые ткани и сосуды.</div>`
+      : (h === 'alcohol'
+        ? `<div class="scenario-res bad"><strong>Ошибка (МЧС запрещает!):</strong> алкоголь расширяет поверхностные сосуды — возникает ложное тепло, но внутренние органы охлаждаются быстрее. Резкий жар у огня опасен перепадом давления.</div>`
+        : (h === 'gradual'
+          ? `<div class="scenario-res ok"><strong>Верный сценарий (МЧС РФ):</strong> укрыть от ветра и земли, переодеть в сухое, укутать, вызвать 112/103 и только при ясном сознании и безопасном глотании дать тёплое (не горячее) сладкое питьё.</div>`
+          : ''));
+
+    return `<section class="stage-card">
+      <div class="stage-head">
+        <div>
+          <span class="pill pine">18:15 · Глава 2 · Кодовый ролик теплопотерь</span>
+          <h2 style="margin-top:5px">Крыша есть. Почему всё равно холодно?</h2>
+        </div>
+        <span class="pill cold">+5 °C · дождь и ветер</span>
+      </div>
+      <div class="stage-frame">
+        <img class="scene-img" src="${IMG.shelter}" alt="Разрез лесного укрытия в сумерках">
+        ${svg}
+      </div>
+      <div class="status-bar ${st.cls}">
+        <span class="status-dot"></span>
+        <div class="status-text"><b>${st.t}</b>${st.d}</div>
+      </div>
+      <div class="controls-pad">
+        <div class="toggle-grid">
+          <button type="button" class="tog-btn ${roof?'on':''}" data-stog="roof">
+            <span>1. Крыша от дождя</span>
+            <span class="tog-state">${roof?'ВКЛ · сверху сухо':'ВЫКЛ · мочит одежда'}</span>
+          </button>
+          <button type="button" class="tog-btn ${wind?'on':''}" data-stog="wind">
+            <span>2. Стенка от ветра</span>
+            <span class="tog-state">${wind?'ВКЛ · ветер отсечён':'ВЫКЛ · продувает сбоку'}</span>
+          </button>
+          <button type="button" class="tog-btn ${ground?'on':''}" data-stog="ground">
+            <span>3. Подстилка (лапник)</span>
+            <span class="tog-state">${ground?'ВКЛ · тепло изолировано':'ВЫКЛ · холод из земли'}</span>
+          </button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <span style="font-size:12.8px;color:var(--muted)">Кликайте тумблеры или смотрите пошаговый разбор:</span>
+          <button type="button" class="btn ghost" id="reelBtn" style="min-height:40px;padding:6px 12px;font-size:13.2px">▶ По шагам (${reelStep}/3)</button>
+        </div>
+        <div class="scenario-box">
+          <span class="scenario-title">Мини-выбор сценария · Друг продрог и сильно дрожит. Что делаем?</span>
+          <div class="toggle-grid">
+            <button type="button" class="tog-btn ${h==='snow'?'bad-on':''}" data-ch2h="snow"><span>Растереть снегом</span><span class="tog-state">Проверить эффект</span></button>
+            <button type="button" class="tog-btn ${h==='alcohol'?'bad-on':''}" data-ch2h="alcohol"><span>Алкоголь / резко у огня</span><span class="tog-state">Проверить эффект</span></button>
+            <button type="button" class="tog-btn ${h==='gradual'?'on':''}" data-ch2h="gradual"><span>Сухое + укутать + чай</span><span class="tog-state">Проверить эффект</span></button>
+          </div>
+          ${helpText}
+        </div>
+      </div>
+    </section>`;
+  }
+
+  function renderChapter3Scene() {
+    const { mode, fireType, heatCase } = state.camp;
+    const flameSvg = fireType === 'shalash'
+      ? `<g class="flame-anim">
+           <path d="M 730 552 Q 768 380 808 552 Z" fill="rgba(229,154,40,.85)"/>
+           <path d="M 748 552 Q 768 430 788 552 Z" fill="#ffe18c"/>
+         </g>
+         <rect x="590" y="348" width="360" height="42" rx="9" fill="rgba(37,29,18,.92)" stroke="#e59a28" stroke-width="2"/>
+         <text x="770" y="376" text-anchor="middle" fill="#ffd894" font-size="19" font-weight="800" font-family="system-ui,sans-serif">«ШАЛАШ»: БЫСТРОЕ ПЛАМЯ И КИПЯЧЕНИЕ</text>`
+      : (fireType === 'kolodec'
+        ? `<g class="flame-anim">
+             <rect x="720" y="518" width="96" height="36" rx="8" fill="rgba(240,104,48,.85)"/>
+             <path d="M 728 520 Q 768 440 808 520 Z" fill="rgba(255,196,80,.9)"/>
+           </g>
+           <rect x="580" y="395" width="380" height="42" rx="9" fill="rgba(37,29,18,.92)" stroke="#e59a28" stroke-width="2"/>
+           <text x="770" y="423" text-anchor="middle" fill="#ffd894" font-size="19" font-weight="800" font-family="system-ui,sans-serif">«КОЛОДЕЦ»: ЖАРКИЕ УГЛИ ДЛЯ ГОТОВКИ</text>`
+        : `<g class="flame-anim">
+             <rect x="698" y="528" width="144" height="24" rx="10" fill="rgba(229,110,40,.9)" stroke="#ffd68a" stroke-width="2.5"/>
+             <path d="M 712 528 Q 770 468 828 528 Z" fill="rgba(255,180,66,.72)"/>
+           </g>
+           <rect x="570" y="405" width="400" height="42" rx="9" fill="rgba(37,29,18,.92)" stroke="#e59a28" stroke-width="2"/>
+           <text x="770" y="433" text-anchor="middle" fill="#ffd894" font-size="19" font-weight="800" font-family="system-ui,sans-serif">«НОДЬЯ»: РОВНОЕ ТЕПЛО НА ВСЮ НОЧЬ</text>`);
+
+    const svg = `<svg class="stage-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g class="svg-layer ${mode==='water'?'':'off'}">
+        <circle cx="305" cy="540" r="88" fill="rgba(16,37,54,.48)" stroke="#6cc6f5" stroke-width="4"/>
+        <circle class="beacon-ring" cx="305" cy="540" r="24" fill="none" stroke="#6cc6f5"/>
+        <rect x="46" y="415" width="420" height="44" rx="9" fill="rgba(16,37,54,.92)" stroke="#6cc6f5" stroke-width="2"/>
+        <text x="256" y="444" text-anchor="middle" fill="#d4f0ff" font-size="18.5" font-weight="800" font-family="system-ui,sans-serif">УСЛОВНАЯ ЛИНЗА: КИПЯТИТЬ 5–10 МИН!</text>
+        <ellipse cx="410" cy="345" rx="105" ry="38" fill="rgba(240,136,117,.28)" stroke="#f08875" stroke-width="3" stroke-dasharray="8 6"/>
+        <rect x="260" y="258" width="315" height="38" rx="8" fill="rgba(59,32,29,.92)" stroke="#f08875" stroke-width="2"/>
+        <text x="417" y="283" text-anchor="middle" fill="#ffe1db" font-size="17.5" font-weight="800" font-family="system-ui,sans-serif">СТОЯЧАЯ ЗАВОДЬ — ВЫСОКИЙ РИСК</text>
+      </g>
+      <g class="svg-layer ${mode==='fire'?'':'off'}">
+        ${flameSvg}
+      </g>
+      <g class="svg-layer ${mode==='safety'?'':'off'}">
+        <ellipse cx="768" cy="546" rx="146" ry="56" fill="none" stroke="#5ed1a2" stroke-width="5" stroke-dasharray="12 8"/>
+        <rect x="570" y="618" width="395" height="42" rx="9" fill="rgba(18,43,33,.92)" stroke="#5ed1a2" stroke-width="2"/>
+        <text x="767" y="646" text-anchor="middle" fill="#d8ffef" font-size="19" font-weight="800" font-family="system-ui,sans-serif">МИНПОЛОСА ≥ 0,5 М (ПП РФ № 591)</text>
+        <ellipse cx="1050" cy="255" rx="145" ry="86" fill="rgba(240,136,117,.26)" stroke="#f08875" stroke-width="4" stroke-dasharray="10 6"/>
+        <rect x="835" y="122" width="405" height="42" rx="9" fill="rgba(59,32,29,.92)" stroke="#f08875" stroke-width="2"/>
+        <text x="1037" y="150" text-anchor="middle" fill="#ffe1db" font-size="18.5" font-weight="800" font-family="system-ui,sans-serif">ПОД КРОНАМИ ОГОНЬ ЗАПРЕЩЁН!</text>
+      </g>
+    </svg>`;
+
+    const st = mode==='water'
+      ? { cls:'partial', t:'Условная линза воды: прозрачная ≠ безопасная', d:'Проточный ручей предпочтительнее стоячей заводи, но воду процеживают и кипятят 5–10 минут (уничтожает микробы, но не химию; снег не есть — растапливать!).' }
+      : (mode==='fire'
+        ? { cls:'safe', t:'Выбор типа костра под задачу', d:'«Шалаш» — быстрое пламя и кипячение; «Колодец» — жаркие угли для готовки; «Нодья» — долгое ровное тепло при ночёвке.' }
+        : { cls:'danger', t:'Пожарная безопасность в лесах (ПП РФ № 591, п. 8)', d:'Запрет огня в молодняках, на гарях, повреждённом лесу, торфяниках, неочищенных лесосеках, сухой траве, под кронами любых деревьев и при особом режиме; минполоса ≥0,5 м до минерального слоя.' });
+
+    return `<section class="stage-card">
+      <div class="stage-head">
+        <div>
+          <span class="pill pine">18:45 · Глава 3 · Интерактивный привал</span>
+          <h2 style="margin-top:5px">Вода, костры и летний перегрев</h2>
+        </div>
+        <span class="pill">Кликайте по объектам на сцене</span>
+      </div>
+      <div class="stage-frame">
+        <img class="scene-img" src="${IMG.water}" alt="Привал у лесного ручья с каменным кострищем и нависшими сухими ветками">
+        ${svg}
+        <button type="button" class="scene-chip ${mode==='water'?'active':''}" style="left:24%;top:74%" data-cmode="water">🔬 Ручей (линза)</button>
+        <button type="button" class="scene-chip ${mode==='fire'?'active':''}" style="left:60%;top:76%" data-cmode="fire">🔥 Зажечь костёр</button>
+        <button type="button" class="scene-chip danger-chip ${mode==='safety'?'active':''}" style="left:82%;top:35%" data-cmode="safety">⚠ Проверка ПП 591</button>
+      </div>
+      <div class="status-bar ${st.cls}">
+        <span class="status-dot"></span>
+        <div class="status-text"><b>${st.t}</b>${st.d}</div>
+      </div>
+      <div class="controls-pad">
+        ${mode==='fire' ? `<div class="toggle-grid">
+          <button type="button" class="tog-btn ${fireType==='shalash'?'accent-on':''}" data-ftype="shalash"><span>🔥 Шалаш</span><span class="tog-state">Быстрый жар / вода</span></button>
+          <button type="button" class="tog-btn ${fireType==='kolodec'?'accent-on':''}" data-ftype="kolodec"><span>🔥 Колодец</span><span class="tog-state">Угли / готовка</span></button>
+          <button type="button" class="tog-btn ${fireType==='nodya'?'accent-on':''}" data-ftype="nodya"><span>🔥 Нодья</span><span class="tog-state">Обогрев при ночёвке</span></button>
+        </div>` : ''}
+        <div class="scenario-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="scenario-title">Контрастный сценарий · А если бы поход был летом в +34 °C?</span>
+            <button type="button" class="btn ghost ${heatCase?'active-tab':''}" id="heatToggleBtn" style="min-height:38px;padding:5px 12px;font-size:13px">${heatCase?'Скрыть летний кейс':'☀ Показать: Тепловой удар'}</button>
+          </div>
+          ${heatCase ? `<div class="scenario-res info"><strong>Первая помощь при тепловом ударе (МЧС РФ):</strong> при подозрении на тепловой удар <strong>немедленно вызвать 112/103</strong>! Перенести в тень, расстегнуть одежду, проверить сознание и дыхание (в сознании — уложить с приподнятыми головой и ногами; без сознания при наличии дыхания — устойчивое боковое положение; нет нормального дыхания — СЛР); начать охлаждение водой и прохладными компрессами (лоб, шея, подмышки, пах); поить водой мелкими глотками строго при ясном сознании и безопасном глотании.</div>` : ''}
+        </div>
+      </div>
+    </section>`;
+  }
+
+  function renderChapter4Scene() {
+    const { mode, jacket, smoke, sign, voices } = state.pov;
+    const svg = mode === 'tourist'
+      ? `<svg class="stage-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+           <circle class="beacon-ring" cx="802" cy="476" r="14" fill="none" stroke="#ffd68a"/>
+           <rect x="612" y="398" width="380" height="42" rx="9" fill="rgba(12,18,27,.88)" stroke="#e59a28" stroke-width="2"/>
+           <text x="802" y="426" text-anchor="middle" fill="#ffd894" font-size="19.5" font-weight="800" font-family="system-ui,sans-serif">ФОНАРИ ПОИСКОВОЙ ГРУППЫ (~150 м)</text>
+         </svg>`
+      : `<svg class="stage-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+           <g class="svg-layer ${(!jacket&&!smoke&&!sign)?'':'off'}">
+             <circle cx="800" cy="498" r="34" fill="none" stroke="#f08875" stroke-width="2.5" stroke-dasharray="6 6" opacity=".88"/>
+             <rect x="580" y="410" width="440" height="42" rx="9" fill="rgba(59,32,29,.92)" stroke="#f08875" stroke-width="2"/>
+             <text x="800" y="438" text-anchor="middle" fill="#ffe1db" font-size="19.5" font-weight="800" font-family="system-ui,sans-serif">ТЁМНАЯ КУРТКА СЛИЛАСЬ С ХВОЕЙ</text>
+           </g>
+           <g class="svg-layer ${jacket?'':'off'}">
+             <ellipse cx="800" cy="492" rx="15" ry="25" fill="#ff9f1c" opacity=".96"/>
+             <circle class="beacon-ring" cx="800" cy="492" r="14" fill="none" stroke="#ffd68a"/>
+             <rect x="836" y="468" width="295" height="38" rx="9" fill="rgba(37,29,18,.92)" stroke="#e59a28" stroke-width="2"/>
+             <text x="983" y="494" text-anchor="middle" fill="#ffd894" font-size="18" font-weight="800" font-family="system-ui,sans-serif">ЯРКИЙ КОНТРАСТ ВИДЕН СРАЗУ</text>
+           </g>
+           <g class="svg-layer ${smoke?'':'off'}">
+             <g class="smoke-puff" opacity=".72"><ellipse cx="755" cy="468" rx="25" ry="15" fill="#d9e8e4"/><ellipse cx="768" cy="454" rx="21" ry="14" fill="#eaf4f1"/></g>
+             <g class="smoke-puff s2" opacity=".58"><ellipse cx="745" cy="420" rx="36" ry="21" fill="#e0efec"/><ellipse cx="765" cy="404" rx="28" ry="19" fill="#f0f8f6"/></g>
+             <g class="smoke-puff s3" opacity=".42"><ellipse cx="734" cy="364" rx="48" ry="26" fill="#eaf5f3"/><ellipse cx="758" cy="348" rx="38" ry="22" fill="#f4faf9"/></g>
+             <circle cx="758" cy="506" r="8" fill="#ffb84d"/>
+             <circle class="whistle-ring" cx="800" cy="472" r="12" fill="none" stroke="#6cc6f5" stroke-width="3.5"/>
+             <circle class="whistle-ring r2" cx="800" cy="472" r="12" fill="none" stroke="#6cc6f5" stroke-width="2.8"/>
+             <circle class="whistle-ring r3" cx="800" cy="472" r="12" fill="none" stroke="#6cc6f5" stroke-width="2.2"/>
+             <rect x="392" y="312" width="335" height="40" rx="9" fill="rgba(16,37,54,.92)" stroke="#6cc6f5" stroke-width="2"/>
+             <text x="560" y="339" text-anchor="middle" fill="#d4f0ff" font-size="18.5" font-weight="800" font-family="system-ui,sans-serif">ДЫМ + СЕРИЯ СИГНАЛОВ СВИСТКА</text>
+           </g>
+           <g class="svg-layer ${sign?'':'off'}">
+             <path d="M 658 545 L 694 590 L 730 545" fill="none" stroke="#ffe599" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+             <rect x="442" y="604" width="420" height="40" rx="9" fill="rgba(18,43,33,.92)" stroke="#5ed1a2" stroke-width="2"/>
+             <text x="652" y="631" text-anchor="middle" fill="#d8ffef" font-size="18.5" font-weight="800" font-family="system-ui,sans-serif">ЗНАК «V» НА ПОЛЯНЕ: НУЖНА ПОМОЩЬ (X = МЕД.)</text>
+           </g>
+         </svg>`;
+
+    const vRes = voices === 'run'
+      ? `<div class="scenario-res bad"><strong>Опасная ошибка:</strong> бег сквозь тёмную чащу грозит травмой и тем, что вы разминётесь со спасателями и уйдёте с открытой поляны.</div>`
+      : (voices === 'stay'
+        ? `<div class="scenario-res ok"><strong>Верный сценарий:</strong> оставайтесь на открытой поляне, наденьте яркий цвет и подавайте чёткие ответные сигналы (свисток / фонарь) — поисковая группа выйдет прямо на вас.</div>`
+        : '');
+
+    return `<section class="stage-card">
+      <div class="stage-head">
+        <div>
+          <span class="pill pine">19:20 · Глава 4 · Смена точки зрения</span>
+          <h2 style="margin-top:5px">Они проходят мимо. Увидят ли тебя?</h2>
+        </div>
+        <span class="pill">Сумерки · 150 м</span>
+      </div>
+      <div class="pov-tabs">
+        <button type="button" class="pov-tab ${mode==='tourist'?'active':''}" data-pov="tourist">👁 Глазами туриста</button>
+        <button type="button" class="pov-tab ${mode==='rescuer'?'active':''}" data-pov="rescuer">🔦 Глазами спасателей (150 м)</button>
+      </div>
+      <div class="stage-frame" style="margin-top:10px">
+        <img class="scene-img" src="${mode==='tourist'?IMG.tourist:IMG.rescuer}" alt="${mode==='tourist'?'Вид глазами туриста на поляне':'Вид склона глазами поисковой группы со 150 м'}">
+        ${svg}
+      </div>
+      <div class="controls-pad">
+        ${mode==='tourist'
+          ? `<div class="dialogue"><span class="speaker">Подросток на поляне</span><b>— Вон фонари спасателей! Я же стою на открытом месте, они точно меня увидят!</b><br>Нажмите <b>«🔦 Глазами спасателей (150 м)»</b> сверху, чтобы увидеть реальность.</div>`
+          : `<div class="toggle-grid">
+               <button type="button" class="tog-btn ${jacket?'on':''}" data-ptog="jacket"><span>1. Яркая куртка / лента</span><span class="tog-state">${jacket?'ВКЛ · яркое пятно':'ВЫКЛ · слился с хвоей'}</span></button>
+               <button type="button" class="tog-btn ${smoke?'on':''}" data-ptog="smoke"><span>2. Свисток (+ дым если огонь разрешён)</span><span class="tog-state">${smoke?'ВКЛ · серии сигналов':'ВЫКЛ · тихо и темно'}</span></button>
+               <button type="button" class="tog-btn ${sign?'on':''}" data-ptog="sign"><span>3. Знак «V / X»</span><span class="tog-state">${sign?'ВКЛ · виден с воздуха':'ВЫКЛ · нет знака'}</span></button>
+             </div>`}
+        <div class="scenario-box">
+          <span class="scenario-title">Выбор сценария · Вы слышите крики спасателей вдалеке. Ваши действия?</span>
+          <div class="toggle-grid two">
+            <button type="button" class="tog-btn ${voices==='run'?'bad-on':''}" data-pvoice="run"><span>🏃 Бежать навстречу в темноту</span><span class="tog-state">Проверить последствие</span></button>
+            <button type="button" class="tog-btn ${voices==='stay'?'on':''}" data-pvoice="stay"><span>📣 Остаться на поляне и сигналить</span><span class="tog-state">Проверить последствие</span></button>
+          </div>
+          ${vRes}
+        </div>
+      </div>
+    </section>`;
+  }
+
+  function renderNotebook(b) {
+    const checked = !!state.notesChecked[b.id];
+    const startNum = (b.id - 1) * 4 + 1;
+    return `<section class="notebook">
+      <div class="nb-head">
+        <div>
+          <span class="pill" style="background:#3a2c15">Полевой журнал · Блок ${b.id} из 4</span>
+          <h3 style="margin-top:4px">${b.title}</h3>
+        </div>
+        <span style="font-size:12.5px;color:#d6ccb4;font-weight:700">${b.est}</span>
+      </div>
+      <div class="nb-body">
+        <p class="nb-lead">Запишите в тетрадь 4 пункта Блока ${b.id} — все ответы на задания урока и контрольную содержатся прямо здесь:</p>
+        <ul class="nb-list">
+          ${b.terms.map(([t, d], idx) => `<li class="nb-item"><strong>${startNum + idx}. ${t}:</strong> ${d}</li>`).join('')}
+        </ul>
+        <label class="nb-check ${checked?'checked':''}">
+          <input type="checkbox" id="noteCheck" data-block="${b.id}" ${checked?'checked':''}>
+          <span>Записал все 4 пункта Блока ${b.id} в тетрадь — перехожу к заданиям</span>
+        </label>
+      </div>
+    </section>`;
+  }
+
+  let lastRenderedScreen = -1;
+
+  function render() {
+    const app = document.getElementById('app');
+    const screenChanged = state.screen !== lastRenderedScreen;
+    const animCls = screenChanged ? 'scene-anim' : '';
+    const savedY = screenChanged ? 0 : (window.scrollY || window.pageYOffset || 0);
+    const totalScreens = SCREENS.length;
+    const scr = SCREENS[state.screen];
+
+    document.getElementById('stepLabel').textContent = `Экран ${state.screen + 1} из ${totalScreens}`;
+    document.getElementById('progressFill').style.width = `${Math.round(((state.screen + 1) / totalScreens) * 100)}%`;
+
+    let html = '';
+
+    if (scr.type === 'start') {
+      const classes = ['9А','9Б','9В','9Г','8А','10А','11А'];
+      const canStart = state.studentName.trim().length >= 2 && (state.variant === 0 || state.variant === 1);
+      html = `<section class="hero-card ${animCls}">
+        <div class="hero-media">
+          <img src="${IMG.cover}" alt="Двое подростков на развилке в мокром уральском лесу в сумерках">
+          <div class="hero-vignette"></div>
+          <svg class="stage-svg" style="opacity:.42" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            ${[140,320,520,760,980,1160].map((x,i)=>`<line class="rain-drop ${i%2?'d2':'d3'}" x1="${x}" y1="24" x2="${x-20}" y2="115" stroke="#9ad6ff" stroke-width="2.2" stroke-linecap="round"/>`).join('')}
+          </svg>
+          <div class="hero-overlay">
+            <span class="time-tag">17:40 · Средний Урал · Осенний дождь</span>
+            <h1 class="hero-title">ДО ТЕМНОТЫ</h1>
+            <p class="hero-sub">Автономное выживание в природе: укрытие, вода, костёр, переохлаждение и сигналы бедствия</p>
+          </div>
+        </div>
+        <div class="hero-body">
+          <div class="dialogue">
+            <span class="speaker">Развилка в лесу · За час до заката</span>
+            <b>— Мы уже проходили эту сломанную ветку.</b> Тропа исчезла, начинается дождь, а до темноты меньше часа. Пройдите 4 интерактивные главы, заполните Полевой журнал (16 коротких пунктов в тетрадь) и примите 10 решений, чтобы дождаться спасателей.
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="studentNameInput">Фамилия и имя</label>
+              <input id="studentNameInput" class="input" type="text" placeholder="Например: Смирнов Артём" value="${escHtml(state.studentName)}" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="studentClassSelect">Класс</label>
+              <select id="studentClassSelect" class="select">
+                ${classes.map(c => `<option value="${c}" ${state.studentClass===c?'selected':''}>${c}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Выберите вариант (соседи по парте — разные)</label>
+            <div class="var-grid">
+              <button type="button" class="var-btn ${state.variant===0?'selected':''}" data-pickvar="0">Вариант 1</button>
+              <button type="button" class="var-btn ${state.variant===1?'selected':''}" data-pickvar="1">Вариант 2</button>
+            </div>
+          </div>
+          <button type="button" class="btn primary" id="nextBtn" data-action="startLesson" ${canStart?'':'disabled'}>Войти в историю →</button>
+          <span style="font-size:12.2px;color:var(--muted);text-align:center">Урок ~40 мин · 1 вкладка · без звука и видеофайлов · данные хранятся только на вашем устройстве</span>
+        </div>
+      </section>`;
+    }
+
+    else if (scr.type === 'chapter') {
+      const b = BLOCKS[scr.blockIndex];
+      const sceneHtml = scr.blockIndex === 0 ? renderChapter1Scene()
+        : (scr.blockIndex === 1 ? renderChapter2Scene()
+        : (scr.blockIndex === 2 ? renderChapter3Scene() : renderChapter4Scene()));
+      const checked = !!state.notesChecked[b.id];
+      html = `<div class="${animCls}" style="display:flex;flex-direction:column;gap:14px">
+        ${sceneHtml}
+        ${renderNotebook(b)}
+        <div class="nav-row">
+          ${b.id > 1 ? '<button type="button" class="btn" id="backBtn">← Назад</button>' : '<span style="font-size:12.2px;color:var(--muted);font-weight:700">Вариант зафиксирован</span>'}
+          <button type="button" class="btn primary" id="nextBtn" data-action="goNext" ${checked?'':'disabled'}>К заданиям Главы ${b.id} →</button>
+        </div>
+      </div>`;
+    }
+
+    else if (scr.type === 'question') {
+      const q = QUESTIONS[scr.qIndex];
+      const vIdx = state.variant === 1 ? 1 : 0;
+      const vData = q.v[vIdx];
+      const locked = !!state.locked[q.id];
+      const isOk = locked && isQCorrect(q);
+
+      if (q.kind === 'choice') {
+        const opts = getOrderedOpts(q);
+        const picked = locked ? state.answers[q.id] : state.draft[q.id];
+        const letters = ['А','Б','В','Г'];
+        html = `<section class="q-card ${animCls}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="pill">Вариант ${vIdx+1} · Задание ${q.num} из 10</span>
+            <span style="font-size:12.8px;color:var(--muted);font-weight:700">${q.title}</span>
+          </div>
+          <p class="q-prompt">${vData.caseText}</p>
+          <div class="choice-list">
+            ${opts.map((o,i) => {
+              let cls = '';
+              if (locked) {
+                if (o.id === 'ok') cls = 'ok';
+                else if (o.id === picked) cls = 'bad';
+              } else if (o.id === picked) cls = 'selected';
+              return `<button type="button" class="choice-btn ${cls}" data-pick="${q.id}:${i}" ${locked?'disabled':''}>
+                <span class="opt-ltr">${letters[i]}</span><span>${o.text}</span>
+              </button>`;
+            }).join('')}
+          </div>
+          ${locked ? `<div class="feedback ${isOk?'ok':'bad'}"><strong>${isOk?'Верно!':'Неверно.'}</strong> ${vData.explain}</div>` : ''}
+        </section>
+        <div class="nav-row">
+          <button type="button" class="btn" id="backBtn">← Назад</button>
+          ${locked
+            ? `<button type="button" class="btn primary" id="nextBtn" data-action="goNext">${state.screen===SCREENS.length-2?'К финалу урока →':'Далее →'}</button>`
+            : `<button type="button" class="btn primary" id="nextBtn" data-action="confirm" ${picked?'':'disabled'}>Подтвердить ответ</button>`}
+        </div>`;
+      }
+
+      else if (q.kind === 'hotspot') {
+        const pins = getPinsByKey(q.pinsKey);
+        const picked = locked ? state.answers[q.id] : state.draft[q.id];
+        html = `<section class="stage-card ${animCls}">
+          <div class="stage-head">
+            <div>
+              <span class="pill">Вариант ${vIdx+1} · Задание ${q.num} из 10 · Выбор на сцене</span>
+              <h2 style="margin-top:5px">${q.title}</h2>
+            </div>
+          </div>
+          <div class="stage-frame">
+            <img class="scene-img" src="${vData.img || q.img}" alt="Иллюстрация для выбора зоны">
+            ${pins.map(p => {
+              let cls = '';
+              if (locked) {
+                if (p.id === vData.correctPin) cls = 'ok';
+                else if (p.id === picked) cls = 'bad';
+              } else if (p.id === picked) cls = 'selected';
+              return `<button type="button" class="pin-hit ${cls}" style="left:${p.x}%;top:${p.y}%" data-pinpick="${q.id}:${p.id}" ${locked?'disabled':''} aria-label="Точка ${p.n}">
+                <span class="pin-dot">${p.n}</span>
+              </button>`;
+            }).join('')}
+          </div>
+          <div class="controls-pad">
+            <p class="q-prompt">${vData.caseText}</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              ${pins.map(p => `<button type="button" class="btn ${picked===p.id?'primary':'ghost'}" style="min-height:42px;padding:6px 13px;font-size:13.8px" data-pinpick="${q.id}:${p.id}" ${locked?'disabled':''}>Точка №${p.n}</button>`).join('')}
+            </div>
+            ${locked ? `<div class="feedback ${isOk?'ok':'bad'}"><strong>${isOk?'Верно!':'Неверно.'}</strong> ${vData.explain}</div>` : ''}
+          </div>
+        </section>
+        <div class="nav-row">
+          <button type="button" class="btn" id="backBtn">← Назад</button>
+          ${locked
+            ? `<button type="button" class="btn primary" id="nextBtn" data-action="goNext">Далее →</button>`
+            : `<button type="button" class="btn primary" id="nextBtn" data-action="confirm" ${picked?'':'disabled'}>Подтвердить точку</button>`}
+        </div>`;
+      }
+
+      else if (q.kind === 'order') {
+        const pickedArr = locked ? (state.answers[q.id] || []) : state.orderDraft;
+        const stepMap = Object.fromEntries(vData.steps.map(s => [s.id, s]));
+        const correctIds = vData.steps.map(s => s.id);
+        const orderList = (vData.shuffledIdx || [0,1,2,3,4]).map(i => vData.steps[i]);
+        html = `<section class="stage-card ${animCls}">
+          <div class="stage-head">
+            <div>
+              <span class="pill">Вариант ${vIdx+1} · Задание ${q.num} из 10 · Порядок 1 → 5</span>
+              <h2 style="margin-top:5px">${q.title}</h2>
+            </div>
+          </div>
+          <div class="stage-frame">
+            <img class="scene-img" src="${vData.img || q.img}" alt="Иллюстрация к алгоритму">
+          </div>
+          <div class="controls-pad">
+            <p class="q-prompt">${vData.caseText}</p>
+            <div class="order-slots">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                <span style="font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase">Ваш порядок (${pickedArr.length}/5):</span>
+                ${!locked && pickedArr.length ? '<button type="button" class="btn ghost" id="clearOrderBtn" style="min-height:34px;padding:4px 10px;font-size:12.5px">Сбросить</button>' : ''}
+              </div>
+              ${pickedArr.length === 0 ? '<div style="font-size:13.5px;color:var(--muted)">Нажимайте на шаги ниже по порядку от 1 к 5.</div>' : ''}
+              ${pickedArr.map((sid, i) => {
+                const cls = locked ? (sid === correctIds[i] ? 'ok' : 'bad') : '';
+                return `<div class="order-picked ${cls}"><span class="order-num">${i+1}</span><span>${stepMap[sid]?stepMap[sid].text:sid}</span></div>`;
+              }).join('')}
+            </div>
+            ${!locked ? `<div class="choice-list">
+              ${orderList.map((st, oi) => {
+                const used = pickedArr.includes(st.id);
+                return `<button type="button" class="choice-btn ${used?'selected':''}" data-orderadd="${q.id}:${oi}" ${used?'disabled':''}>
+                  <span>${st.text}</span>
+                </button>`;
+              }).join('')}
+            </div>` : ''}
+            ${locked ? `<div class="feedback ${isOk?'ok':'bad'}"><strong>${isOk?'Верно!':'Неверно.'}</strong> ${vData.explain}</div>` : ''}
+          </div>
+        </section>
+        <div class="nav-row">
+          <button type="button" class="btn" id="backBtn">← Назад</button>
+          ${locked
+            ? `<button type="button" class="btn primary" id="nextBtn" data-action="goNext">Далее →</button>`
+            : `<button type="button" class="btn primary" id="nextBtn" data-action="confirm" ${pickedArr.length===5?'':'disabled'}>Подтвердить порядок</button>`}
+        </div>`;
+      }
+    }
+
+    else if (scr.type === 'summary') {
+      if (!state.finishedAt) { state.finishedAt = Date.now(); saveSession(); }
+      const { list, total } = computeScore();
+      const gm = gradeMeta(total);
+      const vNum = state.variant === 1 ? 2 : 1;
+      const mins = state.startedAt ? Math.max(1, Math.round((state.finishedAt - state.startedAt) / 60000)) : 1;
+      const notesOk = BLOCKS.filter(b => state.notesChecked[b.id]).length;
+      const code = `91-V${vNum}-${total}OF10-${String(state.finishedAt).slice(-4)}`;
+      html = `<section class="hero-card ${animCls}">
+        <div class="hero-media" style="aspect-ratio:16/6;min-height:140px">
+          <img src="${IMG.cover}" alt="Финал: поисковая группа вышла на сигнал">
+          <div class="hero-vignette"></div>
+          <div class="hero-overlay">
+            <span class="time-tag">19:35 · Поисковая группа вышла на сигнал</span>
+            <h2 class="hero-title" style="font-size:clamp(22px,4vw,30px)">ВАС НАШЛИ</h2>
+          </div>
+        </div>
+        <div class="hero-body">
+          <div class="traffic-card ${gm.cls}">
+            <div style="font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#d8ffef">ОБЗР · 9 кл. · Автономное выживание в природе (v3.0)</div>
+            <div class="t-grid">
+              <span class="t-k">ФИО</span><span class="t-v">${escHtml(state.studentName)}</span>
+              <span class="t-k">Класс</span><span class="t-v">${escHtml(state.studentClass)}</span>
+              <span class="t-k">Вариант</span><span class="t-v">Вариант ${vNum}</span>
+              <span class="t-k">Оценка</span><span class="t-v grade-big">${total} из 10 · ${gm.label}</span>
+            </div>
+            <div class="mini-strip">
+              ${list.map((ok,i)=>`<span class="mini-chip ${ok?'ok':'bad'}">${i+1}${ok?'✓':'✗'}</span>`).join('')}
+            </div>
+            <div style="font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+              <span>Конспект: ${notesOk}/4 блоков · Время: ~${mins} мин</span>
+              <span>Код: ${code} · попытка зафиксирована</span>
+            </div>
+          </div>
+
+          <div class="oral-box" style="padding:11px 13px;border-radius:11px;border:1px solid var(--amber);background:#261f14;font-size:13.5px;line-height:1.45;color:#ffe6b5">
+            <strong>Устный вопрос учителю у стола (15 сек):</strong> Назовите 3 запрещённые зоны для костра по п. 8 ПП РФ № 591 и минимальную ширину минерализованной полосы.
+          </div>
+
+          <details class="review-details">
+            <summary>Показать подробный разбор 10 заданий и Полевой конспект</summary>
+            <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;font-size:13.8px">
+              ${QUESTIONS.map((q, idx) => `<div style="padding:8px 10px;border-radius:9px;background:#0e1724;border:1px solid ${list[idx]?'var(--ok)':'var(--warn)'}">
+                <strong>${q.num}. ${q.title}</strong> — ${list[idx]?'✓ Верно':'✗ Ошибка'}<br>
+                <span style="color:var(--muted)">${q.v[state.variant===1?1:0].explain}</span>
+              </div>`).join('')}
+              <div style="margin-top:6px;padding:10px 12px;border-radius:10px;background:#101b29;border:1px solid var(--line)">
+                <strong style="color:#ffd894">Полевой конспект (16 пунктов)</strong>
+                ${BLOCKS.map(b => `<div style="margin-top:8px"><div style="font-weight:800;color:#d8ffef">${b.title}</div>${b.terms.map(([t,d])=>`<div style="margin-top:4px;color:var(--muted)"><strong>${t}:</strong> ${d}</div>`).join('')}</div>`).join('')}
+              </div>
+            </div>
+          </details>
+
+          <div class="nav-row">
+            <button type="button" class="btn" id="backBtn">← Вернуться к заданиям</button>
+            <span style="font-size:12.5px;color:var(--muted);font-weight:700">Покажите экран учителю вместе с тетрадью</span>
+          </div>
+        </div>
+      </section>`;
+    }
+
+    if (!screenChanged && savedY > 0) app.style.minHeight = app.offsetHeight + 'px';
+    app.innerHTML = html;
+    if (screenChanged) {
+      window.scrollTo(0, 0);
+      lastRenderedScreen = state.screen;
+    } else if (savedY > 0) {
+      window.scrollTo(0, savedY);
+      app.style.minHeight = '';
+    }
+    bindEvents();
+  }
+
+  function bindEvents() {
+    const app = document.getElementById('app');
+
+    const nameInput = document.getElementById('studentNameInput');
+    if (nameInput) {
+      nameInput.addEventListener('input', () => {
+        state.studentName = nameInput.value;
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = !(state.studentName.trim().length >= 2 && (state.variant === 0 || state.variant === 1));
+      });
+    }
+    const clsSel = document.getElementById('studentClassSelect');
+    if (clsSel) clsSel.addEventListener('change', () => { state.studentClass = clsSel.value; });
+
+    app.querySelectorAll('[data-pickvar]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (state.started) return;
+        state.variant = parseInt(btn.getAttribute('data-pickvar'), 10);
+        app.querySelectorAll('[data-pickvar]').forEach(b => b.classList.toggle('selected', b === btn));
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = !(state.studentName.trim().length >= 2);
+      });
+    });
+
+    // Chapter 1 scenario
+    app.querySelectorAll('[data-ch1]').forEach(btn => {
+      btn.addEventListener('click', () => { state.ch1Choice = btn.getAttribute('data-ch1'); render(); });
+    });
+
+    // Chapter 2 coded shelter + help scenario
+    app.querySelectorAll('[data-stog]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.getAttribute('data-stog');
+        state.shelter[k] = !state.shelter[k];
+        render();
+      });
+    });
+    const reelBtn = document.getElementById('reelBtn');
+    if (reelBtn) {
+      reelBtn.addEventListener('click', () => {
+        const ns = (state.shelter.reelStep + 1) % 4;
+        state.shelter.reelStep = ns;
+        if (ns === 0) { state.shelter.roof = true; state.shelter.wind = false; state.shelter.ground = false; }
+        else if (ns === 1) { state.shelter.roof = true; state.shelter.wind = true; state.shelter.ground = false; }
+        else if (ns === 2) { state.shelter.roof = true; state.shelter.wind = true; state.shelter.ground = true; }
+        else { state.shelter.roof = false; state.shelter.wind = false; state.shelter.ground = false; }
+        render();
+      });
+    }
+    app.querySelectorAll('[data-ch2h]').forEach(btn => {
+      btn.addEventListener('click', () => { state.ch2Help = btn.getAttribute('data-ch2h'); render(); });
+    });
+
+    // Chapter 3 camp scene
+    app.querySelectorAll('[data-cmode]').forEach(btn => {
+      btn.addEventListener('click', () => { state.camp.mode = btn.getAttribute('data-cmode'); render(); });
+    });
+    app.querySelectorAll('[data-ftype]').forEach(btn => {
+      btn.addEventListener('click', () => { state.camp.fireType = btn.getAttribute('data-ftype'); render(); });
+    });
+    const heatBtn = document.getElementById('heatToggleBtn');
+    if (heatBtn) heatBtn.addEventListener('click', () => { state.camp.heatCase = !state.camp.heatCase; render(); });
+
+    // Chapter 4 POV + signals + voices
+    app.querySelectorAll('[data-pov]').forEach(btn => {
+      btn.addEventListener('click', () => { state.pov.mode = btn.getAttribute('data-pov'); render(); });
+    });
+    app.querySelectorAll('[data-ptog]').forEach(btn => {
+      btn.addEventListener('click', () => { const k = btn.getAttribute('data-ptog'); state.pov[k] = !state.pov[k]; render(); });
+    });
+    app.querySelectorAll('[data-pvoice]').forEach(btn => {
+      btn.addEventListener('click', () => { state.pov.voices = btn.getAttribute('data-pvoice'); render(); });
+    });
+
+    // Notebook checkbox (no full re-render -> zero scroll jump!)
+    const noteCheck = document.getElementById('noteCheck');
+    if (noteCheck) {
+      noteCheck.addEventListener('change', () => {
+        state.notesChecked[parseInt(noteCheck.getAttribute('data-block'), 10)] = noteCheck.checked;
+        saveSession();
+        const lbl = noteCheck.closest('.nb-check');
+        if (lbl) lbl.classList.toggle('checked', noteCheck.checked);
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = !noteCheck.checked;
+      });
+    }
+
+    // Choice pick (DOM toggle only -> zero scroll jump; opaque display index in DOM!)
+    app.querySelectorAll('[data-pick]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [qid, idxStr] = btn.getAttribute('data-pick').split(':');
+        if (state.locked[qid]) return;
+        const q = QUESTIONS.find(x => x.id === qid);
+        const opts = q ? getOrderedOpts(q) : [];
+        const opt = opts[parseInt(idxStr, 10)];
+        if (!opt) return;
+        state.draft[qid] = opt.id;
+        app.querySelectorAll('[data-pick]').forEach(b => b.classList.toggle('selected', b === btn));
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = false;
+      });
+    });
+
+    // Hotspot pick
+    app.querySelectorAll('[data-pinpick]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [qid, val] = btn.getAttribute('data-pinpick').split(':');
+        if (state.locked[qid]) return;
+        state.draft[qid] = val;
+        render();
+      });
+    });
+
+    // Order builder (opaque display index in DOM!)
+    app.querySelectorAll('[data-orderadd]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [qid, idxStr] = btn.getAttribute('data-orderadd').split(':');
+        if (state.locked[qid]) return;
+        const q = QUESTIONS.find(x => x.id === qid);
+        if (!q) return;
+        const vData = q.v[state.variant === 1 ? 1 : 0];
+        const orderList = vData.shuffledIdx.map(i => vData.steps[i]);
+        const st = orderList[parseInt(idxStr, 10)];
+        if (!st) return;
+        if (!state.orderDraft.includes(st.id)) { state.orderDraft.push(st.id); render(); }
+      });
+    });
+    const clrOrder = document.getElementById('clearOrderBtn');
+    if (clrOrder) clrOrder.addEventListener('click', () => { state.orderDraft = []; render(); });
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => {
+        const minScr = state.started ? 1 : 0;
+        if (state.screen > minScr) { state.screen--; state.orderDraft = []; saveSession(); render(); }
+      });
+    }
+
+    const nextBtn = document.getElementById('nextBtn');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        const act = nextBtn.getAttribute('data-action');
+        if (act === 'startLesson') {
+          if (!state.started) {
+            state.started = true;
+            state.startedAt = Date.now();
+          }
+          state.screen = 1;
+          saveSession();
+          render();
+        } else if (act === 'confirm') {
+          const scr = SCREENS[state.screen];
+          const q = QUESTIONS[scr.qIndex];
+          if (q.kind === 'order') {
+            if (state.orderDraft.length !== 5) return;
+            state.answers[q.id] = state.orderDraft.slice();
+            state.orderDraft = [];
+          } else {
+            if (!state.draft[q.id]) return;
+            state.answers[q.id] = state.draft[q.id];
+          }
+          state.locked[q.id] = true;
+          saveSession();
+          render();
+        } else if (act === 'goNext') {
+          if (state.screen < SCREENS.length - 1) { state.screen++; state.orderDraft = []; saveSession(); render(); }
+        }
+      });
+    }
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
