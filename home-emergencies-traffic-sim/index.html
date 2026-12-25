@@ -1,0 +1,1232 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ОБЗР · 8–10 классы · Бытовые аварии (газ, вода, ток), ПДД, СИМ и ДТП (урок 40 мин)</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#0d131d;
+  --panel:#162030;
+  --panel-alt:#1d2a3d;
+  --ink:#f4efe4;
+  --muted:#b4c3d6;
+  --line:#364a66;
+  --line-strong:#7892b0;
+  --select-bg:#2a3c55;
+  --select-line:#f4efe4;
+  --accent:#e59a28;
+  --accent-ink:#141820;
+  --note-bg:#142235;
+  --ok-bg:#153629;
+  --ok-line:#5ed1a2;
+  --warn-bg:#3b2320;
+  --warn-line:#f08875;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;max-width:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.4;overflow-x:clip;-webkit-text-size-adjust:100%;touch-action:manipulation}
+button,label,input,select{touch-action:manipulation}
+body{min-height:100dvh;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:#0a1019;border-bottom:1px solid var(--line);
+  padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;flex-wrap:wrap}
+.badge{
+  display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);font-size:12px;font-weight:700;white-space:nowrap;
+}
+.badge.accent{border-color:var(--accent);color:#ffd894;background:#261f14}
+.badge.ok{border-color:var(--ok-line);background:var(--ok-bg);color:#d7ffef}
+.badge.bad{border-color:var(--warn-line);background:var(--warn-bg);color:#ffe1db}
+.progress-wrap{display:flex;align-items:center;gap:10px;margin-left:auto}
+.step-label{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+.progress-track{width:136px;height:7px;background:#1e2a3b;border-radius:999px;overflow:hidden;border:1px solid #304157}
+.progress-fill{height:100%;background:var(--accent);transition:width .2s ease}
+.app{width:min(1260px,100%);margin:0 auto;padding:12px 16px 24px;flex:1;display:flex;flex-direction:column;gap:12px}
+.spread{display:grid;grid-template-columns:1.12fr 1fr;gap:14px;align-items:start}
+.splash{max-width:880px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.stage-card{
+  background:#111926;border:2px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.42);
+}
+.media-box{position:relative;width:100%;aspect-ratio:16/9;background:#0b111b;overflow:hidden}
+.media-box img{display:block;width:100%;height:100%;object-fit:cover}
+.stage-caption{
+  padding:8px 12px;border-top:1px solid var(--line);background:#141e2c;
+  font-size:12.6px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+
+.pin{
+  position:absolute;transform:translate(-50%,-50%);
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid #f4efe4;background:rgba(22,32,48,.92);color:#f4efe4;
+  font:inherit;font-size:12px;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 10px rgba(0,0,0,.65);transition:transform .15s,background-color .15s,border-color .15s;
+}
+.pin:hover:not(:disabled),.pin:focus-visible:not(:disabled){transform:translate(-50%,-50%) scale(1.16);border-color:var(--accent);background:#2a3c55;outline:none}
+.pin.active{background:var(--accent);color:var(--accent-ink);border-color:#fff5dc;transform:translate(-50%,-50%) scale(1.18);z-index:4}
+.pin.ok{background:var(--ok-line);color:#092117;border-color:#e9fff5;transform:translate(-50%,-50%) scale(1.18);z-index:5}
+.pin.bad{background:var(--warn-line);color:#2b110d;border-color:#ffe1db;transform:translate(-50%,-50%) scale(1.14);z-index:5}
+.pin.static{cursor:default;pointer-events:none}
+.pin:disabled{cursor:default}
+.pin-info{padding:9px 12px;background:#101927;border-top:1.5px solid var(--line);font-size:13.4px;line-height:1.36;display:flex;flex-direction:column;gap:3px}
+.pin-info strong{color:#ffd285;font-size:14.2px}
+
+.side-card{
+  background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);
+  padding:13px 15px;display:flex;flex-direction:column;gap:10px;
+}
+.kicker{font-size:11.6px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kicker.accent{color:#ffd285}
+h1{font-size:clamp(20px,2.2vw,27px);line-height:1.16;margin:0}
+h2{font-size:clamp(16px,1.45vw,19.5px);line-height:1.24;margin:0}
+p{margin:0;font-size:clamp(14px,1.1vw,15.2px)}
+.small{font-size:12.6px;color:var(--muted)}
+
+.notebook-box{
+  background:var(--note-bg);border:2px solid var(--accent);border-radius:12px;
+  padding:10px 12px;display:flex;flex-direction:column;gap:7px;
+}
+.notebook-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding-bottom:5px;border-bottom:1px dashed rgba(229,154,40,.45);
+}
+.notebook-title{font-size:12.2px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#ffd285}
+.term-list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.term-item{
+  background:#0f1a29;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:6px 10px;font-size:13.3px;line-height:1.36;
+}
+.term-item strong{color:#ffe0a3}
+.rule-strip{background:#111c2b;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.2px;line-height:1.35}
+.check-copy{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:11px;
+  background:var(--panel-alt);border:2px solid var(--line-strong);cursor:pointer;font-size:14px;font-weight:700;
+}
+.check-copy input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:0 0 20px;cursor:pointer}
+.check-copy.checked{background:var(--ok-bg);border-color:var(--ok-line)}
+
+.form-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;align-items:end}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12.8px;font-weight:700;color:var(--muted)}
+.input,.select{
+  width:100%;min-height:44px;padding:9px 12px;border-radius:10px;
+  border:2px solid var(--line-strong);background:#0f1826;color:var(--ink);
+  font:inherit;font-size:16px;font-weight:600;
+}
+.input:focus,.select:focus{outline:none;border-color:var(--accent);background:#121e30}
+.input:disabled,.select:disabled{opacity:.72;cursor:not-allowed}
+.privacy-note{font-size:12.2px;color:var(--muted);background:#101927;border:1px solid var(--line);border-radius:9px;padding:6px 10px;line-height:1.34}
+
+.variants{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.btn{
+  appearance:none;border:2px solid var(--line-strong);background:var(--panel-alt);color:var(--ink);
+  font:inherit;font-size:14.5px;font-weight:600;padding:8px 14px;border-radius:11px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;text-align:center;
+  transition:border-color .15s,background-color .15s;
+}
+.btn:hover:not(:disabled),.btn:focus-visible:not(:disabled){border-color:var(--ink);background:#263750;outline:none}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:#f6bd60;font-weight:800}
+.btn.primary:hover:not(:disabled),.btn.primary:focus-visible:not(:disabled){background:#f2ae3d;border-color:#fff2d6}
+.btn.small-btn{min-height:34px;padding:5px 10px;font-size:12.8px}
+.btn.selected{background:var(--select-bg);border-color:var(--select-line);box-shadow:inset 0 0 0 1px var(--select-line)}
+
+.choices{display:flex;flex-direction:column;gap:7px}
+.choice-btn{
+  appearance:none;width:100%;text-align:left;background:var(--panel-alt);color:var(--ink);
+  border:2px solid var(--line-strong);border-radius:11px;padding:9px 11px;font:inherit;
+  font-size:clamp(13.2px,1.02vw,14.3px);line-height:1.32;cursor:pointer;min-height:44px;
+  display:flex;align-items:flex-start;gap:9px;transition:border-color .15s,background-color .15s;
+}
+.choice-btn:hover:not(:disabled),.choice-btn:focus-visible:not(:disabled){border-color:var(--ink);background:#263750;outline:none}
+.choice-btn.selected{background:var(--select-bg);border-color:var(--select-line);box-shadow:inset 0 0 0 1px var(--select-line)}
+.choice-btn.revealed-ok{background:var(--ok-bg);border-color:var(--ok-line);opacity:1}
+.choice-btn.revealed-bad{background:var(--warn-bg);border-color:var(--warn-line);opacity:1}
+.choice-btn:disabled{cursor:default;opacity:.82}
+.choice-btn.revealed-ok:disabled,.choice-btn.revealed-bad:disabled{opacity:1}
+.choice-mark{
+  flex:0 0 22px;height:22px;margin-top:1px;border-radius:50%;border:2px solid var(--line-strong);
+  display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;
+}
+.choice-btn.selected .choice-mark{background:var(--ink);color:#101722;border-color:var(--ink)}
+.choice-btn.revealed-ok .choice-mark{background:var(--ok-line);color:#0b2118;border-color:var(--ok-line)}
+.choice-btn.revealed-bad .choice-mark{background:var(--warn-line);color:#2b110d;border-color:var(--warn-line)}
+
+.order-slots{display:flex;flex-direction:column;gap:5px;background:#101927;border:1.5px solid var(--line);border-radius:11px;padding:9px 10px}
+.order-row{display:flex;align-items:center;gap:8px;font-size:13.4px;padding:5px 8px;border-radius:8px;background:#162233;border:1px solid var(--line)}
+.order-row.ok{background:var(--ok-bg);border-color:var(--ok-line)}
+.order-row.bad{background:var(--warn-bg);border-color:var(--warn-line)}
+.order-num{width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px}
+
+.case-box{background:#111a28;border:1.5px solid var(--line-strong);border-radius:10px;padding:9px 11px;font-size:13.8px;line-height:1.36}
+.outcome-box{border-radius:11px;padding:9px 11px;border:2px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.outcome-box.ok{background:var(--ok-bg);border-color:var(--ok-line)}
+.outcome-box.bad{background:var(--warn-bg);border-color:var(--warn-line)}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+
+.traffic-card{
+  border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:11px;
+  border:3.5px solid var(--line-strong);box-shadow:0 16px 38px rgba(0,0,0,.5);
+}
+.traffic-card.grade-5{background:linear-gradient(155deg,#104a33 0%,#0b2b1e 100%);border-color:#4ade80}
+.traffic-card.grade-4{background:linear-gradient(155deg,#133b60 0%,#0d2238 100%);border-color:#60a5fa}
+.traffic-card.grade-3{background:linear-gradient(155deg,#4f3612 0%,#2c1d09 100%);border-color:#fbbf24}
+.traffic-card.grade-2{background:linear-gradient(155deg,#591d1d 0%,#301010 100%);border-color:#f87171}
+
+.review-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.review-card{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:5px}
+.review-card.ok{border-color:var(--ok-line)}
+.review-card.bad{border-color:var(--warn-line)}
+.oral-box{background:#142031;border:2px solid var(--line-strong);border-radius:12px;padding:11px 14px}
+details.cheat-details{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:10px 13px}
+details.cheat-details summary{cursor:pointer;font-weight:700;font-size:14.2px;color:#ffd285}
+.cheat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+
+.app,.spread,.splash,.stage-card,.side-card,.notebook-box,.term-item,.case-box,.outcome-box,.choice-btn,.review-card,.traffic-card,.oral-box,details.cheat-details{min-width:0;max-width:100%;overflow-wrap:break-word}
+.choice-btn>span:last-child{min-width:0;flex:1}
+.nav-row .badge{white-space:normal;text-align:center;line-height:1.25;max-width:100%}
+@media (max-width:920px){
+  .spread{grid-template-columns:minmax(0,1fr)}
+  .review-list,.cheat-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .app{padding:9px 10px 18px;gap:10px}
+  .topbar{padding:6px 10px;gap:6px;max-width:100%}
+  .brand{font-size:13.2px;gap:5px;min-width:0;max-width:100%}
+  .badge{font-size:11px;padding:2px 7px}
+  .progress-wrap{width:100%;justify-content:space-between;margin-left:0}
+  .progress-track{flex:1;max-width:165px}
+  .form-grid{grid-template-columns:minmax(0,1fr)}
+  .side-card{padding:11px 12px;gap:8px}
+  .choice-btn{padding:9px 10px;min-height:46px;font-size:13.6px;line-height:1.3}
+  .btn{width:100%;min-height:46px}
+  .btn.small-btn{width:auto;min-height:36px}
+  .nav-row{flex-direction:column-reverse;align-items:stretch}
+  .traffic-card{padding:13px 13px;gap:9px}
+  .pin{width:21px;height:21px;font-size:10.5px;border-width:1.5px}
+}
+
+.variant-pick-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.var-btn{
+  appearance:none;min-height:46px;padding:9px 12px;border-radius:10px;
+  border:2px solid var(--line-strong);background:#0f1826;color:var(--ink);
+  font:inherit;font-size:16px;font-weight:800;cursor:pointer;text-align:center;
+  transition:border-color .15s,background-color .15s;
+}
+.var-btn.selected{background:var(--accent);color:var(--accent-ink);border-color:#fff2d6}
+.var-btn:disabled{opacity:.72;cursor:not-allowed}
+.report-rows{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.report-row{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  background:rgba(10,16,25,.42);border:1.5px solid rgba(255,255,255,.22);
+  border-radius:12px;padding:10px 14px;
+}
+.report-k{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.78);white-space:nowrap}
+.report-v{font-size:clamp(19px,4.8vw,26px);font-weight:900;color:#fff;text-align:right;line-height:1.15;word-break:break-word}
+.report-grade-row{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  background:rgba(10,16,25,.58);border:2px solid rgba(255,255,255,.55);
+  border-radius:14px;padding:12px 16px;margin-top:2px;
+}
+.report-grade-big{font-size:clamp(46px,12vw,68px);font-weight:900;line-height:1;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.35)}
+.report-grade-sub{font-size:15px;font-weight:800;color:rgba(255,255,255,.9)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="badge accent">ОБЗР · 8–10 кл.</span>
+    <span>Бытовые аварии (газ, вода, ток), ПДД, СИМ и ДТП (40 мин)</span>
+  </div>
+  <div class="progress-wrap">
+    <span class="step-label" id="stepLabel">Экран 1 из 18</span>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</header>
+
+<main class="app" id="app" aria-live="polite"></main>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_STATE = 'obzr_home_emergencies_traffic_sim_v1';
+
+  function hasResetFlag() {
+    try { return new URLSearchParams(window.location.search).get('reset') === '1'; } catch (e) { return false; }
+  }
+  function loadSession() {
+    try {
+      if (hasResetFlag()) { localStorage.removeItem(STORAGE_STATE); return null; }
+      const raw = localStorage.getItem(STORAGE_STATE);
+      if (!raw) return null;
+      const d = JSON.parse(raw);
+      return (d && typeof d === 'object' && d.started) ? d : null;
+    } catch (e) { return null; }
+  }
+  function saveSession() {
+    try {
+      localStorage.setItem(STORAGE_STATE, JSON.stringify({
+        variant: state.variant,
+        screen: state.screen,
+        studentName: state.studentName,
+        studentClass: state.studentClass,
+        started: state.started,
+        startedAt: state.startedAt,
+        finishedAt: state.finishedAt,
+        notesChecked: state.notesChecked,
+        answers: state.answers,
+        locked: state.locked,
+        optOrders: state.optOrders
+      }));
+    } catch (e) {}
+  }
+
+  function initialVariant() {
+    try {
+      const p = new URLSearchParams(window.location.search).get('v');
+      if (p === '1') return 0;
+      if (p === '2') return 1;
+    } catch (e) {}
+    return null;
+  }
+
+  function escHtml(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // Card 1: Home emergencies 2x2 (hts_02_home_gas_water.jpg)
+  const HOME_PINS = [
+    { id: 'gas_leak',       n: 1, x: 25, y: 25, name: 'Утечка бытового газа', desc: 'Не включать и не выключать свет/технику и не звонить в квартире; при безопасном доступе перекрыть квартирные краны, открыть окна на сквозняк, выйти на улицу и звонить 104 / 112.' },
+    { id: 'water_burst',    n: 2, x: 75, y: 25, name: 'Прорыв трубы и затопление', desc: 'До входа в воду отключить вводной автомат (не подходя к щитку через воду и не касаясь мокрых приборов), затем перекрыть квартирные вентили стояка, предупредить соседей и вызвать аварийную службу.' },
+    { id: 'short_circuit',  n: 3, x: 25, y: 75, name: 'Возгорание и короткое замыкание прибора', desc: 'При пожаре главный приоритет — уйти в безопасность, позвать взрослых и вызвать 101/112. Если очаг мал и безопасно: сначала обесточить прибор, затем тушить ОУ/ОП; водой под напряжением тушить смертельно опасно (вода проводит ток).' },
+    { id: 'outlet_overload',n: 4, x: 75, y: 75, name: 'Перегрузка удлинителя («гирлянда»)', desc: 'Подключение нескольких мощных приборов в один удлинитель вызывает перегрев и оплавление изоляции — частую причину короткого замыкания и возгорания проводки.' }
+  ];
+
+  // Card 2: Outdoor electricity & step voltage 2x2 (hts_03_electric_step.jpg)
+  const ELEC_PINS = [
+    { id: 'wire_8m',       n: 1, x: 25, y: 25, name: 'Оборванный провод ЛЭП (зона не менее 8 м)', desc: 'Вокруг упавшего высоковольтного провода возникает зона растекания тока: минимальная дистанция недопущения приближения — не менее 8 м (на сырой земле шире, гарантированной безопасной границы нет).' },
+    { id: 'goose_step',    n: 2, x: 75, y: 25, name: 'Выход «гусиным шагом»', desc: 'Пятку шагающей ноги приставляют вплотную к носку опорной без отрыва подошв от земли — это уменьшает расстояние между стопами и снижает разность потенциалов (шаговое напряжение).' },
+    { id: 'dry_stick',     n: 3, x: 25, y: 75, name: 'Освобождение от бытового тока 220 В', desc: 'Не касаться пострадавшего голыми руками (судорожный захват): позвать взрослых, вызвать 112/103 и при безопасном доступе обесточить сеть; взрослый может отвести бытовой провод 220 В сухой палкой с сухого диэлектрика (но не ЛЭП!).' },
+    { id: 'call_112_elec', n: 4, x: 75, y: 75, name: 'Ограждение зоны и звонок 112 / энергетикам', desc: 'С безопасного расстояния не допускать прохожих к оборванному проводу ЛЭП, немедленно позвонить 112 и дождаться официального отключения линии специалистами.' }
+  ];
+
+  // Card 3: SIM / e-scooter PDD rules 2x2 (hts_04_sim_rules.jpg)
+  const SIM_PINS = [
+    { id: 'sim_vs_moped',  n: 1, x: 25, y: 25, name: 'Критерии СИМ и мопеда (с 01.03.2027)', desc: 'С 01.03.2027 (ПП РФ № 1622): СИМ — двигатель >0,1 и ≤0,25 кВт, конструктивная скорость ≤25 км/ч; мопед — 2–3-колёсное ТС >0,25 и <4 кВт, скорость ≤50 км/ч (права «М»/иная категория без медограничений, тротуар запрещён).' },
+    { id: 'sim_dismount',  n: 2, x: 75, y: 25, name: 'Спешивание на «зебре» и велопереезды', desc: 'На обычном пешеходном переходе («зебре») пользователь СИМ и велосипедист обязаны спешиться; с 01.03.2027 для пересечения дорог дополнительно предусмотрены специальные велопереезды и велопешеходные переходы.' },
+    { id: 'sim_priority',  n: 3, x: 25, y: 75, name: 'Приоритет пешеходов и запрет пассажиров', desc: 'При совмещённом движении приоритет всегда у пешеходов (снизить скорость до пешеходной или спешиться); с 01.03.2027 введён прямой запрет перевозки пассажиров на СИМ.' },
+    { id: 'sim_16_park',   n: 4, x: 75, y: 75, name: 'Запрет до 16 лет (с 01.03.2027) и стоянка', desc: 'С 01.03.2027 (ПП РФ № 1622) движение лиц младше 16 лет на СИМ по территориям общего пользования запрещено; курьерам запрещены тротуары, пешеходные дорожки и пешеходные зоны; стоянка — в специально обозначенных местах.' }
+  ];
+
+  // Card 4: Pedestrian & DTP algorithm 2x2 (hts_05_pedestrian_dtp.jpg)
+  const DTP_PINS = [
+    { id: 'ped_reflector', n: 1, x: 25, y: 25, name: 'Световозвращатели и движение по краю дороги (п. 4.1)', desc: 'При отсутствии тротуара и дорожек идти по обочине, а при невозможности — по краю проезжей части навстречу транспорту. Вне населённых пунктов в темноте/недостаточной видимости световозвращатели обязательны (в населённых пунктах рекомендуются).' },
+    { id: 'blind_spot',    n: 2, x: 75, y: 25, name: 'Закрытый обзор и оценка безопасности (п. 4.5)', desc: 'Стоящий автобус или грузовик закрывает соседнюю полосу и имеет слепые зоны (спереди, сзади, справа при повороте): по п. 4.5 нужно оценить расстояние и скорость машин и убедиться в безопасности перехода.' },
+    { id: 'triangle_vest', n: 3, x: 25, y: 75, name: 'Знак аварийной остановки (15/30 м) и жилет (п. 2.3.4)', desc: 'Водитель выставляет знак ≥15 м в населённом пункте и ≥30 м вне его (п. 7.2); при ДТП или вынужденной остановке вне населённого пункта в темноте ИЛИ в условиях ограниченной (с 01.03.2027 недостаточной) видимости на дороге/обочине обязательна световозвращающая одежда.' },
+    { id: 'guardrail_112', n: 4, x: 75, y: 75, name: 'Уход за отбойник и правила извлечения', desc: 'Очевидцам и пассажирам нужно немедленно отойти с полосы за отбойник и вызвать 112; если место безопасно и помощь можно оказать в салоне, пострадавшего без необходимости не перемещают.' }
+  ];
+
+  // Card 5: 4 fatal errors 2x2 (hts_06_fatal_errors.jpg)
+  const ERR_PINS = [
+    { id: 'err_gas_switch', n: 1, x: 25, y: 25, name: 'Ошибка 1 · Выключатель и звонок в загазованной комнате', desc: 'Искра при замыкании/размыкании выключателя или от контактов телефона способна мгновенно воспламенить газовоздушную смесь.' },
+    { id: 'err_water_elec', n: 2, x: 75, y: 25, name: 'Ошибка 2 · Вода на горящий прибор под напряжением', desc: 'Вода проводит электрический ток: тушение необесточенного электроприбора водой грозит смертельным ударом тока.' },
+    { id: 'err_sim_double', n: 3, x: 25, y: 75, name: 'Ошибка 3 · Вдвоём на СИМ по «зебре» в наушниках', desc: 'Сочетание нарушений и рисков: перевозка пассажира, неспешивание на обычном переходе и потеря слухового контроля из-за наушников.' },
+    { id: 'err_dtp_lane',   n: 4, x: 75, y: 75, name: 'Ошибка 4 · Стоять на полосе трассы без жилета и знака', desc: 'Высокий риск вторичного наезда: при ДТП или вынужденной остановке вне населённого пункта в темноте или условиях ограниченной/недостаточной видимости водитель надевает жилет и ставит знак ≥30 м, а все люди уходят за отбойник.' }
+  ];
+
+  const Q_REF_PINS = {
+    q1: HOME_PINS,
+    q4: ELEC_PINS,
+    q6: ELEC_PINS,
+    q7: SIM_PINS,
+    q9: SIM_PINS,
+    q12: ERR_PINS
+  };
+
+  const BLOCKS = [
+    {
+      id: 1,
+      title: 'Блок 1 · Бытовые аварии дома: газ, вода и короткое замыкание',
+      est: '5–6 мин',
+      img: 'img/hts_02_home_gas_water.jpg',
+      mode: 'explore_home',
+      captionLeft: '1 — газ, 2 — прорыв воды, 3 — короткое замыкание, 4 — перегрузка удлинителя',
+      captionRight: 'Аварийная газовая служба: 104 или 112 (только с улицы!)',
+      terms: [
+        ['Утечка бытового газа: признаки и доступ к кранам', 'признаки — запах одоранта и шипение; прекратить пользование приборами, при безопасном доступе перекрыть краны на плите и квартирной подводке (общедомовой стояк не трогать), открыть окна/двери на сквозняк и вывести людей на улицу.'],
+        ['Запреты в загазованной квартире и вызов 104 / 112', 'запрещено включать и ВЫКЛЮЧАТЬ свет/приборы (искра возникает и при замыкании, и при размыкании контакта!), пользоваться огнём и звонить по телефону внутри помещения (электроника и контакты телефона способны дать искру); 104 или 112 вызывают только с улицы.'],
+        ['Прорыв водопровода и затопление квартиры', 'угроза — ток через воду: ДО входа в воду отключить вводной автомат в щитке при сухом безопасном подходе (запрещено идти к щитку по воде и касаться мокрых приборов), затем перекрыть квартирные вентили горячей и холодной воды; опасный прорыв (горячая вода) не устранять самому — отойти, предупредить соседей снизу и вызвать аварийную (112).'],
+        ['Короткое замыкание, удлинители и пожар электроприбора', 'признаки — искрение, треск, запах плавленой изоляции и перегрев «гирлянды» приборов в одном удлинителе. Главный приоритет при пожаре — покинуть помещение, предупредить взрослых и вызвать 101/112. При малом очаге безопасно: сначала обесточить (автомат/вилка за корпус), НЕ тушить водой под напряжением (вода проводит электрический ток); затем ОУ (углекислотный), ОП (порошковый) или при малом очаге плотную ткань без риска для жизни.'],
+        ['Алгоритм МЧС при запахе газа в квартире (1 → 5)', '1) Исключить искру (свет, розетки, огонь, телефон в помещении) → 2) При безопасном доступе перекрыть квартирные газовые краны → 3) Распахнуть окна и двери на сквозняк → 4) Вывести всех людей на улицу → 5) С улицы позвонить 104 или 112 и ждать аварийную.']
+      ]
+    },
+    {
+      id: 2,
+      title: 'Блок 2 · Электробезопасность на улице, шаговое напряжение и бытовой ток 220 В',
+      est: '5–6 мин',
+      img: 'img/hts_03_electric_step.jpg',
+      mode: 'explore_elec',
+      captionLeft: '1 — провод ЛЭП (≥8 м), 2 — «гусиный шаг», 3 — ток 220 В, 4 — звонок 112',
+      captionRight: 'Оборванный провод ЛЭП: не приближаться ближе 8 м (гарантий нет!)',
+      terms: [
+        ['Оборванный провод ЛЭП и шаговое напряжение', 'вокруг упавшего провода ЛЭП возникает зона растекания тока: минимальная дистанция недопущения приближения — не менее 8 м (на сырой земле и в дождь шире, гарантированной безопасной границы нет). Шаговое напряжение — разность потенциалов между стопами: чем шире шаг, тем больше разность потенциалов и опаснее ток через тело.'],
+        ['Выход из опасной зоны («гусиный шаг»)', 'запрещено бежать и делать широкие шаги; выходить «гусиным» (шаркающим) шагом — пятку приставлять вплотную к носку опорной ноги без отрыва подошв (уменьшает разность потенциалов). При падении нельзя опираться руками о землю — это увеличивает риск прохождения тока через верхнюю часть тела и жизненно важные органы.'],
+        ['Действия очевидца при обрыве ЛЭП на улице', 'приближаться ближе 8 м к проводу и пострадавшему без официального отключения линии смертельно опасно (обычные перчатки и сухая палка от ЛЭП не защищают); отойти, не пускать прохожих, позвонить 112/энергетикам и ждать специалистов.'],
+        ['Бытовой ток 220 В: отличие от ЛЭП и безопасность школьника', 'запрещено хватать пострадавшего голыми руками (мышечная судорога не даст разжать руки, и спасатель окажется под током). Школьник сам провода не трогает: позвать взрослых, вызвать 112/103 и при безопасном доступе отключить автомат в щитке; взрослый (строго только при 220 В, не ЛЭП!) может отвести провод сухой палкой с сухого диэлектрика.'],
+        ['Первая помощь и наблюдение после электротравмы', 'после устранения угрозы тока — обзорный осмотр на продолжающееся кровотечение, проверка сознания и дыхания за 10 с (нет дыхания — СЛР 30:2). Обязательно вызвать 112/103 и вести постоянное наблюдение до передачи медикам даже при сознании и лёгкой слабости — возможны отсроченные нарушения работы сердца и скрытые внутренние ожоги.']
+      ]
+    },
+    {
+      id: 3,
+      title: 'Блок 3 · ПДД РФ для СИМ и велосипедов: до и после 01.03.2027 (ПП РФ № 1622)',
+      est: '6–7 мин',
+      img: 'img/hts_04_sim_rules.jpg',
+      mode: 'explore_sim',
+      captionLeft: '1 — СИМ vs мопед, 2 — спешивание/велопереезд, 3 — приоритет, 4 — с 16 лет',
+      captionRight: 'ПП РФ от 28.11.2026 № 1622 вступает в силу 01.03.2027',
+      terms: [
+        ['Две редакции ПДД для СИМ (до и после 01.03.2027, ПП РФ № 1622)', 'до 01.03.2027 действуют прежние возрастные правила СИМ (до 7 лет со взрослыми; 7–14 лет по тротуарам, вело- и пешеходным дорожкам, п. 24.3 ПДД). С 01.03.2027 движение лиц младше 16 лет на СИМ на территориях общего пользования (улицы, тротуары, парки, дороги) запрещено (перечень 7–14 лет остаётся для велосипедистов); введены прямой запрет пассажиров на СИМ, запрет тротуаров, пешеходных дорожек и пешеходных зон для коммерческой доставки и стоянка в обозначенных местах с устойчивым размещением.'],
+        ['Критерии СИМ и мопеда с 01.03.2027 (п. 1.2 ПДД)', 'учитывается совокупность признаков (вид ТС, номинальная максимальная мощность двигателя в длительном режиме, конструктивная скорость): СИМ — электродвигатель строго >0,1 и ≤0,25 кВт (ровно 0,1 кВт не входит!) и скорость ≤25 км/ч; мопед — 2–3-колёсное механическое ТС (для 1–2 человек) со скоростью ≤50 км/ч и двигателем >0,25 и <4 кВт (права «М» или иная категория без медограничений к «М», тротуары запрещены).'],
+        ['Зоны движения, скорость, масса и приоритет (п. 10.2, раздел 24 ПДД)', 'макс. скорость СИМ — 25 км/ч (в жилых зонах, велосипедных зонах и на дворовых территориях — 20 км/ч). Порядок выбора зоны (с 16 лет после 01.03.2027): сначала велодорожка / велопешеходная дорожка / полоса для велосипедистов; тротуар — только при 3 условиях (нет велоинфраструктуры, масса ≤35 кг, не коммерческая доставка; приоритет всегда у пешеходов — снизить скорость до пешеходной или спешиться); при их отсутствии — обочина, а затем правый край проезжей части при соблюдении всех условий п. 24.2(1) ПДД (дорога ≤60 км/ч с разрешённым движением велосипедов, обязательные тормоз, звуковой сигнал, световозвращатели, фара и задний красный фонарь).'],
+        ['Пересечение дороги: «зебра» и велопереезды (п. 24.8, 24.6(1) ПДД)', 'на обычном пешеходном переходе («зебре») велосипедист и пользователь СИМ обязаны спешиться и вести устройство руками. С 01.03.2027 (п. 24.6(1)) дополнительно предусмотрены специальные велопереезды и велопешеходные переходы; при их отсутствии проезжую часть пересекают после спешивания по обычным переходам (в местах по п. 4.3 ПДД).'],
+        ['Ответственность по КоАП РФ (ст. 2.3, 12.29, 12.30, 12.8 — сверять редакцию)', 'общий возраст ответственности — с 16 лет (ст. 2.3; родители могут нести ответственность по ст. 5.35 КоАП за собственное ненадлежащее исполнение обязанностей по воспитанию). СИМ: ч. 2 ст. 12.29 (нарушение ПДД, в т. ч. неспешивание на «зебре», превышение скорости, а с 01.03.2027 — прямой запрет пассажиров) — 800 ₽; ч. 3 ст. 12.29 (опьянение) — 1 000–1 500 ₽; ст. 12.30: ч. 1 (помехи транспорту) — 1 000 ₽, ч. 2 (лёгкий/средний вред здоровью по неосторожности) — 1 000–1 500 ₽. Мопед в опьянении при наличии прав (ч. 1 ст. 12.8) — штраф 45 000 ₽ и лишение прав на 1,5–2 года (без прав — ч. 3 ст. 12.8).'],
+        ['Наушники, капюшон и удержание руля СИМ (п. 24.8 ПДД)', 'наушники и глубокий капюшон отсекают звук сигнала и боковое зрение. П. 24.8 запрещает езду, не держась за руль хотя бы одной рукой; из-за малых колёс (неустойчивы на ямах, рельсах, мокром асфальте) для устойчивости и контроля направления рекомендуется держать руль обеими руками и избегать резкого переднего тормоза (опрокидывание через руль).']
+      ]
+    },
+    {
+      id: 4,
+      title: 'Блок 4 · Безопасность пешехода, «слепые зоны» и алгоритм при ДТП (ПДД РФ)',
+      est: '5–6 мин',
+      img: 'img/hts_05_pedestrian_dtp.jpg',
+      mode: 'explore_dtp',
+      captionLeft: '1 — обочина и световозвращатели, 2 — закрытый обзор, 3 — знак 15/30 м и жилет, 4 — за отбойник',
+      captionRight: 'Знак аварийной остановки: ≥15 м в нас. пункте / ≥30 м вне его',
+      terms: [
+        ['Пешеходы и световозвращатели (п. 4.1 ПДД РФ)', 'при отсутствии тротуара, пешеходной, велопешеходной и велосипедной дорожек идти по обочине, а при невозможности — по краю проезжей части навстречу транспорту (видеть машину и успеть среагировать). При переходе дороги и движении по обочине или краю проезжей части в темноте или при недостаточной видимости вне населённых пунктов световозвращатели обязательны (видны водителям), в населённых пунктах рекомендуются (по данным ГИБДД видимость в ближнем свете растёт ориентировочно с ~30–50 до 130–150 м).'],
+        ['Закрытый обзор, слепые зоны и оценка безопасности (п. 4.5 ПДД)', 'на нерегулируемом переходе пешеход обязан оценить расстояние и скорость приближающихся машин и убедиться в безопасности (п. 4.5). Стоящий автобус/грузовик создаёт «ловушку закрытого обзора» соседней полосы, а у крупногабаритных ТС есть слепые зоны вплотную спереди, сзади и справа при повороте.'],
+        ['Знак аварийной остановки (п. 7.2) и одежда водителя (п. 2.3.4 с ПП № 1622)', 'при ДТП и в случаях п. 7.2 водитель включает «аварийку» и ставит знак ≥15 м в населённом пункте и ≥30 м вне его. При ДТП или вынужденной остановке вне населённого пункта в темноте ИЛИ в условиях видимости на проезжей части/обочине обязателен световозвращающий жилет/куртка/накидка: до 01.03.2027 — при ограниченной видимости (ГОСТ 12.4.281-2014), с 01.03.2027 (ПП № 1622) — при недостаточной видимости (ГОСТ 12.4.281-2021).'],
+        ['Роли при ДТП (п. 2.5–2.6.1 ПДД) и риск вторичного наезда', 'причастный водитель: остановиться, аварийка, знак, сохранить следы; при пострадавших — первая помощь, скорая и полиция; при только имущественном ущербе — зафиксировать обстановку и освободить проезжую часть при препятствии. Школьник-очевидец/пассажир знак на полосу не ставит: немедленно уйти с полосы за отбойник или далеко на обочину (вторичный наезд — одна из серьёзных опасностей), вызвать 112, привлечь взрослых, помочь в пределах подготовки.'],
+        ['Извлечение пострадавшего и ранний осмотр (МЧС, Приказ № 220н)', 'если место безопасно и помощь возможна в салоне, пострадавшего не перемещают (риск паралича или смерти при скрытой травме позвоночника). Перемещать допустимо только при угрозе жизни/здоровью (огонь, топливо, обрыв) или невозможности оказать неотложную помощь в салоне — с учётом обстановки и указаний 112. По Приказу № 220н (Прил. № 2) после безопасности сразу проводят обзорный осмотр на продолжающееся наружное кровотечение (остановить сразу!), затем проверяют сознание и дыхание.'],
+        ['Два 5-шаговых алгоритма при ДТП: очевидец (В1) и водитель (В2)', 'Очевидец (1→5): 1) Безопасность, увести людей с полосы за отбойник → 2) Оценить угрозы (огонь, топливо, поток) и привлечь взрослых → 3) Позвонить 112 (адрес/км трассы, число/состояние пострадавших, огонь/зажатые) → 4) Если безопасно — обзорный осмотр на кровотечение (опасное остановить сразу) и сознание/дыхание, не перемещая без предусмотренных оснований → 5) Помощь по указаниям 112 и ожидание служб. Водитель при ДТП с пострадавшим (1→5): 1) Остановка, аварийка, жилет (вне нас. пункта в темноте или при ограниченной/недостаточной видимости), пассажиры за отбойник → 2) Знак ≥15/30 м → 3) Ранний обзорный осмотр на кровотечение (опасное остановить сразу) и угрозы, не перемещая без предусмотренных оснований → 4) Вызов 112/скорой/полиции → 5) Помощь и сохранение следов.']
+      ]
+    }
+  ];
+
+  const QUESTIONS = [
+    // Block 1 (q1..q3)
+    {
+      id: 'q1', num: 1, block: 1, kind: 'choice',
+      img: 'img/hts_02_home_gas_water.jpg',
+      title: 'Задание 1 · Бытовые аварии: утечка газа и прорыв водопровода',
+      v: [
+        {
+          caseText: 'Вернувшись домой, школьник почувствовал на кухне резкий запах газа; при этом люстра на кухне уже горела. Он решил выключить свет на стене, чтобы убрать ток, и позвонить 104 с кухни. Какие две критические ошибки он допустил?',
+          opts: [
+            { id: 'ok', text: 'Выключать горящий свет в газе так же опасно (искра при размыкании контакта), а звонить 104 или 112 можно только выйдя на улицу.' },
+            { id: 'b', text: 'Выключить горящий свет следовало сразу, но вместо набора 104 с мобильного телефона нужно звонить 112 с того же места на кухне.' },
+            { id: 'c', text: 'Размыкание выключателя безопасно без нагрузки, но до звонка из квартиры требовалось включить вытяжку, чтобы снизить концентрацию газа.' },
+            { id: 'd', text: 'Выключать свет нельзя, однако звонить в аварийную газовую службу с мобильного телефона из кухни разрешено после открытия форточки.' }
+          ],
+          explain: 'В загазованной квартире запрещено как включать, так и ВЫКЛЮЧАТЬ свет/электроприборы (размыкание контакта даёт искру!), а также звонить по телефону внутри помещения (контакты телефона тоже способны дать искру) — вызывать 104/112 можно только с улицы.'
+        },
+        {
+          caseText: 'В квартире прорвало трубу, прихожая залита водой, а на полу лежит включённый удлинитель. Сухой подход к электрощитку сохранился. Какое действие нужно выполнить САМЫМ ПЕРВЫМ по правилам Блока 1?',
+          opts: [
+            { id: 'ok', text: 'До входа в воду отключить вводной автомат в электрощитке, затем перекрыть вводные вентили квартиры и вызвать аварийную службу.' },
+            { id: 'b', text: 'Сначала перекрыть квартирные вводные вентили горячей и холодной воды в санузле, чтобы остановить поток, а затем отключить автомат.' },
+            { id: 'c', text: 'Сначала предупредить соседей снизу и вызвать аварийную службу по номеру 112, оставив вводной автомат включённым для освещения.' },
+            { id: 'd', text: 'Аккуратно вынуть вилку удлинителя из розетки в залитой прихожей, а вводной автомат отключить только при появлении искрения.' }
+          ],
+          explain: 'Главная угроза в залитой квартире — электрический ток через воду. Если подход к щитку сух и безопасен, сначала отключают вводной автомат, и только затем перекрывают квартирные вентили, предупреждают соседей и вызывают аварийную службу.'
+        }
+      ]
+    },
+    {
+      id: 'q2', num: 2, block: 1, kind: 'hotspot',
+      img: 'img/hts_02_home_gas_water.jpg',
+      pinsKey: 'home',
+      title: 'Задание 2 · Определите бытовую аварию по правилу безопасности',
+      v: [
+        {
+          caseText: 'На какой схеме показано уже начавшееся возгорание электроприбора, при котором запрещено применять воду до обесточивания (вода проводит ток), а при малом очаге после отключения применяют ОУ или ОП?',
+          correctPin: 'short_circuit',
+          explain: 'Это точка №3 (низ-лево) — возгорание/короткое замыкание электроприбора: главный приоритет при пожаре — эвакуация и 101/112; при небольшом очаге сначала обесточить, водой под напряжением не тушить.'
+        },
+        {
+          caseText: 'На какой схеме показана авария, при которой смертельную опасность представляет даже выключение уже горящего освещения и звонок по телефону внутри помещения?',
+          correctPin: 'gas_leak',
+          explain: 'Это точка №1 (верх-лево) — утечка бытового газа: искра при размыкании выключателя или от контактов телефона способна воспламенить газовоздушную смесь.'
+        }
+      ]
+    },
+    {
+      id: 'q3', num: 3, block: 1, kind: 'order',
+      img: 'img/hts_02_home_gas_water.jpg',
+      title: 'Задание 3 · Соберите алгоритм при утечке газа (1 → 5)',
+      v: [
+        {
+          caseText: 'Вы вошли в квартиру и почувствовали резкий запах бытового газа. Расставьте 5 этапов действий МЧС в строго правильной последовательности (1 → 5):',
+          steps: [
+            { id: 'g1', text: 'Не включать и не выключать свет/технику, не пользоваться огнём и не звонить в помещении.' },
+            { id: 'g2', text: 'При безопасном доступе перекрыть газовые краны на плите и квартирной подводке.' },
+            { id: 'g3', text: 'Распахнуть окна и двери для создания сквозняка и проветривания.' },
+            { id: 'g4', text: 'Вывести всех находящихся в квартире людей на улицу.' },
+            { id: 'g5', text: 'С улицы позвонить по номеру 104 или 112 и дождаться аварийную службу.' }
+          ],
+          shuffledIdx: [2, 4, 0, 3, 1],
+          explain: 'Строгий порядок при утечке газа: исключить искру → при безопасном доступе перекрыть квартирные краны → открыть окна на сквозняк → вывести людей на улицу → с улицы вызвать 104 или 112.'
+        },
+        {
+          caseText: 'На кухне зашипела газовая подводка и появился сильный запах одоранта. Соберите верный порядок действий от первого к последнему (1 → 5):',
+          steps: [
+            { id: 'h1', text: 'Исключить любую искру: не включать и не выключать свет/вытяжку и не звонить внутри.' },
+            { id: 'h2', text: 'Прекратить работу плиты и при безопасном доступе перекрыть квартирный газовый кран.' },
+            { id: 'h3', text: 'Открыть настежь окна и двери, обеспечив сквозное проветривание.' },
+            { id: 'h4', text: 'Немедленно вывести всех жильцов из загазованной квартиры на улицу.' },
+            { id: 'h5', text: 'Из безопасной зоны вне квартиры вызвать 104 / 112 и встретить специалистов.' }
+          ],
+          shuffledIdx: [3, 0, 4, 1, 2],
+          explain: 'Сначала запрет искры (включая выключение света и звонок), затем безопасное перекрытие квартирного крана, сквозное проветривание, эвакуация людей и вызов 104/112 с улицы.'
+        }
+      ]
+    },
+    // Block 2 (q4..q6)
+    {
+      id: 'q4', num: 4, block: 2, kind: 'choice',
+      img: 'img/hts_03_electric_step.jpg',
+      title: 'Задание 4 · Физика шагового напряжения и бытовой ток 220 В',
+      v: [
+        {
+          caseText: 'Во время грозы примерно в 5 метрах от школьника на мокрый асфальт упал оборванный провод ЛЭП. Почему нельзя отбегать широкими шагами и как именно следует выходить из опасной зоны?',
+          opts: [
+            { id: 'ok', text: 'Широкий шаг увеличивает разность потенциалов между стопами; выходить «гусиным шагом» — пятка к носку без отрыва подошв от земли.' },
+            { id: 'b', text: 'Опасная зона растекания ограничена строго 4 метрами, поэтому с 5 метров нужно быстро отбежать, не касаясь руками земли.' },
+            { id: 'c', text: 'Разность потенциалов не зависит от ширины шага, но бег повышает риск поскользнуться; нужно идти обычным медленным шагом.' },
+            { id: 'd', text: 'Выходить нужно только после того, как провод перестанет искрить, передвигаясь короткими шагами с высоким подъёмом стоп.' }
+          ],
+          explain: 'Вокруг провода ЛЭП минимальная дистанция недопущения приближения — не менее 8 м (на мокрой земле шире, гарантированной границы нет). Чем шире шаг, тем больше разность потенциалов; «гусиный шаг» без отрыва подошв уменьшает шаговое напряжение.'
+        },
+        {
+          caseText: 'В помещении человек схватился за повреждённый кабель бытовой сети 220 В и не может разжать руку из-за судороги. Какие действия школьника правильны по Блоку 2?',
+          opts: [
+            { id: 'ok', text: 'Не касаться руками: позвать взрослых, вызвать 112/103 и при безопасном доступе отключить автомат в электрощитке.' },
+            { id: 'b', text: 'Быстро схватить пострадавшего за сухую куртку обеими руками и оттянуть от провода, после чего сразу проверить дыхание.' },
+            { id: 'c', text: 'Самостоятельно отбросить провод любым подручным предметом, а скорую 112 вызывать только если человек потерял сознание.' },
+            { id: 'd', text: 'Сначала проверить наличие дыхания за 10 с, прикоснувшись к плечу пострадавшего, и только потом искать электрощиток в коридоре.' }
+          ],
+          explain: 'Касаться пострадавшего под током голыми руками смертельно опасно (судорожный захват). Школьник не должен самостоятельно лезть к проводу: позвать взрослых, вызвать 112/103 и только при безопасном доступе обесточить сеть через щиток.'
+        }
+      ]
+    },
+    {
+      id: 'q5', num: 5, block: 2, kind: 'hotspot',
+      img: 'img/hts_03_electric_step.jpg',
+      pinsKey: 'elec',
+      title: 'Задание 5 · Определите правило электробезопасности по механизму защиты',
+      v: [
+        {
+          caseText: 'На какой схеме показан способ передвижения, уменьшающий расстояние между стопами и снижающий разность потенциалов (шаговое напряжение) при выходе из зоны растекания тока?',
+          correctPin: 'goose_step',
+          explain: 'Это точка №2 (верх-право) — выход «гусиным» (шаркающим) шагом: пятка приставляется вплотную к носку опорной ноги без отрыва подошв от земли.'
+        },
+        {
+          caseText: 'На какой схеме показано действие с бытовым проводом 220 В, которое школьник НЕ должен выполнять самостоятельно, а обязан сначала позвать взрослых и вызвать 112/103?',
+          correctPin: 'dry_stick',
+          explain: 'Это точка №3 (низ-лево) — отведение бытового провода 220 В сухим диэлектриком. Школьнику запрещено самому трогать провод или пострадавшего: сначала позвать взрослых, вызвать 112/103 и только при безопасном доступе отключить автомат (отвести бытовой провод сухим диэлектриком может взрослый — и строго не при ЛЭП!).'
+        }
+      ]
+    },
+    {
+      id: 'q6', num: 6, block: 2, kind: 'choice',
+      img: 'img/hts_03_electric_step.jpg',
+      title: 'Задание 6 · Сложные сценарии: ЛЭП на улице и наблюдение после электротравмы',
+      v: [
+        {
+          caseText: 'Очевидец увидел человека без сознания в 3 метрах от оборванного провода ЛЭП на улице. Почему нельзя немедленно подбежать к нему, чтобы начать СЛР 30:2?',
+          opts: [
+            { id: 'ok', text: 'Ближе 8 м у ЛЭП смертельно опасно без отключения линии: отойти, не пускать прохожих, позвонить 112 и ждать специалистов.' },
+            { id: 'b', text: 'Оказать помощь на месте можно, если сначала отвести оборванный провод ЛЭП сухой деревянной палкой, стоя на сухом диэлектрике.' },
+            { id: 'c', text: 'Подходить нельзя только в дождь; на сухом асфальте в резиновой обуви допустимо быстро оттащить пострадавшего на 9 метров от провода.' },
+            { id: 'd', text: 'СЛР можно начать через 1–2 минуты после обрыва, когда защита на подстанции автоматически снимет напряжение с упавшей линии.' }
+          ],
+          explain: 'При обрыве ЛЭП приближаться ближе 8 м к проводу и пострадавшему без официального отключения линии специалистами смертельно опасно — ни сухая палка, ни обычная обувь от высокого напряжения не защищают.'
+        },
+        {
+          caseText: 'После освобождения от бытового электротока 220 В подросток в сознании, нормально дышит и жалуется лишь на лёгкую слабость. Какое решение правильно по Блоку 2?',
+          opts: [
+            { id: 'ok', text: 'Вызвать скорую 112/103 и вести постоянное наблюдение до передачи врачам: возможны отсроченные нарушения сердца и скрытые ожоги.' },
+            { id: 'b', text: 'Ограничиться наблюдением дома в течение 2 часов и вызывать скорую 112/103 только при повторном ухудшении самочувствия подростка.' },
+            { id: 'c', text: 'Вызвать скорую 112/103, но оставить подростка отдыхать одного в комнате, так как при сохранённом сознании наблюдение не требуется.' },
+            { id: 'd', text: 'Отпустить пострадавшего домой со взрослым, так как при ясном сознании и ровном дыхании отсроченных осложнений не возникает.' }
+          ],
+          explain: 'Коварство электротравмы — риск отсроченных нарушений работы сердца и скрытых внутренних ожогов при кажущемся благополучии. Вызов скорой 112/103 и постоянное наблюдение до передачи медикам обязательны.'
+        }
+      ]
+    },
+    // Block 3 (q7..q9)
+    {
+      id: 'q7', num: 7, block: 3, kind: 'choice',
+      img: 'img/hts_04_sim_rules.jpg',
+      title: 'Задание 7 · Критерии СИМ vs «Мопед» и ответственность по КоАП',
+      v: [
+        {
+          caseText: 'После 1 марта 2027 года старшеклассник выехал на тротуар без прав на двухколёсном электросамокате с двигателем номинальной мощностью 0,5 кВт и конструктивной скоростью 45 км/ч. Как квалифицирует его ПДД в ред. ПП РФ № 1622?',
+          opts: [
+            { id: 'ok', text: 'Двухколёсное ТС >0,25 и <4 кВт со скоростью ≤50 км/ч — мопед: нужны права «М» (или иная категория без ограничений), тротуар запрещён.' },
+            { id: 'b', text: 'Устройство остаётся СИМ, если старшеклассник включил программный ограничитель до 25 км/ч и масса самоката не превышает 35 кг.' },
+            { id: 'c', text: 'Такой аппарат относится к мопедам, но на тротуаре без прав им разрешено управлять с 16 лет при отсутствии велосипедной дорожки.' },
+            { id: 'd', text: 'По ПП РФ № 1622 категория «Мопед» начинается только с мощности двигателя 1,0 кВт, поэтому на 0,5 кВт права категории «М» не нужны.' }
+          ],
+          explain: 'По п. 1.2 ПДД (в ред. ПП РФ № 1622 с 01.03.2027) СИМ — электродвигатель >0,1 и ≤0,25 кВт и скорость ≤25 км/ч. Двухколёсное ТС мощностью >0,25 и <4 кВт и скоростью ≤50 км/ч — мопед (права категории «М» или иная открытая категория без медограничений, тротуар запрещён).'
+        },
+        {
+          caseText: 'Совершеннолетний водитель с открытой категорией «B» остановлен в состоянии опьянения за рулём двухколёсного электроаппарата 0,35 кВт (конструктивная скорость 40 км/ч — мопед). Какова санкция по ч. 1 ст. 12.8 КоАП РФ?',
+          opts: [
+            { id: 'ok', text: 'За управление мопедом в опьянении при наличии прав предусмотрены штраф 45 000 ₽ и лишение права управления на 1,5–2 года.' },
+            { id: 'b', text: 'Поскольку это двухколёсный электротранспорт, применяется ч. 3 ст. 12.29 КоАП: штраф 1 000–1 500 ₽ без лишения прав категории «B».' },
+            { id: 'c', text: 'Назначается штраф 45 000 ₽, но лишение распространяется только на категорию «М», а права категории «B» на автомобиль сохраняются.' },
+            { id: 'd', text: 'Применяется ч. 2 ст. 12.30 КоАП со штрафом 1 500 ₽, если движение в состоянии опьянения не повлекло ДТП или вреда здоровью.' }
+          ],
+          explain: 'Двухколёсное ТС >0,25 и <4 кВт со скоростью ≤50 км/ч юридически является мопедом. Управление им в состоянии опьянения при наличии прав подпадает под ч. 1 ст. 12.8 КоАП РФ: штраф 45 000 ₽ и лишение права управления ТС на 1,5–2 года.'
+        }
+      ]
+    },
+    {
+      id: 'q8', num: 8, block: 3, kind: 'hotspot',
+      img: 'img/hts_04_sim_rules.jpg',
+      pinsKey: 'sim',
+      title: 'Задание 8 · Определите норму ПДД для СИМ по юридическому условию',
+      v: [
+        {
+          caseText: 'На какой схеме показано требование п. 24.8 ПДД, нарушение которого влечёт штраф 800 ₽ по ч. 2 ст. 12.29 КоАП, а с 01.03.2027 при отсутствии специальных велопереездов и велопешеходных переходов пересечение выполняется после спешивания?',
+          correctPin: 'sim_dismount',
+          explain: 'Это точка №2 (верх-право) — обязательное спешивание на обычном пешеходном переходе («зебре»); с 01.03.2027 дополнительно предусмотрены специальные велопереезды и велопешеходные переходы.'
+        },
+        {
+          caseText: 'На какой схеме отражено разграничение категорий с 01.03.2027 (ПП РФ № 1622) по совокупности признаков: вид ТС, номинальная мощность двигателя (>0,1–0,25 кВт vs >0,25–4 кВт) и конструктивная скорость (≤25 vs ≤50 км/ч)?',
+          correctPin: 'sim_vs_moped',
+          explain: 'Это точка №1 (верх-лево) — юридическое разграничение СИМ (>0,1 и ≤0,25 кВт, ≤25 км/ч) и мопеда (2–3-колёсное ТС для 1–2 человек, >0,25 и <4 кВт, ≤50 км/ч) с 01.03.2027.'
+        }
+      ]
+    },
+    {
+      id: 'q9', num: 9, block: 3, kind: 'choice',
+      img: 'img/hts_04_sim_rules.jpg',
+      title: 'Задание 9 · Возрастной запрет и поправки ПП РФ № 1622 (с 01.03.2027)',
+      v: [
+        {
+          caseText: 'В апреле 2027 года (уже после вступления в силу ПП РФ № 1622) 15-летний подросток едет на электросамокате (0,2 кВт, 22 кг) по общедоступному тротуару, где нет велодорожки. Как он обязан поступить по новой редакции ПДД?',
+          opts: [
+            { id: 'ok', text: 'После 01.03.2027 лицо младше 16 лет не вправе ехать на СИМ по общедоступному тротуару — нужно прекратить поездку и вести устройство рядом.' },
+            { id: 'b', text: 'Он вправе продолжить движение по тротуару, если снизит скорость до пешеходной, будет уступать пешеходам и не выедет на проезжую часть.' },
+            { id: 'c', text: 'Поскольку масса самоката 22 кг (не более 35 кг) и нет велодорожки, 15-летнему разрешено ехать по тротуару со скоростью до 20 км/ч.' },
+            { id: 'd', text: 'С 01.03.2027 запрет до 16 лет действует только на проезжей части дорог, а по тротуарам и паркам 15-летним ездить по-прежнему разрешено.' }
+          ],
+          explain: 'С 01.03.2027 по ПП РФ № 1622 движение лиц младше 16 лет на СИМ на территориях общего пользования (включая тротуары, улицы и парки) полностью запрещено — подросток обязан прекратить поездку и вести СИМ рядом.'
+        },
+        {
+          caseText: 'В какой строке ВСЕ три ограничения для СИМ по Постановлению Правительства РФ от 28.11.2026 № 1622 (вступает в силу с 1 марта 2027 г.) указаны верно?',
+          opts: [
+            { id: 'ok', text: 'Запрет лицам младше 16 лет на территориях общего пользования, запрет пассажиров и запрет тротуаров/пешеходных дорожек и зон для коммерческой доставки.' },
+            { id: 'b', text: 'Запрет лицам младше 16 лет только на проезжей части, запрет пассажиров и запрет тротуаров/пешеходных дорожек и зон для коммерческой доставки.' },
+            { id: 'c', text: 'Запрет лицам младше 16 лет на территориях общего пользования, разрешение одного пассажира до 7 лет и запрет тротуаров для коммерческой доставки.' },
+            { id: 'd', text: 'Запрет лицам младше 16 лет на территориях общего пользования, запрет пассажиров и запрет тротуаров для любых СИМ независимо от массы и цели.' }
+          ],
+          explain: 'ПП РФ № 1622 (с 01.03.2027) запрещает движение лиц младше 16 лет на СИМ на территориях общего пользования, прямо запрещает перевозку пассажиров, запрещает коммерческую доставку на СИМ по тротуарам, пешеходным дорожкам и пешеходным зонам и вводит стоянку в обозначенных местах.'
+        }
+      ]
+    },
+    // Block 4 (q10..q12)
+    {
+      id: 'q10', num: 10, block: 4, kind: 'hotspot',
+      img: 'img/hts_05_pedestrian_dtp.jpg',
+      pinsKey: 'dtp',
+      title: 'Задание 10 · Определите правило дорожной безопасности по норме ПДД',
+      v: [
+        {
+          caseText: 'На какой схеме показаны требования п. 7.2 и п. 2.3.4 ПДД РФ с минимальной дистанцией знака 15 м в населённом пункте и 30 м вне его и световозвращающей одеждой (с 01.03.2027 — ГОСТ 12.4.281-2021)?',
+          correctPin: 'triangle_vest',
+          explain: 'Это точка №3 (низ-лево) — знак аварийной остановки (≥15 м в населённом пункте / ≥30 м вне его по п. 7.2) и обязательный световозвращающий жилет/куртка вне населённого пункта в темноте (п. 2.3.4).'
+        },
+        {
+          caseText: 'На какой схеме показано правило п. 4.1 ПДД РФ об обязательных световозвращателях вне населённых пунктов при переходе дороги и движении по обочине/краю проезжей части в темноте или при недостаточной видимости?',
+          correctPin: 'ped_reflector',
+          explain: 'Это точка №1 (верх-лево) — световозвращающие элементы и движение по обочине/краю проезжей части навстречу транспорту при отсутствии тротуара и дорожек (п. 4.1 ПДД РФ).'
+        }
+      ]
+    },
+    {
+      id: 'q11', num: 11, block: 4, kind: 'order',
+      img: 'img/hts_05_pedestrian_dtp.jpg',
+      title: 'Задание 11 · Соберите алгоритм действий при ДТП (1 → 5)',
+      v: [
+        {
+          caseText: 'Вы школьник-очевидец ДТП на загородной трассе: одна машина на полосе, признаков пожара нет, внутри есть пострадавший. Расставьте 5 безопасных шагов очевидца в верном порядке (1 → 5):',
+          steps: [
+            { id: 'd1', text: 'Обеспечить личную безопасность и увести людей с проезжей части за отбойник или далеко на обочину.' },
+            { id: 'd2', text: 'Оценить обстановку на угрозы (огонь, топливо, поток машин) и привлечь взрослых.' },
+            { id: 'd3', text: 'Позвонить 112: назвать адрес/километр трассы, число и состояние пострадавших, наличие огня/зажатых.' },
+            { id: 'd4', text: 'Если безопасно — провести обзорный осмотр на кровотечение (опасное остановить сразу) и проверить сознание/дыхание, не перемещая без предусмотренных оснований.' },
+            { id: 'd5', text: 'Выполнять указания диспетчера 112, оказать доступную помощь в пределах подготовки и ждать службы.' }
+          ],
+          shuffledIdx: [3, 0, 4, 1, 2],
+          explain: 'Школьник-очевидец не выходит на полосу ставить знак: личная безопасность и уход за отбойник → оценка угроз и привлечение взрослых → звонок 112 → безопасный обзорный осмотр без необоснованного перемещения → помощь по указаниям 112 и ожидание служб.'
+        },
+        {
+          caseText: 'Вы причастный к ДТП водитель: есть пострадавший в салоне, место безопасно. Соберите верный порядок действий водителя (п. 2.5–2.6 ПДД и Приказ № 220н) от первого к последнему (1 → 5):',
+          steps: [
+            { id: 'e1', text: 'Остановить ТС, включить «аварийку», надеть жилет (вне нас. пункта в темноте или при ограниченной/недостаточной видимости) и вывести пассажиров за отбойник.' },
+            { id: 'e2', text: 'Выставить знак аварийной остановки (не ближе 15 м в населённом пункте / 30 м вне его).' },
+            { id: 'e3', text: 'Провести ранний обзорный осмотр пострадавшего на кровотечение (опасное остановить сразу) и оценить угрозы, не перемещая без предусмотренных оснований.' },
+            { id: 'e4', text: 'Вызвать 112 / скорую и полицию, сообщив точное место, число и состояние пострадавших.' },
+            { id: 'e5', text: 'Продолжать первую помощь и сохранить относящиеся к ДТП предметы и следы до прибытия служб.' }
+          ],
+          shuffledIdx: [2, 4, 0, 3, 1],
+          explain: 'Порядок действий водителя при ДТП с пострадавшим: остановка/аварийка/жилет/увод пассажиров → знак ≥15/30 м → ранний обзорный осмотр на кровотечение и оценка угроз без необоснованного извлечения → вызов 112/скорой/полиции → первая помощь и сохранение следов ДТП.'
+        }
+      ]
+    },
+    {
+      id: 'q12', num: 12, block: 4, kind: 'choice',
+      img: 'img/hts_06_fatal_errors.jpg',
+      title: 'Задание 12 · Разбор критических ошибок при ДТП и бытовых авариях',
+      v: [
+        {
+          caseText: 'После удара на трассе водитель остался в салоне без огня и запаха топлива, жалуется на боль в спине; место безопасно. Очевидцы хотят немедленно вытащить его на асфальт и остаться рядом на полосе. Какие две ошибки они допускают?',
+          opts: [
+            { id: 'ok', text: 'Если место безопасно и помощь возможна в салоне, пострадавшего не перемещают (риск травмы позвоночника), а с полосы нужно уйти за отбойник.' },
+            { id: 'b', text: 'Пострадавшего с болью в спине действительно не перемещают, но очевидцы должны остаться на полосе вокруг машины, чтобы предупреждать водителей.' },
+            { id: 'c', text: 'С полосы нужно уйти за отбойник, однако любого пострадавшего с болью в спине всегда извлекают из салона сразу, чтобы уложить на ровный асфальт.' },
+            { id: 'd', text: 'Если на автомобиле включена аварийная сигнализация и выставлен знак за 30 м, находиться на полосе рядом с машиной и извлекать водителя безопасно.' }
+          ],
+          explain: 'Если место безопасно и помощь можно оказать в салоне, пострадавшего без необходимости не перемещают (риск усугубить скрытую травму позвоночника); уход с проезжей части за отбойник защищает от вторичного наезда.'
+        },
+        {
+          caseText: 'Сопоставьте все 4 схемы на карточке опасных ошибок с правилами Блоков 1–4. Какое утверждение верно объясняет ВСЕ четыре ситуации?',
+          opts: [
+            { id: 'ok', text: '№1 искра в газе от выключателя/телефона; №2 вода проводит ток; №3 пассажир и «зебра» в наушниках; №4 риск вторичного наезда без жилета и знака.' },
+            { id: 'b', text: '№1 свет нужно выключить и выйти; №2 вода проводит ток; №3 пассажир и «зебра» в наушниках; №4 риск вторичного наезда без жилета и знака.' },
+            { id: 'c', text: '№1 искра в газе от выключателя/телефона; №2 водой тушат после 10 с; №3 пассажир и «зебра» в наушниках; №4 риск вторичного наезда без жилета и знака.' },
+            { id: 'd', text: '№1 искра в газе от выключателя/телефона; №2 вода проводит ток; №3 пассажир и «зебра» в наушниках; №4 вне населённого пункта достаточно знака в 15 м.' }
+          ],
+          explain: 'Все 4 схемы — критические ошибки: №1 искра в газе от выключателя/телефона; №2 тушение необесточенного электроприбора водой; №3 пассажир на СИМ, неспешивание на «зебре» и наушники; №4 ожидание на полосе трассы без жилета, знака ≥30 м и ухода за отбойник.'
+        }
+      ]
+    }
+  ];
+
+  const SCREENS = [
+    { type: 'start' },
+    { type: 'note', blockIndex: 0 },
+    { type: 'question', qIndex: 0 },
+    { type: 'question', qIndex: 1 },
+    { type: 'question', qIndex: 2 },
+    { type: 'note', blockIndex: 1 },
+    { type: 'question', qIndex: 3 },
+    { type: 'question', qIndex: 4 },
+    { type: 'question', qIndex: 5 },
+    { type: 'note', blockIndex: 2 },
+    { type: 'question', qIndex: 6 },
+    { type: 'question', qIndex: 7 },
+    { type: 'question', qIndex: 8 },
+    { type: 'note', blockIndex: 3 },
+    { type: 'question', qIndex: 9 },
+    { type: 'question', qIndex: 10 },
+    { type: 'question', qIndex: 11 },
+    { type: 'summary' }
+  ];
+
+  const saved = loadSession();
+  const state = {
+    variant: saved ? saved.variant : initialVariant(),
+    screen: saved ? Math.min(saved.screen || 0, SCREENS.length - 1) : 0,
+    studentName: saved ? (saved.studentName || '') : '',
+    studentClass: saved ? (saved.studentClass || '8А') : '8А',
+    started: saved ? !!saved.started : false,
+    startedAt: saved ? saved.startedAt : null,
+    finishedAt: saved ? saved.finishedAt : null,
+    notesChecked: saved ? (saved.notesChecked || {}) : {},
+    answers: saved ? (saved.answers || {}) : {},
+    locked: saved ? (saved.locked || {}) : {},
+    optOrders: saved ? (saved.optOrders || {}) : {},
+    draft: {},
+    orderDraft: [],
+    exploreHomePin: 'gas_leak',
+    exploreElecPin: 'wire_8m',
+    exploreSimPin: 'sim_vs_moped',
+    exploreDtpPin: 'ped_reflector'
+  };
+
+  function getPinsByKey(key) {
+    if (key === 'home') return HOME_PINS;
+    if (key === 'elec') return ELEC_PINS;
+    if (key === 'sim') return SIM_PINS;
+    if (key === 'dtp') return DTP_PINS;
+    return ERR_PINS;
+  }
+
+  function getOrderedOpts(q) {
+    const vIdx = state.variant === 1 ? 1 : 0;
+    const base = q.v[vIdx].opts;
+    const key = `${vIdx}_${q.id}`;
+    if (!state.optOrders[key] || state.optOrders[key].length !== base.length) {
+      const idxs = base.map((_, i) => i);
+      for (let i = idxs.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [idxs[i], idxs[j]] = [idxs[j], idxs[i]];
+      }
+      state.optOrders[key] = idxs;
+      if (state.started) saveSession();
+    }
+    return state.optOrders[key].map((i) => base[i]);
+  }
+
+  function isQCorrect(q) {
+    const vData = q.v[state.variant];
+    const ans = state.answers[q.id];
+    if (q.kind === 'choice') return ans === 'ok';
+    if (q.kind === 'hotspot') return ans === vData.correctPin;
+    if (q.kind === 'order') return Array.isArray(ans) && ans.join(',') === vData.steps.map((s) => s.id).join(',');
+    return false;
+  }
+
+  function computeScore() {
+    const list = QUESTIONS.map((q) => isQCorrect(q));
+    return { list, total: list.filter(Boolean).length };
+  }
+
+  function gradeMeta(score) {
+    if (score >= 11) return { label: '«5»', cls: 'grade-5' };
+    if (score >= 9) return { label: '«4»', cls: 'grade-4' };
+    if (score >= 7) return { label: '«3»', cls: 'grade-3' };
+    return { label: '«2»', cls: 'grade-2' };
+  }
+
+  function renderNavRow(showBack, nextLabel, nextAction, nextDisabled) {
+    return `<div class="nav-row">
+      ${showBack ? '<button type="button" class="btn" id="backBtn">← Назад</button>' : '<span></span>'}
+      <button type="button" class="btn primary" id="nextBtn" data-action="${nextAction}" ${nextDisabled ? 'disabled' : ''}>${nextLabel}</button>
+    </div>`;
+  }
+
+  let lastRenderedScreen = -1;
+
+  function render() {
+    const app = document.getElementById('app');
+    const screenChanged = state.screen !== lastRenderedScreen;
+    const savedY = screenChanged ? 0 : (window.scrollY || window.pageYOffset || 0);
+    const totalScreens = SCREENS.length;
+    const scr = SCREENS[state.screen];
+
+    document.getElementById('stepLabel').textContent = `Экран ${state.screen + 1} из ${totalScreens}`;
+    document.getElementById('progressFill').style.width = `${Math.round(((state.screen + 1) / totalScreens) * 100)}%`;
+
+    let html = '';
+
+    if (scr.type === 'start') {
+      const classes = ['8А','8Б','8В','8Г','8Д','9А','9Б','9В','9Г','10А','10Б','11А','11Б'];
+      const canStart = state.studentName.trim().length >= 2 && (state.variant === 0 || state.variant === 1);
+      html = `<section class="splash">
+        <div class="stage-card">
+          <div class="media-box"><img src="img/hts_01_cover.jpg" alt="Безопасность в быту и на дороге: спешивание с СИМ на зебре и световозвращающие элементы"></div>
+          <div class="stage-caption">
+            <span>Полный конспект в тетрадь (~2–2,5 стр., 4 блока) + 12 ситуационных заданий</span>
+            <span>~40 мин (полный урок) · 1 вкладка · 0 ₽ · МЧС и ПДД РФ (с ПП РФ № 1622)</span>
+          </div>
+        </div>
+        <div class="side-card">
+          <div class="kicker accent">ОБЗР · 8–10 классы · Безопасность в быту и на транспорте (КТП БЖ №2–4, 6–7)</div>
+          <h1>Бытовые аварии (газ, вода, ток), ПДД для СИМ и действия при ДТП</h1>
+          <p><strong>Порядок работы на урок:</strong> изучите схемы действий при утечке газа, прорыве воды, шаговом напряжении, правила ПДД для СИМ (включая реформу с 1 марта 2027 г.) и алгоритм при ДТП, запишите в тетрадь все 4 блока конспекта (~2–2,5 стр.), решите 12 практических задач и покажите учителю итоговый цветной экран рядом с открытой тетрадью.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="studentNameInput">Фамилия и имя</label>
+              <input id="studentNameInput" class="input" type="text" maxlength="40" placeholder="Например: Соколов Артём" value="${escHtml(state.studentName)}" ${state.started ? 'disabled' : ''}>
+            </div>
+            <div class="field">
+              <label for="studentClassSelect">Класс</label>
+              <select id="studentClassSelect" class="select" ${state.started ? 'disabled' : ''}>
+                ${classes.map((c) => `<option value="${c}" ${state.studentClass === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Выберите свой вариант (1 или 2)</label>
+            <div class="variant-pick-row">
+              <button type="button" class="var-btn ${state.variant === 0 ? 'selected' : ''}" data-pickvar="0" ${state.started ? 'disabled' : ''}>Вариант 1</button>
+              <button type="button" class="var-btn ${state.variant === 1 ? 'selected' : ''}" data-pickvar="1" ${state.started ? 'disabled' : ''}>Вариант 2</button>
+            </div>
+          </div>
+          <div class="privacy-note">
+            <strong>Приватность (ФЗ-152):</strong> ФИО и класс никуда в сеть не отправляются — остаются только на вашем экране для показа учителю. Порядок ответов перемешивается индивидуально.
+          </div>
+          ${renderNavRow(false, state.started ? 'Продолжить урок →' : 'Начать урок →', 'startLesson', !canStart)}
+        </div>
+      </section>`;
+    } else if (scr.type === 'note') {
+      const b = BLOCKS[scr.blockIndex];
+      const checked = !!state.notesChecked[b.id];
+      let pins = HOME_PINS, activeId = state.exploreHomePin;
+      if (b.mode === 'explore_elec') { pins = ELEC_PINS; activeId = state.exploreElecPin; }
+      else if (b.mode === 'explore_sim') { pins = SIM_PINS; activeId = state.exploreSimPin; }
+      else if (b.mode === 'explore_dtp') { pins = DTP_PINS; activeId = state.exploreDtpPin; }
+      const activePin = pins.find((p) => p.id === activeId) || pins[0];
+      const pinsHtml = pins.map((p) => `<button type="button" class="pin ${p.id === activePin.id ? 'active' : ''}" style="left:${p.x}%;top:${p.y}%" data-explore="${b.mode}:${p.id}" title="${escHtml(p.name)}">${p.n}</button>`).join('');
+      const pinInfoHtml = `<div class="pin-info"><strong>${activePin.n}. ${activePin.name}</strong><span>${activePin.desc}</span></div>`;
+
+      html = `<section class="spread">
+        <div class="stage-card">
+          <div class="media-box"><img src="${b.img}" alt="${escHtml(b.title)}">${pinsHtml}</div>
+          ${pinInfoHtml}
+          <div class="stage-caption"><span>${b.captionLeft}</span><span>${b.captionRight}</span></div>
+        </div>
+        <div class="side-card">
+          <div class="kicker accent">Конспект в тетрадь · ${b.est}</div>
+          <h2>${b.title}</h2>
+          <div class="notebook-box">
+            <div class="notebook-head">
+              <span class="notebook-title">Записать в тетрадь полностью</span>
+              <span class="badge accent">Блок ${b.id} из 4</span>
+            </div>
+            <ul class="term-list">
+              ${b.terms.map(([t, d]) => `<li class="term-item"><strong>${t}</strong> — ${d}</li>`).join('')}
+            </ul>
+          </div>
+          <label class="check-copy ${checked ? 'checked' : ''}">
+            <input type="checkbox" id="noteCheck" data-block="${b.id}" ${checked ? 'checked' : ''}>
+            <span>Записал(а) все пункты Блока ${b.id} в тетрадь</span>
+          </label>
+          ${renderNavRow(true, `К заданиям Блока ${b.id} →`, 'goNext', !checked)}
+        </div>
+      </section>`;
+    } else if (scr.type === 'question') {
+      const q = QUESTIONS[scr.qIndex];
+      const vData = q.v[state.variant];
+      const locked = !!state.locked[q.id];
+      const isOk = locked && isQCorrect(q);
+      const isLastQ = scr.qIndex === QUESTIONS.length - 1;
+      const explainText = vData.explain || q.explain;
+
+      let stageExtra = '', rightBody = '', canConfirm = false;
+
+      if (q.kind === 'choice') {
+        const cur = locked ? state.answers[q.id] : state.draft[q.id];
+        const opts = getOrderedOpts(q);
+        canConfirm = !!cur;
+        if (Q_REF_PINS[q.id]) {
+          stageExtra = Q_REF_PINS[q.id].map((p) => `<span class="pin static" style="left:${p.x}%;top:${p.y}%">${p.n}</span>`).join('');
+        }
+        rightBody = `<div class="choices">
+          ${opts.map((o, i) => {
+            let cls = '';
+            if (locked) { if (o.id === 'ok') cls = 'revealed-ok'; else if (o.id === cur) cls = 'revealed-bad'; }
+            else if (cur === o.id) cls = 'selected';
+            return `<button type="button" class="choice-btn ${cls}" data-pick="${q.id}:${o.id}" ${locked ? 'disabled' : ''}>
+              <span class="choice-mark">${String.fromCharCode(1040 + i)}</span><span>${o.text}</span>
+            </button>`;
+          }).join('')}
+        </div>`;
+      } else if (q.kind === 'hotspot') {
+        const pins = getPinsByKey(q.pinsKey);
+        const cur = locked ? state.answers[q.id] : state.draft[q.id];
+        canConfirm = !!cur;
+        const chosenPin = pins.find((p) => p.id === cur);
+        stageExtra = pins.map((p) => {
+          let cls = '';
+          if (locked) { if (p.id === vData.correctPin) cls = 'ok'; else if (p.id === cur) cls = 'bad'; }
+          else if (p.id === cur) cls = 'active';
+          return `<button type="button" class="pin ${cls}" style="left:${p.x}%;top:${p.y}%" data-pinpick="${q.id}:${p.id}" ${locked ? 'disabled' : ''}>${p.n}</button>`;
+        }).join('');
+        rightBody = `<div class="rule-strip"><strong>Выбрано на карточке:</strong> ${chosenPin ? `точка №${chosenPin.n}` : 'кликните по цифре прямо на рисунке слева (или ниже).'}</div>
+        <div class="variants">
+          ${pins.map((p) => {
+            let cls = '';
+            if (locked) { if (p.id === vData.correctPin) cls = 'ok'; else if (p.id === cur) cls = 'bad'; }
+            else if (p.id === cur) cls = 'selected';
+            return `<button type="button" class="btn small-btn ${cls}" style="${cls==='ok'?'background:var(--ok-bg);border-color:var(--ok-line)':cls==='bad'?'background:var(--warn-bg);border-color:var(--warn-line)':''}" data-pinpick="${q.id}:${p.id}" ${locked ? 'disabled' : ''}>№${p.n}</button>`;
+          }).join('')}
+        </div>`;
+      } else if (q.kind === 'order') {
+        const picked = locked ? (state.answers[q.id] || []) : state.orderDraft;
+        const allSteps = vData.steps;
+        const shuffled = vData.shuffledIdx.map((i) => allSteps[i]);
+        canConfirm = picked.length === allSteps.length;
+        if (Q_REF_PINS[q.id]) {
+          stageExtra = Q_REF_PINS[q.id].map((p) => `<span class="pin static" style="left:${p.x}%;top:${p.y}%">${p.n}</span>`).join('');
+        }
+        rightBody = `<div class="order-slots">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span class="small" style="font-weight:700;color:#ffd285">Ваш порядок (${picked.length} из ${allSteps.length}):</span>
+            ${!locked && picked.length > 0 ? '<button type="button" class="btn small-btn" id="clearOrderBtn">Сбросить</button>' : ''}
+          </div>
+          ${picked.length === 0 ? '<div class="small">Нажимайте этапы ниже в порядке 1 → 5.</div>' : picked.map((sid, idx) => {
+            const st = allSteps.find((s) => s.id === sid);
+            const rowCls = locked ? (allSteps[idx].id === sid ? 'ok' : 'bad') : '';
+            return `<div class="order-row ${rowCls}"><span class="order-num">${idx + 1}</span><span>${st ? st.text : sid}</span></div>`;
+          }).join('')}
+        </div>
+        <div class="choices">
+          ${shuffled.map((st) => {
+            const used = picked.includes(st.id);
+            return `<button type="button" class="choice-btn ${used ? 'selected' : ''}" data-orderadd="${q.id}:${st.id}" ${locked || used ? 'disabled' : ''}>
+              <span class="choice-mark">${used ? picked.indexOf(st.id) + 1 : '+'}</span><span>${st.text}</span>
+            </button>`;
+          }).join('')}
+        </div>`;
+      }
+
+      html = `<section class="spread">
+        <div class="stage-card">
+          <div class="media-box"><img src="${vData.img || q.img}" alt="${escHtml(q.title)}">${stageExtra}</div>
+          <div class="stage-caption">
+            <span>Блок ${q.block} из 4 · Задание ${q.num} из ${QUESTIONS.length}</span>
+            <span>${locked ? 'Ответ зафиксирован' : (q.kind === 'hotspot' ? 'Кликните точку на карточке' : q.kind === 'order' ? 'Соберите порядок 1 → 5' : 'Выберите 1 точный ответ из 4')}</span>
+          </div>
+        </div>
+        <div class="side-card">
+          <div class="kicker">Проверка по карточке · ${q.num} / ${QUESTIONS.length}</div>
+          <h2>${q.title}</h2>
+          <div class="case-box">${vData.caseText}</div>
+          ${rightBody}
+          ${locked ? `<div class="outcome-box ${isOk ? 'ok' : 'bad'}">
+            <strong>${isOk ? 'Верно (+1 балл)' : 'Ошибка (0 баллов)'}</strong>
+            <p class="small" style="color:var(--ink)">${explainText}</p>
+          </div>` : ''}
+          ${renderNavRow(true, locked ? (isLastQ ? 'Показать итог →' : 'Дальше →') : 'Подтвердить', locked ? 'goNext' : `confirmQ:${q.id}`, !locked && !canConfirm)}
+        </div>
+      </section>`;
+    } else {
+      const { list, total } = computeScore();
+      const gm = gradeMeta(total);
+
+      html = `<section class="splash" style="max-width:1000px">
+        <div class="traffic-card ${gm.cls}" id="screenshotCard">
+          <div class="kicker" style="color:rgba(255,255,255,.82)">ОБЗР · БЫТОВЫЕ АВАРИИ, ПДД ДЛЯ СИМ И ДТП (40 МИН)</div>
+          <div class="report-rows">
+            <div class="report-row">
+              <span class="report-k">ФИО</span>
+              <span class="report-v" id="studentSummaryName">${escHtml(state.studentName)}</span>
+            </div>
+            <div class="report-row">
+              <span class="report-k">Класс</span>
+              <span class="report-v">${escHtml(state.studentClass)}</span>
+            </div>
+            <div class="report-row">
+              <span class="report-k">Вариант</span>
+              <span class="report-v">Вариант ${state.variant + 1}</span>
+            </div>
+            <div class="report-grade-row">
+              <div>
+                <div class="report-k">Оценка</div>
+                <div class="report-grade-sub">${total} из ${QUESTIONS.length}</div>
+              </div>
+              <div class="report-grade-big" id="scoreBig">${gm.label}</div>
+            </div>
+          </div>
+        </div>
+
+        <details class="cheat-details">
+          <summary>Показать подробный разбор и конспект</summary>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
+        <div class="oral-box">
+          <strong>Устный вопрос учителя (20 сек):</strong>
+          <p class="small" style="margin-top:4px;color:var(--ink)">«Почему при запахе газа нельзя даже выключать горящий свет, как выходить из 8-метровой зоны провода ЛЭП, чем СИМ отличается от мопеда по мощности (0,25 кВт), и почему при ДТП нельзя самовольно вытаскивать пострадавшего из машины без угрозы огня?»</p>
+        </div>
+
+        <details class="cheat-details">
+          <summary>Развернуть полный конспект урока (4 блока / 22 пункта) для проверки тетради</summary>
+          <div class="cheat-grid">
+            ${BLOCKS.map((b) => `<div class="term-item"><strong>${b.title}</strong><br>${b.terms.map(([t, d]) => `• <strong>${t}</strong> — ${d}`).join('<br>')}</div>`).join('')}
+          </div>
+        </details>
+
+        <div class="review-list">
+          ${QUESTIONS.map((q, idx) => {
+            const ok = list[idx];
+            const vData = q.v[state.variant];
+            return `<div class="review-card ${ok ? 'ok' : 'bad'}">
+              <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+                <strong>${q.num}. ${q.title.replace(/^Задание \d+ · /,'')}</strong>
+                <span class="badge ${ok ? 'ok' : 'bad'}">${ok ? 'Верно' : 'Ошибка'}</span>
+              </div>
+              <p class="small" style="color:var(--ink)">${vData.explain || q.explain}</p>
+            </div>`;
+          }).join('')}
+        </div>
+          </div>
+        </details>
+
+        <div class="nav-row">
+          <button type="button" class="btn" id="backBtn">← Вернуться к заданиям</button>
+          <span class="badge ok">Попытка зафиксирована · покажите экран учителю</span>
+        </div>
+      </section>`;
+    }
+
+    if (!screenChanged && savedY > 0) {
+      app.style.minHeight = `${app.offsetHeight}px`;
+    }
+    app.innerHTML = html;
+    bindEvents();
+    if (screenChanged) {
+      window.scrollTo(0, 0);
+      lastRenderedScreen = state.screen;
+    } else if (savedY > 0) {
+      window.scrollTo(0, savedY);
+      app.style.minHeight = '';
+    }
+  }
+
+  function bindEvents() {
+    const nameInput = document.getElementById('studentNameInput');
+    if (nameInput) {
+      nameInput.addEventListener('input', () => {
+        state.studentName = nameInput.value;
+        const nextBtn = document.getElementById('nextBtn');
+        if (nextBtn) nextBtn.disabled = !(state.studentName.trim().length >= 2 && (state.variant === 0 || state.variant === 1));
+      });
+    }
+    const classSel = document.getElementById('studentClassSelect');
+    if (classSel) {
+      classSel.addEventListener('change', () => { state.studentClass = classSel.value; });
+    }
+    document.querySelectorAll('[data-pickvar]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (state.started) return;
+        state.variant = Number(btn.getAttribute('data-pickvar'));
+        document.querySelectorAll('[data-pickvar]').forEach((b) => {
+          b.classList.toggle('selected', Number(b.getAttribute('data-pickvar')) === state.variant);
+        });
+        const nextBtn = document.getElementById('nextBtn');
+        if (nextBtn) nextBtn.disabled = !(state.studentName.trim().length >= 2 && (state.variant === 0 || state.variant === 1));
+      });
+    });
+
+    const noteCheck = document.getElementById('noteCheck');
+    if (noteCheck) {
+      noteCheck.addEventListener('change', () => {
+        const bid = Number(noteCheck.getAttribute('data-block'));
+        state.notesChecked[bid] = noteCheck.checked;
+        saveSession();
+        const lbl = noteCheck.closest('.check-copy');
+        if (lbl) lbl.classList.toggle('checked', noteCheck.checked);
+        const nextBtn = document.getElementById('nextBtn');
+        if (nextBtn) nextBtn.disabled = !noteCheck.checked;
+      });
+    }
+
+    document.querySelectorAll('[data-explore]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const [mode, pid] = el.getAttribute('data-explore').split(':');
+        if (mode === 'explore_home') state.exploreHomePin = pid;
+        else if (mode === 'explore_elec') state.exploreElecPin = pid;
+        else if (mode === 'explore_sim') state.exploreSimPin = pid;
+        else if (mode === 'explore_dtp') state.exploreDtpPin = pid;
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-pick]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const [qid, oid] = el.getAttribute('data-pick').split(':');
+        if (state.locked[qid]) return;
+        state.draft[qid] = oid;
+        document.querySelectorAll('[data-pick]').forEach((b) => {
+          b.classList.toggle('selected', b.getAttribute('data-pick') === `${qid}:${oid}`);
+        });
+        const nextBtn = document.getElementById('nextBtn');
+        if (nextBtn) nextBtn.disabled = false;
+      });
+    });
+
+    document.querySelectorAll('[data-pinpick]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const [qid, pid] = el.getAttribute('data-pinpick').split(':');
+        if (state.locked[qid]) return;
+        state.draft[qid] = pid;
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-orderadd]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const [qid, sid] = el.getAttribute('data-orderadd').split(':');
+        if (state.locked[qid] || state.orderDraft.includes(sid)) return;
+        state.orderDraft = state.orderDraft.concat(sid);
+        render();
+      });
+    });
+
+    const clearOrderBtn = document.getElementById('clearOrderBtn');
+    if (clearOrderBtn) {
+      clearOrderBtn.addEventListener('click', () => {
+        state.orderDraft = [];
+        render();
+      });
+    }
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => {
+        if (state.screen > 0) {
+          state.screen -= 1;
+          saveSession();
+          render();
+        }
+      });
+    }
+
+    const nextBtn = document.getElementById('nextBtn');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        const action = nextBtn.getAttribute('data-action');
+        if (action === 'startLesson') {
+          if (state.studentName.trim().length < 2 || (state.variant !== 0 && state.variant !== 1)) return;
+          if (!state.started) {
+            state.started = true;
+            state.startedAt = Date.now();
+          }
+          state.screen = 1;
+          saveSession();
+          render();
+        } else if (action === 'goNext') {
+          if (state.screen < SCREENS.length - 1) {
+            state.screen += 1;
+            if (SCREENS[state.screen].type === 'summary' && !state.finishedAt) {
+              state.finishedAt = Date.now();
+            }
+            saveSession();
+            render();
+          }
+        } else if (action && action.startsWith('confirmQ:')) {
+          const qid = action.split(':')[1];
+          const q = QUESTIONS.find((item) => item.id === qid);
+          if (!q || state.locked[qid]) return;
+          if (q.kind === 'order') {
+            if (state.orderDraft.length !== q.v[state.variant].steps.length) return;
+            state.answers[qid] = state.orderDraft.slice();
+            state.orderDraft = [];
+          } else {
+            if (!state.draft[qid]) return;
+            state.answers[qid] = state.draft[qid];
+          }
+          state.locked[qid] = true;
+          saveSession();
+          render();
+        }
+      });
+    }
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

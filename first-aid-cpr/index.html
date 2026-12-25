@@ -1,0 +1,1230 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ОБЗР · 8–11 классы · Первая помощь: СЛР 30:2, удушье и боковое положение (урок 40 мин)</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#0d131d;
+  --panel:#162030;
+  --panel-alt:#1d2a3d;
+  --ink:#f4efe4;
+  --muted:#b4c3d6;
+  --line:#364a66;
+  --line-strong:#7892b0;
+  --select-bg:#2a3c55;
+  --select-line:#f4efe4;
+  --accent:#e59a28;
+  --accent-ink:#141820;
+  --note-bg:#142235;
+  --ok-bg:#153629;
+  --ok-line:#5ed1a2;
+  --warn-bg:#3b2320;
+  --warn-line:#f08875;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;max-width:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.4;overflow-x:clip;-webkit-text-size-adjust:100%;touch-action:manipulation}
+button,label,input,select{touch-action:manipulation}
+body{min-height:100dvh;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:#0a1019;border-bottom:1px solid var(--line);
+  padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;flex-wrap:wrap}
+.badge{
+  display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);font-size:12px;font-weight:700;white-space:nowrap;
+}
+.badge.accent{border-color:var(--accent);color:#ffd894;background:#261f14}
+.badge.ok{border-color:var(--ok-line);background:var(--ok-bg);color:#d7ffef}
+.badge.bad{border-color:var(--warn-line);background:var(--warn-bg);color:#ffe1db}
+.progress-wrap{display:flex;align-items:center;gap:10px;margin-left:auto}
+.step-label{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+.progress-track{width:136px;height:7px;background:#1e2a3b;border-radius:999px;overflow:hidden;border:1px solid #304157}
+.progress-fill{height:100%;background:var(--accent);transition:width .2s ease}
+.app{width:min(1260px,100%);margin:0 auto;padding:12px 16px 24px;flex:1;display:flex;flex-direction:column;gap:12px}
+.spread{display:grid;grid-template-columns:1.12fr 1fr;gap:14px;align-items:start}
+.splash{max-width:880px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.stage-card{
+  background:#111926;border:2px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.42);
+}
+.media-box{position:relative;width:100%;aspect-ratio:16/9;background:#0b111b;overflow:hidden}
+.media-box img{display:block;width:100%;height:100%;object-fit:cover}
+.stage-caption{
+  padding:8px 12px;border-top:1px solid var(--line);background:#141e2c;
+  font-size:12.6px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+
+.pin{
+  position:absolute;transform:translate(-50%,-50%);
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid #f4efe4;background:rgba(22,32,48,.92);color:#f4efe4;
+  font:inherit;font-size:12px;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 10px rgba(0,0,0,.65);transition:transform .15s,background-color .15s,border-color .15s;
+}
+.pin:hover:not(:disabled),.pin:focus-visible:not(:disabled){transform:translate(-50%,-50%) scale(1.16);border-color:var(--accent);background:#2a3c55;outline:none}
+.pin.active{background:var(--accent);color:var(--accent-ink);border-color:#fff5dc;transform:translate(-50%,-50%) scale(1.18);z-index:4}
+.pin.ok{background:var(--ok-line);color:#092117;border-color:#e9fff5;transform:translate(-50%,-50%) scale(1.18);z-index:5}
+.pin.bad{background:var(--warn-line);color:#2b110d;border-color:#ffe1db;transform:translate(-50%,-50%) scale(1.14);z-index:5}
+.pin.static{cursor:default;pointer-events:none}
+.pin:disabled{cursor:default}
+.pin-info{padding:9px 12px;background:#101927;border-top:1.5px solid var(--line);font-size:13.4px;line-height:1.36;display:flex;flex-direction:column;gap:3px}
+.pin-info strong{color:#ffd285;font-size:14.2px}
+
+.side-card{
+  background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);
+  padding:13px 15px;display:flex;flex-direction:column;gap:10px;
+}
+.kicker{font-size:11.6px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kicker.accent{color:#ffd285}
+h1{font-size:clamp(20px,2.2vw,27px);line-height:1.16;margin:0}
+h2{font-size:clamp(16px,1.45vw,19.5px);line-height:1.24;margin:0}
+p{margin:0;font-size:clamp(14px,1.1vw,15.2px)}
+.small{font-size:12.6px;color:var(--muted)}
+
+.notebook-box{
+  background:var(--note-bg);border:2px solid var(--accent);border-radius:12px;
+  padding:10px 12px;display:flex;flex-direction:column;gap:7px;
+}
+.notebook-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding-bottom:5px;border-bottom:1px dashed rgba(229,154,40,.45);
+}
+.notebook-title{font-size:12.2px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#ffd285}
+.term-list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.term-item{
+  background:#0f1a29;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:6px 10px;font-size:13.3px;line-height:1.36;
+}
+.term-item strong{color:#ffe0a3}
+.rule-strip{background:#111c2b;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.2px;line-height:1.35}
+.check-copy{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:11px;
+  background:var(--panel-alt);border:2px solid var(--line-strong);cursor:pointer;font-size:14px;font-weight:700;
+}
+.check-copy input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:0 0 20px;cursor:pointer}
+.check-copy.checked{background:var(--ok-bg);border-color:var(--ok-line)}
+
+.form-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;align-items:end}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12.8px;font-weight:700;color:var(--muted)}
+.input,.select{
+  width:100%;min-height:44px;padding:9px 12px;border-radius:10px;
+  border:2px solid var(--line-strong);background:#0f1826;color:var(--ink);
+  font:inherit;font-size:16px;font-weight:600;
+}
+.input:focus,.select:focus{outline:none;border-color:var(--accent);background:#121e30}
+.input:disabled,.select:disabled{opacity:.72;cursor:not-allowed}
+.privacy-note{font-size:12.2px;color:var(--muted);background:#101927;border:1px solid var(--line);border-radius:9px;padding:6px 10px;line-height:1.34}
+
+.variants{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.btn{
+  appearance:none;border:2px solid var(--line-strong);background:var(--panel-alt);color:var(--ink);
+  font:inherit;font-size:14.5px;font-weight:600;padding:8px 14px;border-radius:11px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;text-align:center;
+  transition:border-color .15s,background-color .15s;
+}
+.btn:hover:not(:disabled),.btn:focus-visible:not(:disabled){border-color:var(--ink);background:#263750;outline:none}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:#f6bd60;font-weight:800}
+.btn.primary:hover:not(:disabled),.btn.primary:focus-visible:not(:disabled){background:#f2ae3d;border-color:#fff2d6}
+.btn.small-btn{min-height:34px;padding:5px 10px;font-size:12.8px}
+.btn.selected{background:var(--select-bg);border-color:var(--select-line);box-shadow:inset 0 0 0 1px var(--select-line)}
+
+.choices{display:flex;flex-direction:column;gap:7px}
+.choice-btn{
+  appearance:none;width:100%;text-align:left;background:var(--panel-alt);color:var(--ink);
+  border:2px solid var(--line-strong);border-radius:11px;padding:9px 11px;font:inherit;
+  font-size:clamp(13.2px,1.02vw,14.3px);line-height:1.32;cursor:pointer;min-height:44px;
+  display:flex;align-items:flex-start;gap:9px;transition:border-color .15s,background-color .15s;
+}
+.choice-btn:hover:not(:disabled),.choice-btn:focus-visible:not(:disabled){border-color:var(--ink);background:#263750;outline:none}
+.choice-btn.selected{background:var(--select-bg);border-color:var(--select-line);box-shadow:inset 0 0 0 1px var(--select-line)}
+.choice-btn.revealed-ok{background:var(--ok-bg);border-color:var(--ok-line);opacity:1}
+.choice-btn.revealed-bad{background:var(--warn-bg);border-color:var(--warn-line);opacity:1}
+.choice-btn:disabled{cursor:default;opacity:.82}
+.choice-btn.revealed-ok:disabled,.choice-btn.revealed-bad:disabled{opacity:1}
+.choice-mark{
+  flex:0 0 22px;height:22px;margin-top:1px;border-radius:50%;border:2px solid var(--line-strong);
+  display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;
+}
+.choice-btn.selected .choice-mark{background:var(--ink);color:#101722;border-color:var(--ink)}
+.choice-btn.revealed-ok .choice-mark{background:var(--ok-line);color:#0b2118;border-color:var(--ok-line)}
+.choice-btn.revealed-bad .choice-mark{background:var(--warn-line);color:#2b110d;border-color:var(--warn-line)}
+
+.order-slots{display:flex;flex-direction:column;gap:5px;background:#101927;border:1.5px solid var(--line);border-radius:11px;padding:9px 10px}
+.order-row{display:flex;align-items:center;gap:8px;font-size:13.4px;padding:5px 8px;border-radius:8px;background:#162233;border:1px solid var(--line)}
+.order-row.ok{background:var(--ok-bg);border-color:var(--ok-line)}
+.order-row.bad{background:var(--warn-bg);border-color:var(--warn-line)}
+.order-num{width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px}
+
+.case-box{background:#111a28;border:1.5px solid var(--line-strong);border-radius:10px;padding:9px 11px;font-size:13.8px;line-height:1.36}
+.outcome-box{border-radius:11px;padding:9px 11px;border:2px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.outcome-box.ok{background:var(--ok-bg);border-color:var(--ok-line)}
+.outcome-box.bad{background:var(--warn-bg);border-color:var(--warn-line)}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+
+.traffic-card{
+  border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:11px;
+  border:3.5px solid var(--line-strong);box-shadow:0 16px 38px rgba(0,0,0,.5);
+}
+.traffic-card.grade-5{background:linear-gradient(155deg,#104a33 0%,#0b2b1e 100%);border-color:#4ade80}
+.traffic-card.grade-4{background:linear-gradient(155deg,#133b60 0%,#0d2238 100%);border-color:#60a5fa}
+.traffic-card.grade-3{background:linear-gradient(155deg,#4f3612 0%,#2c1d09 100%);border-color:#fbbf24}
+.traffic-card.grade-2{background:linear-gradient(155deg,#591d1d 0%,#301010 100%);border-color:#f87171}
+
+.review-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.review-card{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:5px}
+.review-card.ok{border-color:var(--ok-line)}
+.review-card.bad{border-color:var(--warn-line)}
+.oral-box{background:#142031;border:2px solid var(--line-strong);border-radius:12px;padding:11px 14px}
+details.cheat-details{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:10px 13px}
+details.cheat-details summary{cursor:pointer;font-weight:700;font-size:14.2px;color:#ffd285}
+.cheat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+
+.app,.spread,.splash,.stage-card,.side-card,.notebook-box,.term-item,.case-box,.outcome-box,.choice-btn,.review-card,.traffic-card,.oral-box,details.cheat-details{min-width:0;max-width:100%;overflow-wrap:break-word}
+.choice-btn>span:last-child{min-width:0;flex:1}
+.nav-row .badge{white-space:normal;text-align:center;line-height:1.25;max-width:100%}
+@media (max-width:920px){
+  .spread{grid-template-columns:minmax(0,1fr)}
+  .review-list,.cheat-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .app{padding:9px 10px 18px;gap:10px}
+  .topbar{padding:6px 10px;gap:6px;max-width:100%}
+  .brand{font-size:13.2px;gap:5px;min-width:0;max-width:100%}
+  .badge{font-size:11px;padding:2px 7px}
+  .progress-wrap{width:100%;justify-content:space-between;margin-left:0}
+  .progress-track{flex:1;max-width:165px}
+  .form-grid{grid-template-columns:minmax(0,1fr)}
+  .side-card{padding:11px 12px;gap:8px}
+  .choice-btn{padding:9px 10px;min-height:46px;font-size:13.6px;line-height:1.3}
+  .btn{width:100%;min-height:46px}
+  .btn.small-btn{width:auto;min-height:36px}
+  .nav-row{flex-direction:column-reverse;align-items:stretch}
+  .traffic-card{padding:13px 13px;gap:9px}
+  .pin{width:21px;height:21px;font-size:10.5px;border-width:1.5px}
+}
+
+.variant-pick-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.var-btn{
+  appearance:none;min-height:46px;padding:9px 12px;border-radius:10px;
+  border:2px solid var(--line-strong);background:#0f1826;color:var(--ink);
+  font:inherit;font-size:16px;font-weight:800;cursor:pointer;text-align:center;
+  transition:border-color .15s,background-color .15s;
+}
+.var-btn.selected{background:var(--accent);color:var(--accent-ink);border-color:#fff2d6}
+.var-btn:disabled{opacity:.72;cursor:not-allowed}
+.report-rows{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.report-row{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  background:rgba(10,16,25,.42);border:1.5px solid rgba(255,255,255,.22);
+  border-radius:12px;padding:10px 14px;
+}
+.report-k{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.78);white-space:nowrap}
+.report-v{font-size:clamp(19px,4.8vw,26px);font-weight:900;color:#fff;text-align:right;line-height:1.15;word-break:break-word}
+.report-grade-row{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  background:rgba(10,16,25,.58);border:2px solid rgba(255,255,255,.55);
+  border-radius:14px;padding:12px 16px;margin-top:2px;
+}
+.report-grade-big{font-size:clamp(46px,12vw,68px);font-weight:900;line-height:1;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.35)}
+.report-grade-sub{font-size:15px;font-weight:800;color:rgba(255,255,255,.9)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="badge accent">ОБЗР · 8–11 кл.</span>
+    <span>Первая помощь: СЛР 30:2, удушье и боковое положение (40 мин)</span>
+  </div>
+  <div class="progress-wrap">
+    <span class="step-label" id="stepLabel">Экран 1 из 18</span>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</header>
+
+<main class="app" id="app" aria-live="polite"></main>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_STATE = 'obzr_first_aid_cpr_v1';
+
+  function hasResetFlag() {
+    try { return new URLSearchParams(window.location.search).get('reset') === '1'; } catch (e) { return false; }
+  }
+  function loadSession() {
+    try {
+      if (hasResetFlag()) { localStorage.removeItem(STORAGE_STATE); return null; }
+      const raw = localStorage.getItem(STORAGE_STATE);
+      if (!raw) return null;
+      const d = JSON.parse(raw);
+      return (d && typeof d === 'object' && d.started) ? d : null;
+    } catch (e) { return null; }
+  }
+  function saveSession() {
+    try {
+      localStorage.setItem(STORAGE_STATE, JSON.stringify({
+        variant: state.variant,
+        screen: state.screen,
+        studentName: state.studentName,
+        studentClass: state.studentClass,
+        started: state.started,
+        startedAt: state.startedAt,
+        finishedAt: state.finishedAt,
+        notesChecked: state.notesChecked,
+        answers: state.answers,
+        locked: state.locked,
+        optOrders: state.optOrders
+      }));
+    } catch (e) {}
+  }
+
+  function initialVariant() {
+    try {
+      const p = new URLSearchParams(window.location.search).get('v');
+      if (p === '1') return 0;
+      if (p === '2') return 1;
+    } catch (e) {}
+    return null;
+  }
+
+  function escHtml(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // Card 1: Primary survey 2x2 (cpr_02_check_life.jpg)
+  const SURVEY_PINS = [
+    { id: 'scene_safety',    n: 1, x: 25, y: 25, name: 'Шаг 1 · Оценка безопасности и перчатки', desc: 'Осмотреть место на угрозы (транспорт, ток, огонь, газ, обрушение), устранить риск для себя и пострадавшего и надеть перчатки.' },
+    { id: 'check_conscious', n: 2, x: 75, y: 25, name: 'Шаг 2 · Проверка сознания', desc: 'Аккуратно потормошить пострадавшего за плечи и громко спросить: «Что с вами? Нужна ли вам помощь?» (хлопать по щекам и давить на болевые точки не рекомендуется).' },
+    { id: 'open_airway',     n: 3, x: 25, y: 75, name: 'Шаг 3 · Открытие дыхательных путей', desc: 'Положить руку на лоб, двумя пальцами другой поднять подбородок и запрокинуть голову (при подозрении на травму шеи — максимально щадяще).' },
+    { id: 'check_breathing', n: 4, x: 75, y: 75, name: 'Шаг 4 · Проверка дыхания за 10 с', desc: 'Наклониться щекой и ухом ко рту и носу: за 10 секунд определить дыхание по правилу «вижу — слышу — ощущаю» (пульс и зрачки не проверяют; агональное дыхание = отсутствие).' }
+  ];
+
+  // Card 2: CPR 30:2 triptych (cpr_03_cpr_30_2.jpg)
+  const CPR_PINS = [
+    { id: 'hands_center',  n: 1, x: 17, y: 55, name: 'Точка рук и замок', desc: 'Основание ладони на центр груди (нижняя половина грудины), вторая рука сверху в замок; подходить можно с любой стороны (справа или слева).' },
+    { id: 'arms_posture',  n: 2, x: 50, y: 45, name: 'Твёрдая поверхность и прямые локти', desc: 'Пострадавший на твёрдой ровной поверхности; руки выпрямлены в локтях, плечи строго над грудиной; давление весом туловища на глубину 5–6 см, частота 100–120/мин.' },
+    { id: 'rescue_breath', n: 3, x: 83, y: 50, name: '2 вдоха через защитное устройство', desc: 'После 30 нажатий — 2 равномерных вдоха по 1 с (визуальный ориентир — начало подъёма груди), пауза на оба вдоха ≤10 с; барьер — только специальное устройство из аптечки.' }
+  ];
+
+  // Card 3: Recovery position 2x2 (cpr_04_recovery_pos.jpg)
+  const SIDE_PINS = [
+    { id: 'side_step1', n: 1, x: 25, y: 25, name: 'Шаг 1 · Ближняя рука под 90°', desc: 'Отвести ближнюю к себе руку пострадавшего под прямым углом к телу (отведение вверх за голову не рекомендуется).' },
+    { id: 'side_step2', n: 2, x: 75, y: 25, name: 'Шаг 2 · Дальняя рука к противоположной щеке', desc: 'Приложить дальнюю руку тыльной стороной ладони к противоположной щеке пострадавшего (пальцы разогнуты) и придерживать её своей рукой.' },
+    { id: 'side_step3', n: 3, x: 25, y: 75, name: 'Шаг 3 · Согнуть дальнее колено и повернуть на себя', desc: 'Свободной рукой согнуть дальнюю ногу в колене с опорой на стопу и, потянув за колено на себя, плавно повернуть пострадавшего на бок.' },
+    { id: 'side_step4', n: 4, x: 75, y: 75, name: 'Шаг 4 · Стабилизация и контроль каждые 30 мин', desc: 'Подтянуть верхнюю ногу ближе к животу, слегка запрокинуть голову и повторно проверить дыхание; каждые 30 минут поворачивать на другой бок.' }
+  ];
+
+  // Card 4: Choking 2x2 (cpr_05_choking.jpg)
+  const CHOKE_PINS = [
+    { id: 'choke_back',     n: 1, x: 25, y: 25, name: '5 резких ударов между лопатками', desc: 'При полном удушье взрослого встать сбоку-сзади, наклонить его вперёд (чтобы предмет выпал в рот) и нанести до 5 ударов основанием ладони между лопатками.' },
+    { id: 'choke_heimlich', n: 2, x: 75, y: 25, name: '5 толчков над пупком (приём Геймлиха)', desc: 'Если 5 ударов не помогли — встать сзади, поместить кулак большим пальцем к себе над пупком, обхватить второй рукой и сделать 5 резких надавливаний внутрь и кверху.' },
+    { id: 'choke_pregnant', n: 3, x: 25, y: 75, name: 'Беременной и тучному — на нижнюю часть груди', desc: 'После 5 ударов между лопатками давление на живот противопоказано — выполняют 5 надавливаний предплечьями/руками на нижнюю часть груди.' },
+    { id: 'choke_infant',   n: 4, x: 75, y: 75, name: 'Младенцу до 1 года — на предплечье 5 + 5', desc: 'Осмотреть рот, положить лицом вниз на предплечье (голова ниже туловища): 5 аккуратных ударов по спине, затем на спине 5 нажатий двумя пальцами в центр груди.' }
+  ];
+
+  // Card 5: Dangerous myths 2x2 (cpr_06_myths_errors.jpg)
+  const MYTH_PINS = [
+    { id: 'myth_pulse',    n: 1, x: 25, y: 25, name: 'Миф 1 · Пульс на шее и свет в зрачки', desc: 'По Приказу № 220н проверка пульса неточна и крадёт секунды, а проверка зрачков не рекомендуется — достаточно отсутствия сознания и нормального дыхания.' },
+    { id: 'myth_water',    n: 2, x: 75, y: 25, name: 'Миф 2 · «Вытряхивание воды через колено»', desc: 'Не рекомендуется пособием Минздрава и теряет время: после извлечения из воды и проверки дыхания сразу делают 5 начальных вдохов и СЛР 30:2.' },
+    { id: 'myth_shakekid', n: 3, x: 25, y: 75, name: 'Миф 3 · Тряска ребёнка вниз головой за ноги', desc: 'Категорически запрещено из-за высокого риска травмы шейного отдела позвоночника и кровоизлияния.' },
+    { id: 'myth_bedmask',  n: 4, x: 75, y: 75, name: 'Миф 4 · СЛР на мягкой кровати и в обычной маске', desc: 'Надавливания эффективны только на твёрдой ровной поверхности, а обычная медмаска, бинт и платок не рекомендуются вместо защитного клапана.' }
+  ];
+
+  const Q_REF_PINS = {
+    q1: SURVEY_PINS,
+    q3: SURVEY_PINS,
+    q4: CPR_PINS,
+    q6: CPR_PINS,
+    q7: SIDE_PINS,
+    q11: CHOKE_PINS,
+    q12: MYTH_PINS
+  };
+
+  const BLOCKS = [
+    {
+      id: 1,
+      title: 'Блок 1 · Приказ № 220н, первичный осмотр, признаки жизни и вызов 112/103',
+      est: '5–6 мин',
+      img: 'img/cpr_02_check_life.jpg',
+      mode: 'explore_survey',
+      captionLeft: '1 — безопасность, 2 — сознание, 3 — дыхательные пути, 4 — дыхание',
+      captionRight: 'Без СЛР шанс выжить падает на ~10% в минуту',
+      terms: [
+        ['Цена каждой минуты без СЛР и порядок (Приказ № 220н от 03.05.2024)', 'при остановке дыхания и кровообращения шанс выжить снижается примерно на 10% каждую минуту; помощь допускается при отсутствии выраженного отказа гражданина (или законного представителя); при нескольких пострадавших приоритет — по тяжести состояния и детям.'],
+        ['Безопасность места, обзорный осмотр и проверка сознания', 'сначала оценить безопасность места, устранить угрозы при безопасной возможности и надеть перчатки; по Приказу № 220н провести обзорный осмотр на продолжающееся наружное кровотечение (при наличии — остановить); затем аккуратно потормошить за плечи и громко спросить: «Что с вами? Нужна ли вам помощь?» (хлопать по щекам и давить на болевые точки не рекомендуется).'],
+        ['Открытие дыхательных путей и проверка дыхания (в течение 10 с)', 'рука на лоб, двумя пальцами другой поднять подбородок и запрокинуть голову (при подозрении на травму шейного отдела — максимально аккуратно и щадяще); наклониться щекой и ухом ко рту/носу и в течение 10 секунд проверить дыхание по правилу «вижу — слышу — ощущаю».'],
+        ['Оценка сознания и дыхания без поиска пульса/зрачков; агональное дыхание', 'по действующему порядку (Приказ № 220н) очевидец оценивает сознание и нормальное дыхание; учебное пособие Минздрава 2025 разъясняет, что проверка пульса недостаточно точна и крадёт секунды, а проверка зрачков на свет не рекомендуется; редкое, хриплое, ненормальное (агональное) дыхание приравнивается к его отсутствию и требует вызова скорой и СЛР.'],
+        ['Организация вызова скорой (112/103) и доставки АНД', 'при очевидцах обратиться адресно к конкретному человеку («Мужчина в коричневой рубашке! Человек не дышит, вызывайте скорую, принесите АНД при наличии и сообщите мне!»); в одиночестве звонить на громкой связи параллельно СЛР; сообщить место, что произошло, число/состояние пострадавших и оказываемую помощь; трубку класть после «вызов принят».']
+      ]
+    },
+    {
+      id: 2,
+      title: 'Блок 2 · Техника СЛР 30:2, дети, утопление, АНД и прекращение СЛР',
+      est: '6–7 мин',
+      img: 'img/cpr_03_cpr_30_2.jpg',
+      mode: 'explore_cpr',
+      captionLeft: '1 — центр груди, 2 — прямые локти (5–6 см, 100–120/мин), 3 — 2 вдоха по 1 с',
+      captionRight: 'Цикл 30:2 · не более 2 попыток вдоха, пауза ≤ 10 с',
+      terms: [
+        ['Положение тела, точка рук, глубина и частота', 'уложить на спину на твёрдую ровную поверхность (подходить с любой стороны); основание ладони на центр груди, вторая сверху в замок, прямые локти, плечи строго над грудиной; давить весом туловища на глубину 5–6 см с частотой 100–120/мин, после каждого надавливания давать грудной клетке полностью расправиться (фазы сжатия и расправления равны).'],
+        ['Цикл 30:2, искусственное дыхание и барьерная защита', 'после 30 нажатий — не более 2 попыток равномерного вдоха по 1 с (визуальный признак — начало подъёма груди), общая пауза на вдохи ≤10 с; барьер — только устройство из аптечки (обычная медмаска, бинт и платок не рекомендуются); при травме губ — «Рот-к-носу»; если вдохи невозможны — СЛР только надавливаниями (100–120/мин, 5–6 см).'],
+        ['Особенности СЛР у детей и после утопления', 'детям и после утопления рекомендуют 5 начальных вдохов, затем 30:2; глубина нажатий у детей — примерно треть переднезаднего размера грудной клетки (ориентировочно ~4 см двумя пальцами младенцу до 1 года с охватом рта и носа одновременно; ~5 см одной/двумя руками ребёнку старше 1 года); после утопления воду через колено не вытряхивают (это задерживает начало СЛР) и без спецподготовки в воду не лезут.'],
+        ['Автоматический наружный дефибриллятор (АНД)', 'попросить принести АНД одновременно с вызовом скорой; включить, приклеить электроды на сухую грудь (при утоплении вытереть насухо) и строго следовать голосовым командам; перед «Разрядом» убедиться, что никто не касается пострадавшего; сразу после разряда или команды «разряд не показан» немедленно возобновить СЛР (детям 1–8 лет — детские электроды/настройки, при их отсутствии допустим стандартный АНД по инструкции).'],
+        ['Не рекомендуемые приёмы при СЛР и перелом рёбер', 'пособием Минздрава не рекомендуются: прекардиальный удар, подъём ног при СЛР, валики под шею/спину, обязательная очистка рта перед СЛР и вытряхивание воды через колено; перелом рёбер — возможное осложнение (неверная точка рук, избыточная сила, хрупкость костей), но НЕ критерий правильности СЛР.'],
+        ['Смена спасателей, полный алгоритм СЛР и основания прекращения', 'смена спасателей — примерно каждые 2 мин (5–6 циклов); полный порядок (1→5): 1) безопасность, обзорный осмотр на наружное кровотечение (при наличии — остановить) → 2) проверка сознания → 3) открытие ДП и дыхание в течение 10 с → 4) вызов 112/103 и доставка АНД → 5) циклы СЛР 30:2 на твёрдой поверхности; прекращают при: 1) прибытии скорой и распоряжении медиков; 2) явных признаках жизни (дыхание, кашель, движения); 3) угрозе спасателю; 4) чрезмерной усталости без замены.']
+      ]
+    },
+    {
+      id: 3,
+      title: 'Блок 3 · Устойчивое боковое положение (без сознания, но дышит)',
+      est: '5–6 мин',
+      img: 'img/cpr_04_recovery_pos.jpg',
+      mode: 'explore_side',
+      captionLeft: '4 шага поворота по учебному пособию Минздрава 2025 (точки 1–4)',
+      captionRight: 'Вызвать 112/103 + смена бока каждые 30 минут',
+      terms: [
+        ['Показание, вызов скорой и защитная роль бокового положения', 'если пострадавший без сознания, но дышит нормально (обморок, травма, отравление или сразу после успешной СЛР), обеспечить проходимость дыхательных путей устойчивым боковым положением, обязательно вызвать скорую (если ещё не вызвана, Приказ № 220н п. 4.2) и контролировать дыхание (при его исчезновении начать СЛР); положение защищает от перекрытия ДП языком, рвотой или кровью.'],
+        ['Шаги 1 и 2 устойчивого бокового положения', 'Шаг 1: ближнюю руку расположить под прямым углом к телу (отведение ближней руки вверх за голову пособием Минздрава не рекомендуется). Шаг 2: дальнюю руку приложить тыльной стороной ладони к противоположной щеке (пальцы разогнуты) и придерживать своей рукой.'],
+        ['Шаги 3 и 4 устойчивого бокового положения', 'Шаг 3: свободной рукой согнуть дальнюю ногу в колене (стопа на полу) и, потянув за колено на себя, повернуть пострадавшего на бок. Шаг 4: подтянуть верхнюю ногу ближе к животу, слегка запрокинуть голову и повторно проверить дыхание.'],
+        ['Правило 30 минут и случай травмы', 'постоянно контролировать дыхание до приезда скорой и каждые 30 минут поворачивать пострадавшего на другой бок; если поворот невозможен из-за травмы — удерживать запрокинутую голову с подъёмом подбородка (при этом скорая также должна быть вызвана).'],
+        ['Три не рекомендуемых приёма при потере сознания с дыханием', 'пособием Минздрава не рекомендуется: прикалывать язык булавкой к воротнику/щеке, укладывать пострадавшего на живот и поднимать ему ноги (вместо этого придают устойчивое боковое положение).']
+      ]
+    },
+    {
+      id: 4,
+      title: 'Блок 4 · Удушье инородным телом (взрослые, особые случаи, дети) и мифы',
+      est: '5–6 мин',
+      img: 'img/cpr_05_choking.jpg',
+      mode: 'explore_choke',
+      captionLeft: '1 — до 5 ударов по спине, 2 — Геймлих, 3 — беременным/с ожирением, 4 — младенцу до 1 года',
+      captionRight: 'Проверка после каждого удара · потеря сознания → СЛР',
+      terms: [
+        ['Частичное и полное нарушение проходимости дыхательных путей', 'при частичном человек отвечает на вопрос и может кашлять — бить по спине нельзя, нужно предложить активно покашлять; при переходе в полное человек перестаёт говорить и дышать (или дыхание резко хриплое/беззвучное), держится за горло и может лишь кивать — нужна немедленная помощь.'],
+        ['Полное удушье взрослого в сознании (до 5 + до 5, Геймлих)', 'встать сбоку-сзади, наклонить вперёд (чтобы предмет выпал в рот, а не глубже) и нанести до 5 резких ударов основанием ладони между лопатками, проверяя результат после каждого; если не помогло — встать сзади, кулак большим пальцем к себе над пупком, обхватить второй рукой и выполнить при необходимости до 5 резких надавливаний внутрь и кверху; чередовать до восстановления проходимости.'],
+        ['Потеря сознания при удушье и запрет толчков лёжа', 'если подавившийся взрослый или ребёнок потерял сознание — уложить на твёрдую поверхность, вызвать 112/103 и начать СЛР (надавливания и вдохи), проверяя появление предмета во рту; абдоминальные толчки лежащему на спине очевидцам не рекомендуются.'],
+        ['Особые случаи: беременные, люди с выраженным ожирением и самопомощь', 'беременной женщине и человеку с выраженным ожирением (тучному) после до 5 ударов между лопатками на живот НЕ давят — выполняют до 5 надавливаний предплечьями/руками на нижнюю часть груди; для самопомощи в одиночестве резко надавить верхней частью живота на спинку стула или кресла.'],
+        ['Удушье у младенца до 1 года и детей старше 1 года', 'признаки у младенца до 1 года — беззвучный плач, возбуждение, внезапное посинение лица; при сохранённом сознании и неэффективном кашле осмотреть рот и удалить видимый предмет, затем положить на предплечье лицом вниз (голова ниже туловища, придерживая голову/челюсть) — до 5 аккуратных ударов между лопатками, перевернуть на спину — до 5 нажатий двумя пальцами в центр груди (чередовать, осматривая рот); старше 1 года — удары и толчки над пупком с дозированием силы.'],
+        ['Не рекомендуемые приёмы и главные мифы Минздрава', 'пособием Минздрава не рекомендуется переворачивать ребёнка вниз головой, удерживая за ноги, и трясти (высокий риск травмы), а также искать пульс/проверять зрачки вместо оценки дыхания, вытряхивать воду через колено, класть валик под шею, делать СЛР на мягком матрасе и дышать через обычную медмаску/платок.']
+      ]
+    }
+  ];
+
+  const QUESTIONS = [
+    // Block 1 (q1..q3)
+    {
+      id: 'q1', num: 1, block: 1, kind: 'choice',
+      img: 'img/cpr_02_check_life.jpg',
+      title: 'Задание 1 · Приказ № 220н: оценка жизни и агональное дыхание',
+      v: [
+        {
+          caseText: 'В спортзале человек потерял сознание; обзорный осмотр показал отсутствие наружного кровотечения. Очевидец ищет пульс на шее, при этом пострадавший издаёт редкие судорожные хрипы. Какое решение верно?',
+          opts: [
+            { id: 'ok', text: 'Не тратить время на пульс: редкое агональное дыхание равно его отсутствию — вызвать 112/103 и начать СЛР.' },
+            { id: 'b', text: 'Продолжить поиск пульса до 1 минуты и проверить зрачки: пока сохраняются редкие хрипы, начинать надавливания на грудину нельзя.' },
+            { id: 'c', text: 'Вызвать скорую и ограничиться наблюдением: даже редкие судорожные хрипы означают сохранённое дыхание и исключают проведение СЛР.' },
+            { id: 'd', text: 'Подождать 2 минуты в устойчивом боковом положении — при судорожных хрипах дыхание часто восстанавливается самостоятельно без вызова скорой.' }
+          ],
+          explain: 'По Приказу № 220н очевидец оценивает сознание и нормальное дыхание (пособие Минздрава не рекомендует поиск пульса и проверку зрачков). Агональное (редкое, хриплое) дыхание приравнивается к отсутствию дыхания и требует немедленного вызова скорой и СЛР (потеря ~10% шансов в минуту).'
+        },
+        {
+          caseText: 'Прохожий увидел человека без движения у проезжей части. Какая последовательность действий ДО проверки дыхания соответствует Приказу № 220н и пособию Минздрава?',
+          opts: [
+            { id: 'ok', text: 'Оценить безопасность и надеть перчатки, провести обзорный осмотр на кровотечение, потормошить за плечи и громко спросить.' },
+            { id: 'b', text: 'Оценить безопасность и надеть перчатки, сразу похлопать по щекам и надавить на болевые точки, затем осмотреть на кровотечение.' },
+            { id: 'c', text: 'Проверить пульс на сонной артерии в течение 10 секунд, убедиться в отсутствии кровотечения и только потом проверить реакцию на голос.' },
+            { id: 'd', text: 'Дождаться выраженного согласия пострадавшего или очевидцев на оказание первой помощи, после чего выполнить обзорный осмотр на кровотечение.' }
+          ],
+          explain: 'По Приказу № 220н: оценка безопасности и перчатки → обзорный осмотр на продолжающееся наружное кровотечение → проверка сознания (аккуратно потормошить за плечи и громко спросить, без пощёчин и болевых точек). Помощь допускается при отсутствии выраженного отказа.'
+        }
+      ]
+    },
+    {
+      id: 'q2', num: 2, block: 1, kind: 'hotspot',
+      img: 'img/cpr_02_check_life.jpg',
+      pinsKey: 'survey',
+      title: 'Задание 2 · Определите этап первичного осмотра по требованию протокола',
+      v: [
+        {
+          caseText: 'Укажите на схеме этап первичного осмотра, который при подозрении на травму шейного отдела позвоночника требует максимально щадящего и аккуратного выполнения.',
+          correctPin: 'open_airway',
+          explain: 'Это точка №3 (низ-лево) — открытие дыхательных путей (рука на лоб, двумя пальцами поднять подбородок и запрокинуть голову; при подозрении на травму шеи — максимально аккуратно и щадяще).'
+        },
+        {
+          caseText: 'Укажите на схеме этап, который по регламенту Минздрава выполняют в течение 10 секунд, объединяя три канала оценки («вижу — слышу — ощущаю»).',
+          correctPin: 'check_breathing',
+          explain: 'Это точка №4 (низ-право) — проверка дыхания в течение 10 секунд: увидеть движения груди, услышать дыхание, ощутить выдох щекой.'
+        }
+      ]
+    },
+    {
+      id: 'q3', num: 3, block: 1, kind: 'choice',
+      img: 'img/cpr_02_check_life.jpg',
+      title: 'Задание 3 · Правила вызова скорой (112/103) и приоритеты помощи',
+      v: [
+        {
+          caseText: 'Вокруг недышащего пострадавшего собралось 5 прохожих. Один из очевидцев крикнул в толпу «Кто-нибудь, вызовите скорую!» и отвернулся. Как по Минздраву правильно организовать вызов?',
+          opts: [
+            { id: 'ok', text: 'Адресно поручить конкретному человеку вызвать скорую, принести АНД и сообщить о вызове; трубку класть после «вызов принят».' },
+            { id: 'b', text: 'Общего крика в толпу достаточно для экономии времени, однако звонящий должен положить трубку сразу после названия адреса, чтобы не занимать линию.' },
+            { id: 'c', text: 'Поручать вызов очевидцам не рекомендуется: спасатель обязан лично завершить звонок 112 без громкой связи, прежде чем переходить к СЛР.' },
+            { id: 'd', text: 'Адресное поручение нужно только в помещениях с АНД; на улице достаточно крикнуть в толпу и сразу приступить к надавливаниям на грудину.' }
+          ],
+          explain: 'Обезличенный крик в толпу часто остаётся без ответа. Пособие Минздрава требует адресного обращения к конкретному человеку с просьбой подтвердить вызов (и принести АНД при наличии), а трубку кладут только после подтверждения диспетчера «вызов принят».'
+        },
+        {
+          caseText: 'Очевидец оказался один рядом с несколькими пострадавшими (среди них ребёнок без дыхания). Какой порядок связи с 112/103 и приоритета помощи соответствует Приказу № 220н?',
+          opts: [
+            { id: 'ok', text: 'Приоритет — по тяжести и детям; звонить на громкой связи параллельно СЛР, назвав место, суть, число/состояние и помощь.' },
+            { id: 'b', text: 'Приоритет — пострадавшим в сознании, способным описать жалобы; звонить в 112 на громкой связи только после первичного осмотра всех участников.' },
+            { id: 'c', text: 'Приоритет — по тяжести и детям; при звонке в 103 достаточно назвать точный адрес и сразу положить трубку, чтобы не терять секунды на СЛР.' },
+            { id: 'd', text: 'При нескольких пострадавших нужно сначала провести 2 минуты СЛР без звонка, а затем найти прохожих для передачи всех сведений диспетчеру 112.' }
+          ],
+          explain: 'По Приказу № 220н приоритет отдаётся исходя из тяжести состояния и детям; в одиночестве звонят 112/103 на громкой связи одновременно с СЛР, передав место, что произошло, число/состояние пострадавших и оказываемую помощь.'
+        }
+      ]
+    },
+    // Block 2 (q4..q6)
+    {
+      id: 'q4', num: 4, block: 2, kind: 'choice',
+      img: 'img/cpr_03_cpr_30_2.jpg',
+      title: 'Задание 4 · Точные параметры СЛР 30:2 и барьерной защиты',
+      v: [
+        {
+          caseText: 'Волонтёр проводит СЛР взрослому на полу: частота 85 нажатий/мин, глубина 3 см, а пауза на 2 вдоха занимает 16 секунд. Выберите строку, где ВСЕ три параметра соответствуют пособию Минздрава:',
+          opts: [
+            { id: 'ok', text: 'Частота 100–120/мин, глубина 5–6 см (полное расправление), пауза на 2 вдоха ≤10 с.' },
+            { id: 'b', text: 'Частота 100–120/мин, глубина 4–5 см (полное расправление), пауза на 2 вдоха ≤10 с.' },
+            { id: 'c', text: 'Частота 90–100/мин, глубина 5–6 см (полное расправление), пауза на 2 вдоха ≤10 с.' },
+            { id: 'd', text: 'Частота 100–120/мин, глубина 5–6 см (полное расправление), пауза на 2 вдоха ≤15 с.' }
+          ],
+          explain: 'Стандарт СЛР взрослому по пособию Минздрава 2025: частота 100–120/мин, глубина 5–6 см с полным расправлением грудной клетки, цикл 30:2, не более 2 попыток вдоха по 1 с, общая пауза на вдохи ≤10 с.'
+        },
+        {
+          caseText: 'У очевидца рядом с недышащим взрослым нет специального защитного устройства из аптечки, но есть обычная одноразовая медицинская маска и чистый платок. Как действовать по пособию Минздрава?',
+          opts: [
+            { id: 'ok', text: 'Обычную маску и платок не использовать: проводить СЛР только надавливаниями на грудину (100–120/мин, 5–6 см).' },
+            { id: 'b', text: 'Использовать одноразовую медицинскую маску в два слоя вместо клапана из аптечки и выполнять стандартные циклы 30:2.' },
+            { id: 'c', text: 'Проводить только надавливания на грудину нельзя без специальных показаний — нужно выполнять вдохи через чистый сложенный платок.' },
+            { id: 'd', text: 'Если защитного клапана нет, следует ограничиться удержанием запрокинутой головы с подъёмом подбородка до прибытия скорой помощи.' }
+          ],
+          explain: 'Обычная медмаска, бинт и носовой платок не рекомендуются как защитный барьер. При невозможности искусственного дыхания проводят СЛР только надавливаниями на грудину (5–6 см, 100–120/мин).'
+        }
+      ]
+    },
+    {
+      id: 'q5', num: 5, block: 2, kind: 'hotspot',
+      img: 'img/cpr_03_cpr_30_2.jpg',
+      pinsKey: 'cpr',
+      title: 'Задание 5 · Определите элемент техники СЛР по биомеханике и регламенту',
+      v: [
+        {
+          caseText: 'Укажите фрагмент триптиха, демонстрирующий положение корпуса и суставов спасателя, позволяющее передавать усилие весом туловища перпендикулярно грудине на глубину 5–6 см.',
+          correctPin: 'arms_posture',
+          explain: 'Это точка №2 (центр) — твёрдая ровная поверхность, полностью выпрямленные в локтях руки и плечи строго над грудиной.'
+        },
+        {
+          caseText: 'Укажите фрагмент триптиха, где выполняется этап цикла 30:2, ограниченный максимумом в две попытки и суммарной паузой не более 10 секунд с контролем начала подъёма груди.',
+          correctPin: 'rescue_breath',
+          explain: 'Это точка №3 (справа) — до 2 попыток равномерного вдоха по 1 с через специальное защитное устройство из аптечки (пауза ≤10 с).'
+        }
+      ]
+    },
+    {
+      id: 'q6', num: 6, block: 2, kind: 'choice',
+      img: 'img/cpr_03_cpr_30_2.jpg',
+      title: 'Задание 6 · Утопление, АНД, смена спасателей и прекращение СЛР',
+      v: [
+        {
+          caseText: 'Подростка извлекли из водоёма без сознания и без дыхания, рядом есть АНД. Какой алгоритм начала СЛР и применения АНД соответствует пособию Минздрава 2025?',
+          opts: [
+            { id: 'ok', text: 'Воду через колено не удалять: сделать 5 начальных вдохов, затем 30:2; вытереть грудь насухо, не касаться при разряде и сразу возобновить СЛР.' },
+            { id: 'b', text: 'Сделать 5 начальных вдохов, затем 30:2; при утоплении электроды АНД наклеивают на влажную грудь, а после разряда ждут 2 минуты без нажатий.' },
+            { id: 'c', text: 'Сначала перегнуть пострадавшего через колено на 20–30 секунд для удаления воды из лёгких, затем вытереть грудь насухо и начать циклы 30:2 с АНД.' },
+            { id: 'd', text: 'Воду через колено не удалять: начать строго с 30 надавливаний без начальных вдохов, вытереть грудь насухо и после разряда прекратить СЛР до скорой.' }
+          ],
+          explain: 'При утоплении воду через колено не удаляют (это задерживает СЛР): делают 5 начальных вдохов, затем 30:2; перед АНД грудь вытирают насухо, во время разряда никто не касается пострадавшего, после разряда (или «разряд не показан») немедленно возобновляют СЛР.'
+        },
+        {
+          caseText: 'Два спасателя проводят СЛР взрослому 6 минут. Выберите вариант, в котором ВСЕ три положения (смена спасателей, прекращение СЛР и перелом рёбер) соответствуют пособию Минздрава:',
+          opts: [
+            { id: 'ok', text: 'Смена каждые ~2 мин; прекращение по распоряжению прибывших медиков, при признаках жизни, угрозе или усталости без замены; перелом рёбер — НЕ критерий.' },
+            { id: 'b', text: 'Смена каждые ~2 мин; прекращение сразу в момент въезда скорой во двор до осмотра врачами, при признаках жизни или угрозе; перелом рёбер — НЕ критерий.' },
+            { id: 'c', text: 'Смена каждые ~2 мин; прекращение по распоряжению прибывших медиков, при признаках жизни, угрозе или усталости без замены; хруст ребра подтверждает глубину 5–6 см.' },
+            { id: 'd', text: 'Смена каждые 5–6 минут (15 циклов); прекращение по распоряжению прибывших медиков, при признаках жизни, угрозе или усталости без замены; перелом рёбер — НЕ критерий.' }
+          ],
+          explain: 'По пособию (стр. 58–60): смена примерно каждые 2 мин (5–6 циклов); прекращение только по распоряжению прибывших сотрудников скорой, при явных признаках жизни, угрозе спасателю или чрезмерной усталости без замены; перелом рёбер — осложнение, но НЕ критерий правильности.'
+        }
+      ]
+    },
+    // Block 3 (q7..q9)
+    {
+      id: 'q7', num: 7, block: 3, kind: 'choice',
+      img: 'img/cpr_04_recovery_pos.jpg',
+      title: 'Задание 7 · Показания, вызов скорой и не рекомендуемые приёмы',
+      v: [
+        {
+          caseText: 'После 4 минут успешной СЛР у пострадавшего восстановилось ровное самостоятельное дыхание, но сознание не вернулось; скорая приедет через 40 минут. Какое решение правильно?',
+          opts: [
+            { id: 'ok', text: 'Перевести в устойчивое боковое положение, контролировать дыхание и через 30 минут повернуть на другой бок.' },
+            { id: 'b', text: 'Оставить на спине с приподнятыми ногами для притока крови к мозгу и контролировать дыхание до приезда скорой помощи.' },
+            { id: 'c', text: 'Перевести в устойчивое боковое положение, но больше не тревожить и не менять сторону тела до прибытия бригады скорой.' },
+            { id: 'd', text: 'Продолжать циклы СЛР 30:2 до полного возвращения сознания, поскольку самостоятельного дыхания недостаточно для остановки СЛР.' }
+          ],
+          explain: 'При появлении самостоятельного дыхания без сознания СЛР прекращают, переводят пострадавшего в устойчивое боковое положение (защита от языка, рвоты и крови), регулярно контролируют дыхание и каждые 30 минут поворачивают на другой бок.'
+        },
+        {
+          caseText: 'Пострадавший после падения без сознания, но дышит нормально; из-за подозреваемой травмы повернуть его на бок невозможно, скорая ещё не вызвана. Как действовать по Приказу № 220н и пособию?',
+          opts: [
+            { id: 'ok', text: 'Вызвать скорую и удерживать запрокинутую голову с подъёмом подбородка (без булавки, положения на животе и подъёма ног).' },
+            { id: 'b', text: 'Удерживать запрокинутую голову с подъёмом подбородка и приподнять ноги на 30 см, вызвав скорую помощь при ухудшении дыхания.' },
+            { id: 'c', text: 'Вызвать скорую и аккуратно перевернуть пострадавшего строго на живот лицом вниз, чтобы исключить западение языка.' },
+            { id: 'd', text: 'Вызвать скорую и оставить голову ровно без запрокидывания, зафиксировав язык к воротнику при признаках хрипа.' }
+          ],
+          explain: 'При бессознательном состоянии с дыханием обязательно вызывают скорую (Приказ № 220н, п. 4.2); если поворот невозможен из-за травмы — удерживают запрокинутую голову с подъёмом подбородка. Булавка, положение на животе и подъём ног не рекомендуются.'
+        }
+      ]
+    },
+    {
+      id: 'q8', num: 8, block: 3, kind: 'hotspot',
+      img: 'img/cpr_04_recovery_pos.jpg',
+      pinsKey: 'side',
+      title: 'Задание 8 · Определите шаг устойчивого бокового положения',
+      v: [
+        {
+          caseText: 'На каком этапе алгоритма исключают распространённую ошибку, когда ближнюю конечность пострадавшего уводят вверх за голову, что не рекомендуется пособием Минздрава?',
+          correctPin: 'side_step1',
+          explain: 'Это точка №1 (верх-лево) — Шаг 1: ближнюю руку располагают под прямым углом к телу (отведение вверх за голову не рекомендуется).'
+        },
+        {
+          caseText: 'На каком этапе подготовка завершается непосредственным плавным поворотом пострадавшего на себя?',
+          correctPin: 'side_step3',
+          explain: 'Это точка №3 (низ-лево) — Шаг 3: сгибание дальней ноги в колене (стопа на полу) и поворот пострадавшего на себя.'
+        }
+      ]
+    },
+    {
+      id: 'q9', num: 9, block: 3, kind: 'order',
+      img: 'img/cpr_04_recovery_pos.jpg',
+      title: 'Задание 9 · Соберите алгоритм в точном порядке (1 → 5)',
+      v: [
+        {
+          img: 'img/cpr_04_recovery_pos.jpg',
+          caseText: 'Пострадавший без сознания, но дышит нормально (скорая помощь уже вызвана, травм, мешающих повороту, нет). Расставьте 5 этапов придания устойчивого бокового положения и наблюдения (1 → 5):',
+          steps: [
+            { id: 's1', text: 'Расположить ближнюю руку под прямым углом к телу (не отводить вверх за голову).' },
+            { id: 's2', text: 'Приложить дальнюю руку тыльной стороной ладони к противоположной щеке (пальцы разогнуты) и придерживать.' },
+            { id: 's3', text: 'Согнуть дальнюю ногу в колене (стопа на полу) и, потянув за колено на себя, повернуть на бок.' },
+            { id: 's4', text: 'Подтянуть верхнюю ногу ближе к животу, слегка запрокинуть голову и повторно проверить дыхание.' },
+            { id: 's5', text: 'Регулярно контролировать дыхание до приезда скорой и поворачивать на другой бок каждые 30 минут.' }
+          ],
+          shuffledIdx: [2, 0, 4, 1, 3],
+          explain: 'Точная последовательность Минздрава: ближняя рука 90° → дальняя тыльной стороной к щеке → согнуть дальнее колено и повернуть на себя → подтянуть верхнюю ногу, слегка запрокинуть голову, проверить дыхание → менять бок каждые 30 мин.'
+        },
+        {
+          img: 'img/cpr_02_check_life.jpg',
+          caseText: 'Человек внезапно упал без движения на твёрдый пол. Расставьте 5 этапов полного алгоритма первой помощи по Приказу № 220н от первого к последнему (1 → 5):',
+          steps: [
+            { id: 'c1', text: 'Обеспечить безопасность (перчатки), выполнить обзорный осмотр на наружное кровотечение и остановить его при наличии.' },
+            { id: 'c2', text: 'Проверить наличие сознания: аккуратно потормошить за плечи и громко задать вопрос.' },
+            { id: 'c3', text: 'Открыть дыхательные пути (запрокинуть голову, поднять подбородок) и проверить дыхание в течение 10 с.' },
+            { id: 'c4', text: 'При отсутствии нормального (или при агональном) дыхании организовать вызов 112/103 и доставку АНД.' },
+            { id: 'c5', text: 'Выполнять циклы СЛР 30:2 (5–6 см, 100–120/мин) на твёрдой поверхности до распоряжения медиков.' }
+          ],
+          shuffledIdx: [3, 1, 4, 0, 2],
+          explain: 'Полный порядок по Приказу № 220н: безопасность и обзорный осмотр на кровотечение → сознание → открытие ДП и дыхание 10 с → вызов 112/103 и АНД → циклы СЛР 30:2.'
+        }
+      ]
+    },
+    // Block 4 (q10..q12)
+    {
+      id: 'q10', num: 10, block: 4, kind: 'hotspot',
+      img: 'img/cpr_05_choking.jpg',
+      pinsKey: 'choke',
+      title: 'Задание 10 · Выберите подходящую схему помощи при полном удушье',
+      v: [
+        {
+          caseText: 'Выберите схему помощи при полном удушье для ситуации, когда стандартное воздействие на живот противопоказано из-за состояния пострадавшего.',
+          correctPin: 'choke_pregnant',
+          explain: 'Это точка №3 (низ-лево) — помощь беременной женщине или человеку с выраженным ожирением (до 5 надавливаний на нижнюю часть груди вместо живота).'
+        },
+        {
+          caseText: 'Ребёнок первого года жизни внезапно посинел, плач стал беззвучным, сознание сохранено, но кашель неэффективен. Выберите подходящую схему помощи.',
+          correctPin: 'choke_infant',
+          explain: 'Это точка №4 (низ-право) — помощь младенцу до 1 года: осмотр рта, затем до 5 аккуратных ударов на предплечье (голова ниже туловища) и до 5 нажатий двумя пальцами в центр груди.'
+        }
+      ]
+    },
+    {
+      id: 'q11', num: 11, block: 4, kind: 'choice',
+      img: 'img/cpr_05_choking.jpg',
+      title: 'Задание 11 · Тактика при частичном удушье и при потере сознания',
+      v: [
+        {
+          caseText: 'В школьной столовой одноклассник подавился: он громко кашляет и на вопрос «Ты подавился?» хрипло отвечает «Да». Сосед сразу замахнулся ударить его по спине. Какое действие верно?',
+          opts: [
+            { id: 'ok', text: 'Не бить по спине: при частичном нарушении (говорит и кашляет) предложить активно покашлять.' },
+            { id: 'b', text: 'Нанести до 5 резких ударов между лопатками с наклоном вперёд, пока частичная закупорка не перешла в полную.' },
+            { id: 'c', text: 'При любом кашле во время еды сразу выполнить до 5 надавливаний кулаком над пупком внутрь и кверху.' },
+            { id: 'd', text: 'Предложить активно покашлять и одновременно наносить лёгкие постукивания между лопатками в паузах между вдохами.' }
+          ],
+          explain: 'При частичном нарушении (человек отвечает на вопрос и способен кашлять) удары по спине не наносят — предлагают активно покашлять. Удары и толчки применяют только при полном удушье.'
+        },
+        {
+          caseText: 'Подавившийся взрослый после нескольких безуспешных ударов и толчков потерял сознание и упал на пол. Какой порядок действий соответствует пособию Минздрава 2025?',
+          opts: [
+            { id: 'ok', text: 'Уложить на твёрдую поверхность, вызвать 112/103 и начать СЛР, осматривая рот; толчки на живот лёжа очевидцам не рекомендуются.' },
+            { id: 'b', text: 'Продолжать абдоминальные толчки лежащему на спине пострадавшему до выхода инородного тела, и только после этого начинать СЛР.' },
+            { id: 'c', text: 'Вызвать 112/103 и перевести пострадавшего в устойчивое боковое положение, периодически нанося удары между лопатками до приезда скорой.' },
+            { id: 'd', text: 'Немедленно уложить на твёрдую поверхность и начать только искусственное дыхание «рот-ко-рту» без надавливаний на грудину.' }
+          ],
+          explain: 'При потере сознания у подавившегося абдоминальные толчки лёжа на спине очевидцам не рекомендуются — немедленно вызывают 112/103 и начинают СЛР (надавливания и вдохи), контролируя появление инородного тела во рту.'
+        }
+      ]
+    },
+    {
+      id: 'q12', num: 12, block: 4, kind: 'choice',
+      img: 'img/cpr_06_myths_errors.jpg',
+      title: 'Задание 12 · Разбор четырёх опасных мифов первой помощи',
+      v: [
+        {
+          caseText: 'На схеме №3 показан распространённый в быту «приём помощи» подавившемуся малышу. Как оценивает его пособие Минздрава 2025 и чем его нужно заменить для младенца до 1 года?',
+          opts: [
+            { id: 'ok', text: 'Не рекомендуется пособием; замена при сохранённом сознании — осмотр рта, до 5 ударов на предплечье и до 5 нажатий 2 пальцами.' },
+            { id: 'b', text: 'Приём не рекомендуется только для детей старше 1 года из-за массы тела; младенцу его применяют при неэффективности ударов по спине.' },
+            { id: 'c', text: 'Не рекомендуется пособием; правильная замена для младенца до 1 года — до 5 ударов между лопатками и до 5 толчков кулаком над пупком.' },
+            { id: 'd', text: 'Допускается кратковременно при отсутствии эффекта от первых 5 ударов, если предварительно осмотреть полость рта и придерживать голени.' }
+          ],
+          explain: 'Пособие Минздрава (стр. 72) не рекомендует переворачивать ребёнка вниз головой, удерживая за ноги, и трясти. Младенцу до 1 года (в сознании при неэффективном кашле) осматривают рот и чередуют до 5 ударов на предплечье + до 5 нажатий двумя пальцами в центр груди.'
+        },
+        {
+          caseText: 'Сопоставьте схемы №1, №2 и №4 на карточке мифов с требованиями пособия Минздрава 2025. Какое утверждение верно объясняет ВСЕ три ошибки?',
+          opts: [
+            { id: 'ok', text: '№1 — пульс и зрачки не проверяют; №2 — воду через колено не удаляют; №4 — нужна твёрдая поверхность и клапан вместо медмаски.' },
+            { id: 'b', text: '№1 — зрачки не проверяют, но поиск пульса обязателен; №2 — воду через колено удаляют 30 с; №4 — на кровати увеличивают глубину до 8 см.' },
+            { id: 'c', text: '№1 и №2 действительно не рекомендуются пособием, однако на схеме №4 обычная медицинская маска допустима как барьер при отсутствии аптечки.' },
+            { id: 'd', text: '№1 — ошибка лишь в использовании фонарика; №2 — воду через колено не удаляют; №4 — на кровати достаточно подложить валик под шею.' }
+          ],
+          explain: 'Все 4 схемы на карточке — не рекомендуемые пособием Минздрава приёмы: поиск пульса/зрачков вместо оценки дыхания, удаление воды через колено, тряска ребёнка за ноги, СЛР на мягкой кровати и обычная медмаска вместо защитного устройства.'
+        }
+      ]
+    }
+  ];
+
+  const SCREENS = [
+    { type: 'start' },
+    { type: 'note', blockIndex: 0 },
+    { type: 'question', qIndex: 0 },
+    { type: 'question', qIndex: 1 },
+    { type: 'question', qIndex: 2 },
+    { type: 'note', blockIndex: 1 },
+    { type: 'question', qIndex: 3 },
+    { type: 'question', qIndex: 4 },
+    { type: 'question', qIndex: 5 },
+    { type: 'note', blockIndex: 2 },
+    { type: 'question', qIndex: 6 },
+    { type: 'question', qIndex: 7 },
+    { type: 'question', qIndex: 8 },
+    { type: 'note', blockIndex: 3 },
+    { type: 'question', qIndex: 9 },
+    { type: 'question', qIndex: 10 },
+    { type: 'question', qIndex: 11 },
+    { type: 'summary' }
+  ];
+
+  const saved = loadSession();
+  const state = {
+    variant: saved ? saved.variant : initialVariant(),
+    screen: saved ? Math.min(saved.screen || 0, SCREENS.length - 1) : 0,
+    studentName: saved ? (saved.studentName || '') : '',
+    studentClass: saved ? (saved.studentClass || '8А') : '8А',
+    started: saved ? !!saved.started : false,
+    startedAt: saved ? saved.startedAt : null,
+    finishedAt: saved ? saved.finishedAt : null,
+    notesChecked: saved ? (saved.notesChecked || {}) : {},
+    answers: saved ? (saved.answers || {}) : {},
+    locked: saved ? (saved.locked || {}) : {},
+    optOrders: saved ? (saved.optOrders || {}) : {},
+    draft: {},
+    orderDraft: [],
+    exploreSurveyPin: 'scene_safety',
+    exploreCprPin: 'hands_center',
+    exploreSidePin: 'side_step1',
+    exploreChokePin: 'choke_back'
+  };
+
+  function getPinsByKey(key) {
+    if (key === 'survey') return SURVEY_PINS;
+    if (key === 'cpr') return CPR_PINS;
+    if (key === 'side') return SIDE_PINS;
+    if (key === 'choke') return CHOKE_PINS;
+    return MYTH_PINS;
+  }
+
+  function getOrderedOpts(q) {
+    const vIdx = state.variant === 1 ? 1 : 0;
+    const base = q.v[vIdx].opts;
+    const key = `${vIdx}_${q.id}`;
+    if (!state.optOrders[key] || state.optOrders[key].length !== base.length) {
+      const idxs = base.map((_, i) => i);
+      for (let i = idxs.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [idxs[i], idxs[j]] = [idxs[j], idxs[i]];
+      }
+      state.optOrders[key] = idxs;
+      if (state.started) saveSession();
+    }
+    return state.optOrders[key].map((i) => base[i]);
+  }
+
+  function isQCorrect(q) {
+    const vData = q.v[state.variant];
+    const ans = state.answers[q.id];
+    if (q.kind === 'choice') return ans === 'ok';
+    if (q.kind === 'hotspot') return ans === vData.correctPin;
+    if (q.kind === 'order') return Array.isArray(ans) && ans.join(',') === vData.steps.map((s) => s.id).join(',');
+    return false;
+  }
+
+  function computeScore() {
+    const list = QUESTIONS.map((q) => isQCorrect(q));
+    return { list, total: list.filter(Boolean).length };
+  }
+
+  function gradeMeta(score) {
+    if (score >= 11) return { label: '«5»', cls: 'grade-5' };
+    if (score >= 9) return { label: '«4»', cls: 'grade-4' };
+    if (score >= 7) return { label: '«3»', cls: 'grade-3' };
+    return { label: '«2»', cls: 'grade-2' };
+  }
+
+  function renderNavRow(showBack, nextLabel, nextAction, nextDisabled) {
+    return `<div class="nav-row">
+      ${showBack ? '<button type="button" class="btn" id="backBtn">← Назад</button>' : '<span></span>'}
+      <button type="button" class="btn primary" id="nextBtn" data-action="${nextAction}" ${nextDisabled ? 'disabled' : ''}>${nextLabel}</button>
+    </div>`;
+  }
+
+  let lastRenderedScreen = -1;
+
+  function render() {
+    const app = document.getElementById('app');
+    const screenChanged = state.screen !== lastRenderedScreen;
+    const savedY = screenChanged ? 0 : (window.scrollY || window.pageYOffset || 0);
+    const totalScreens = SCREENS.length;
+    const scr = SCREENS[state.screen];
+
+    document.getElementById('stepLabel').textContent = `Экран ${state.screen + 1} из ${totalScreens}`;
+    document.getElementById('progressFill').style.width = `${Math.round(((state.screen + 1) / totalScreens) * 100)}%`;
+
+    let html = '';
+
+    if (scr.type === 'start') {
+      const classes = ['8А','8Б','8В','8Г','8Д','9А','9Б','9В','9Г','10А','10Б','11А','11Б'];
+      const canStart = state.studentName.trim().length >= 2 && (state.variant === 0 || state.variant === 1);
+      html = `<section class="splash">
+        <div class="stage-card">
+          <div class="media-box"><img src="img/cpr_01_cover.jpg" alt="Первая помощь в школьном спортзале: проверка дыхания, вызов 112 и шкафчик АНД"></div>
+          <div class="stage-caption">
+            <span>Полный конспект в тетрадь (~2–2,5 стр., 4 блока) + 12 ситуационных заданий</span>
+            <span>~40 мин (полный урок) · 1 вкладка · 0 ₽ · Приказ Минздрава РФ № 220н и пособие 2025</span>
+          </div>
+        </div>
+        <div class="side-card">
+          <div class="kicker accent">ОБЗР · 8–11 классы · Первая помощь (ч. 2) · Приказ № 220н и Минздрав 2025</div>
+          <h1>СЛР 30:2, устойчивое боковое положение и помощь при удушье</h1>
+          <p><strong>Порядок работы на урок:</strong> изучите схемы первичного осмотра, СЛР 30:2, устойчивого бокового положения и помощи при удушье (кликайте по цифрам прямо на схемах), запишите в тетрадь все 4 блока конспекта (~2–2,5 стр.), решите 12 практических задач и покажите учителю итоговый цветной экран рядом с открытой тетрадью.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="studentNameInput">Фамилия и имя</label>
+              <input id="studentNameInput" class="input" type="text" maxlength="40" placeholder="Например: Соколов Артём" value="${escHtml(state.studentName)}" ${state.started ? 'disabled' : ''}>
+            </div>
+            <div class="field">
+              <label for="studentClassSelect">Класс</label>
+              <select id="studentClassSelect" class="select" ${state.started ? 'disabled' : ''}>
+                ${classes.map((c) => `<option value="${c}" ${state.studentClass === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Выберите свой вариант (1 или 2)</label>
+            <div class="variant-pick-row">
+              <button type="button" class="var-btn ${state.variant === 0 ? 'selected' : ''}" data-pickvar="0" ${state.started ? 'disabled' : ''}>Вариант 1</button>
+              <button type="button" class="var-btn ${state.variant === 1 ? 'selected' : ''}" data-pickvar="1" ${state.started ? 'disabled' : ''}>Вариант 2</button>
+            </div>
+          </div>
+          <div class="privacy-note">
+            <strong>Приватность (ФЗ-152):</strong> ФИО и класс никуда в сеть не отправляются — остаются только на вашем экране для показа учителю. Порядок ответов перемешивается индивидуально.
+          </div>
+          ${renderNavRow(false, state.started ? 'Продолжить урок →' : 'Начать урок →', 'startLesson', !canStart)}
+        </div>
+      </section>`;
+    } else if (scr.type === 'note') {
+      const b = BLOCKS[scr.blockIndex];
+      const checked = !!state.notesChecked[b.id];
+      let pins = SURVEY_PINS, activeId = state.exploreSurveyPin;
+      if (b.mode === 'explore_cpr') { pins = CPR_PINS; activeId = state.exploreCprPin; }
+      else if (b.mode === 'explore_side') { pins = SIDE_PINS; activeId = state.exploreSidePin; }
+      else if (b.mode === 'explore_choke') { pins = CHOKE_PINS; activeId = state.exploreChokePin; }
+      const activePin = pins.find((p) => p.id === activeId) || pins[0];
+      const pinsHtml = pins.map((p) => `<button type="button" class="pin ${p.id === activePin.id ? 'active' : ''}" style="left:${p.x}%;top:${p.y}%" data-explore="${b.mode}:${p.id}" title="${escHtml(p.name)}">${p.n}</button>`).join('');
+      const pinInfoHtml = `<div class="pin-info"><strong>${activePin.n}. ${activePin.name}</strong><span>${activePin.desc}</span></div>`;
+
+      html = `<section class="spread">
+        <div class="stage-card">
+          <div class="media-box"><img src="${b.img}" alt="${escHtml(b.title)}">${pinsHtml}</div>
+          ${pinInfoHtml}
+          <div class="stage-caption"><span>${b.captionLeft}</span><span>${b.captionRight}</span></div>
+        </div>
+        <div class="side-card">
+          <div class="kicker accent">Конспект в тетрадь · ${b.est}</div>
+          <h2>${b.title}</h2>
+          <div class="notebook-box">
+            <div class="notebook-head">
+              <span class="notebook-title">Записать в тетрадь полностью</span>
+              <span class="badge accent">Блок ${b.id} из 4</span>
+            </div>
+            <ul class="term-list">
+              ${b.terms.map(([t, d]) => `<li class="term-item"><strong>${t}</strong> — ${d}</li>`).join('')}
+            </ul>
+          </div>
+          <label class="check-copy ${checked ? 'checked' : ''}">
+            <input type="checkbox" id="noteCheck" data-block="${b.id}" ${checked ? 'checked' : ''}>
+            <span>Записал(а) все пункты Блока ${b.id} в тетрадь</span>
+          </label>
+          ${renderNavRow(true, `К заданиям Блока ${b.id} →`, 'goNext', !checked)}
+        </div>
+      </section>`;
+    } else if (scr.type === 'question') {
+      const q = QUESTIONS[scr.qIndex];
+      const vData = q.v[state.variant];
+      const locked = !!state.locked[q.id];
+      const isOk = locked && isQCorrect(q);
+      const isLastQ = scr.qIndex === QUESTIONS.length - 1;
+      const explainText = vData.explain || q.explain;
+
+      let stageExtra = '', rightBody = '', canConfirm = false;
+
+      if (q.kind === 'choice') {
+        const cur = locked ? state.answers[q.id] : state.draft[q.id];
+        const opts = getOrderedOpts(q);
+        canConfirm = !!cur;
+        if (Q_REF_PINS[q.id]) {
+          stageExtra = Q_REF_PINS[q.id].map((p) => `<span class="pin static" style="left:${p.x}%;top:${p.y}%">${p.n}</span>`).join('');
+        }
+        rightBody = `<div class="choices">
+          ${opts.map((o, i) => {
+            let cls = '';
+            if (locked) { if (o.id === 'ok') cls = 'revealed-ok'; else if (o.id === cur) cls = 'revealed-bad'; }
+            else if (cur === o.id) cls = 'selected';
+            return `<button type="button" class="choice-btn ${cls}" data-pick="${q.id}:${o.id}" ${locked ? 'disabled' : ''}>
+              <span class="choice-mark">${String.fromCharCode(1040 + i)}</span><span>${o.text}</span>
+            </button>`;
+          }).join('')}
+        </div>`;
+      } else if (q.kind === 'hotspot') {
+        const pins = getPinsByKey(q.pinsKey);
+        const cur = locked ? state.answers[q.id] : state.draft[q.id];
+        canConfirm = !!cur;
+        const chosenPin = pins.find((p) => p.id === cur);
+        stageExtra = pins.map((p) => {
+          let cls = '';
+          if (locked) { if (p.id === vData.correctPin) cls = 'ok'; else if (p.id === cur) cls = 'bad'; }
+          else if (p.id === cur) cls = 'active';
+          return `<button type="button" class="pin ${cls}" style="left:${p.x}%;top:${p.y}%" data-pinpick="${q.id}:${p.id}" ${locked ? 'disabled' : ''}>${p.n}</button>`;
+        }).join('');
+        rightBody = `<div class="rule-strip"><strong>Выбрано на карточке:</strong> ${chosenPin ? `точка №${chosenPin.n}` : 'кликните по цифре прямо на рисунке слева (или ниже).'}</div>
+        <div class="variants">
+          ${pins.map((p) => {
+            let cls = '';
+            if (locked) { if (p.id === vData.correctPin) cls = 'ok'; else if (p.id === cur) cls = 'bad'; }
+            else if (p.id === cur) cls = 'selected';
+            return `<button type="button" class="btn small-btn ${cls}" style="${cls==='ok'?'background:var(--ok-bg);border-color:var(--ok-line)':cls==='bad'?'background:var(--warn-bg);border-color:var(--warn-line)':''}" data-pinpick="${q.id}:${p.id}" ${locked ? 'disabled' : ''}>№${p.n}</button>`;
+          }).join('')}
+        </div>`;
+      } else if (q.kind === 'order') {
+        const picked = locked ? (state.answers[q.id] || []) : state.orderDraft;
+        const allSteps = vData.steps;
+        const shuffled = vData.shuffledIdx.map((i) => allSteps[i]);
+        canConfirm = picked.length === allSteps.length;
+        if (Q_REF_PINS[q.id]) {
+          stageExtra = Q_REF_PINS[q.id].map((p) => `<span class="pin static" style="left:${p.x}%;top:${p.y}%">${p.n}</span>`).join('');
+        }
+        rightBody = `<div class="order-slots">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span class="small" style="font-weight:700;color:#ffd285">Ваш порядок (${picked.length} из ${allSteps.length}):</span>
+            ${!locked && picked.length > 0 ? '<button type="button" class="btn small-btn" id="clearOrderBtn">Сбросить</button>' : ''}
+          </div>
+          ${picked.length === 0 ? '<div class="small">Нажимайте этапы ниже в порядке 1 → 5.</div>' : picked.map((sid, idx) => {
+            const st = allSteps.find((s) => s.id === sid);
+            const rowCls = locked ? (allSteps[idx].id === sid ? 'ok' : 'bad') : '';
+            return `<div class="order-row ${rowCls}"><span class="order-num">${idx + 1}</span><span>${st ? st.text : sid}</span></div>`;
+          }).join('')}
+        </div>
+        <div class="choices">
+          ${shuffled.map((st) => {
+            const used = picked.includes(st.id);
+            return `<button type="button" class="choice-btn ${used ? 'selected' : ''}" data-orderadd="${q.id}:${st.id}" ${locked || used ? 'disabled' : ''}>
+              <span class="choice-mark">${used ? picked.indexOf(st.id) + 1 : '+'}</span><span>${st.text}</span>
+            </button>`;
+          }).join('')}
+        </div>`;
+      }
+
+      html = `<section class="spread">
+        <div class="stage-card">
+          <div class="media-box"><img src="${vData.img || q.img}" alt="${escHtml(q.title)}">${stageExtra}</div>
+          <div class="stage-caption">
+            <span>Блок ${q.block} из 4 · Задание ${q.num} из ${QUESTIONS.length}</span>
+            <span>${locked ? 'Ответ зафиксирован' : (q.kind === 'hotspot' ? 'Кликните точку на карточке' : q.kind === 'order' ? 'Соберите порядок 1 → 5' : 'Выберите 1 точный ответ из 4')}</span>
+          </div>
+        </div>
+        <div class="side-card">
+          <div class="kicker">Проверка по карточке · ${q.num} / ${QUESTIONS.length}</div>
+          <h2>${q.title}</h2>
+          <div class="case-box">${vData.caseText}</div>
+          ${rightBody}
+          ${locked ? `<div class="outcome-box ${isOk ? 'ok' : 'bad'}">
+            <strong>${isOk ? 'Верно (+1 балл)' : 'Ошибка (0 баллов)'}</strong>
+            <p class="small" style="color:var(--ink)">${explainText}</p>
+          </div>` : ''}
+          ${renderNavRow(true, locked ? (isLastQ ? 'Показать итог →' : 'Дальше →') : 'Подтвердить', locked ? 'goNext' : `confirmQ:${q.id}`, !locked && !canConfirm)}
+        </div>
+      </section>`;
+    } else {
+      const { list, total } = computeScore();
+      const gm = gradeMeta(total);
+
+      html = `<section class="splash" style="max-width:1000px">
+        <div class="traffic-card ${gm.cls}" id="screenshotCard">
+          <div class="kicker" style="color:rgba(255,255,255,.82)">ОБЗР · ПЕРВАЯ ПОМОЩЬ: СЛР 30:2 И УДУШЬЕ (40 МИН)</div>
+          <div class="report-rows">
+            <div class="report-row">
+              <span class="report-k">ФИО</span>
+              <span class="report-v" id="studentSummaryName">${escHtml(state.studentName)}</span>
+            </div>
+            <div class="report-row">
+              <span class="report-k">Класс</span>
+              <span class="report-v">${escHtml(state.studentClass)}</span>
+            </div>
+            <div class="report-row">
+              <span class="report-k">Вариант</span>
+              <span class="report-v">Вариант ${state.variant + 1}</span>
+            </div>
+            <div class="report-grade-row">
+              <div>
+                <div class="report-k">Оценка</div>
+                <div class="report-grade-sub">${total} из ${QUESTIONS.length}</div>
+              </div>
+              <div class="report-grade-big" id="scoreBig">${gm.label}</div>
+            </div>
+          </div>
+        </div>
+
+        <details class="cheat-details">
+          <summary>Показать подробный разбор и конспект</summary>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
+        <div class="oral-box">
+          <strong>Устный вопрос учителя (20 сек):</strong>
+          <p class="small" style="margin-top:4px;color:var(--ink)">«Что оценивает очевидец по Приказу № 220н (и почему пособие Минздрава не рекомендует поиск пульса), какие точные параметры СЛР 30:2 у взрослого, как придать устойчивое боковое положение и чем помощь при полном удушье беременной и младенцу отличается от обычного взрослого?»</p>
+        </div>
+
+        <details class="cheat-details">
+          <summary>Развернуть полный конспект урока (4 блока / 22 пункта) для проверки тетради</summary>
+          <div class="cheat-grid">
+            ${BLOCKS.map((b) => `<div class="term-item"><strong>${b.title}</strong><br>${b.terms.map(([t, d]) => `• <strong>${t}</strong> — ${d}`).join('<br>')}</div>`).join('')}
+          </div>
+        </details>
+
+        <div class="review-list">
+          ${QUESTIONS.map((q, idx) => {
+            const ok = list[idx];
+            const vData = q.v[state.variant];
+            return `<div class="review-card ${ok ? 'ok' : 'bad'}">
+              <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+                <strong>${q.num}. ${q.title.replace(/^Задание \d+ · /,'')}</strong>
+                <span class="badge ${ok ? 'ok' : 'bad'}">${ok ? 'Верно' : 'Ошибка'}</span>
+              </div>
+              <p class="small" style="color:var(--ink)">${vData.explain || q.explain}</p>
+            </div>`;
+          }).join('')}
+        </div>
+          </div>
+        </details>
+
+        <div class="nav-row">
+          <button type="button" class="btn" id="backBtn">← Вернуться к заданиям</button>
+          <span class="badge ok">Попытка зафиксирована · покажите экран учителю</span>
+        </div>
+      </section>`;
+    }
+
+    if (!screenChanged && savedY > 0) {
+      app.style.minHeight = `${app.offsetHeight}px`;
+    }
+    app.innerHTML = html;
+    bindEvents();
+    if (screenChanged) {
+      window.scrollTo(0, 0);
+      lastRenderedScreen = state.screen;
+    } else if (savedY > 0) {
+      window.scrollTo(0, savedY);
+      app.style.minHeight = '';
+    }
+  }
+
+  function bindEvents() {
+    const nameInput = document.getElementById('studentNameInput');
+    if (nameInput) {
+      nameInput.addEventListener('input', () => {
+        state.studentName = nameInput.value;
+        const nextBtn = document.getElementById('nextBtn');
+        if (nextBtn) nextBtn.disabled = !(state.studentName.trim().length >= 2 && (state.variant === 0 || state.variant === 1));
+      });
+    }
+    const classSel = document.getElementById('studentClassSelect');
+    if (classSel) {
+      classSel.addEventListener('change', () => { state.studentClass = classSel.value; });
+    }
+    document.querySelectorAll('[data-pickvar]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (state.started) return;
+        state.variant = Number(btn.getAttribute('data-pickvar'));
+        document.querySelectorAll('[data-pickvar]').forEach((b) => {
+          b.classList.toggle('selected', Number(b.getAttribute('data-pickvar')) === state.variant);
+        });
+        const nextBtn = document.getElementById('nextBtn');
+        if (nextBtn) nextBtn.disabled = !(state.studentName.trim().length >= 2 && (state.variant === 0 || state.variant === 1));
+      });
+    });
+
+    const noteCheck = document.getElementById('noteCheck');
+    if (noteCheck) {
+      noteCheck.addEventListener('change', () => {
+        const bid = Number(noteCheck.getAttribute('data-block'));
+        state.notesChecked[bid] = noteCheck.checked;
+        saveSession();
+        const lbl = noteCheck.closest('.check-copy');
+        if (lbl) lbl.classList.toggle('checked', noteCheck.checked);
+        const nextBtn = document.getElementById('nextBtn');
+        if (nextBtn) nextBtn.disabled = !noteCheck.checked;
+      });
+    }
+
+    document.querySelectorAll('[data-explore]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const [mode, pid] = el.getAttribute('data-explore').split(':');
+        if (mode === 'explore_survey') state.exploreSurveyPin = pid;
+        else if (mode === 'explore_cpr') state.exploreCprPin = pid;
+        else if (mode === 'explore_side') state.exploreSidePin = pid;
+        else if (mode === 'explore_choke') state.exploreChokePin = pid;
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-pick]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const [qid, oid] = el.getAttribute('data-pick').split(':');
+        if (state.locked[qid]) return;
+        state.draft[qid] = oid;
+        document.querySelectorAll('[data-pick]').forEach((b) => {
+          b.classList.toggle('selected', b.getAttribute('data-pick') === `${qid}:${oid}`);
+        });
+        const nextBtn = document.getElementById('nextBtn');
+        if (nextBtn) nextBtn.disabled = false;
+      });
+    });
+
+    document.querySelectorAll('[data-pinpick]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const [qid, pid] = el.getAttribute('data-pinpick').split(':');
+        if (state.locked[qid]) return;
+        state.draft[qid] = pid;
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-orderadd]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const [qid, sid] = el.getAttribute('data-orderadd').split(':');
+        if (state.locked[qid] || state.orderDraft.includes(sid)) return;
+        state.orderDraft = state.orderDraft.concat(sid);
+        render();
+      });
+    });
+
+    const clearOrderBtn = document.getElementById('clearOrderBtn');
+    if (clearOrderBtn) {
+      clearOrderBtn.addEventListener('click', () => {
+        state.orderDraft = [];
+        render();
+      });
+    }
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => {
+        if (state.screen > 0) {
+          state.screen -= 1;
+          saveSession();
+          render();
+        }
+      });
+    }
+
+    const nextBtn = document.getElementById('nextBtn');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        const action = nextBtn.getAttribute('data-action');
+        if (action === 'startLesson') {
+          if (state.studentName.trim().length < 2 || (state.variant !== 0 && state.variant !== 1)) return;
+          if (!state.started) {
+            state.started = true;
+            state.startedAt = Date.now();
+          }
+          state.screen = 1;
+          saveSession();
+          render();
+        } else if (action === 'goNext') {
+          if (state.screen < SCREENS.length - 1) {
+            state.screen += 1;
+            if (SCREENS[state.screen].type === 'summary' && !state.finishedAt) {
+              state.finishedAt = Date.now();
+            }
+            saveSession();
+            render();
+          }
+        } else if (action && action.startsWith('confirmQ:')) {
+          const qid = action.split(':')[1];
+          const q = QUESTIONS.find((item) => item.id === qid);
+          if (!q || state.locked[qid]) return;
+          if (q.kind === 'order') {
+            if (state.orderDraft.length !== q.v[state.variant].steps.length) return;
+            state.answers[qid] = state.orderDraft.slice();
+            state.orderDraft = [];
+          } else {
+            if (!state.draft[qid]) return;
+            state.answers[qid] = state.draft[qid];
+          }
+          state.locked[qid] = true;
+          saveSession();
+          render();
+        }
+      });
+    }
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

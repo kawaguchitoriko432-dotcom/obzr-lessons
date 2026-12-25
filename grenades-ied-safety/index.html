@@ -1,0 +1,1231 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ОБЗР · 8–10 классы · Ручные гранаты ВС РФ и защита от СВУ (урок 40 мин)</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#0d131d;
+  --panel:#162030;
+  --panel-alt:#1d2a3d;
+  --ink:#f4efe4;
+  --muted:#b4c3d6;
+  --line:#364a66;
+  --line-strong:#7892b0;
+  --select-bg:#2a3c55;
+  --select-line:#f4efe4;
+  --accent:#e59a28;
+  --accent-ink:#141820;
+  --note-bg:#142235;
+  --ok-bg:#153629;
+  --ok-line:#5ed1a2;
+  --warn-bg:#3b2320;
+  --warn-line:#f08875;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;max-width:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.4;overflow-x:clip;-webkit-text-size-adjust:100%;touch-action:manipulation}
+button,label,input,select{touch-action:manipulation}
+body{min-height:100dvh;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:#0a1019;border-bottom:1px solid var(--line);
+  padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;flex-wrap:wrap}
+.badge{
+  display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);font-size:12px;font-weight:700;white-space:nowrap;
+}
+.badge.accent{border-color:var(--accent);color:#ffd894;background:#261f14}
+.badge.ok{border-color:var(--ok-line);background:var(--ok-bg);color:#d7ffef}
+.badge.bad{border-color:var(--warn-line);background:var(--warn-bg);color:#ffe1db}
+.progress-wrap{display:flex;align-items:center;gap:10px;margin-left:auto}
+.step-label{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+.progress-track{width:136px;height:7px;background:#1e2a3b;border-radius:999px;overflow:hidden;border:1px solid #304157}
+.progress-fill{height:100%;background:var(--accent);transition:width .2s ease}
+.app{width:min(1260px,100%);margin:0 auto;padding:12px 16px 24px;flex:1;display:flex;flex-direction:column;gap:12px}
+.spread{display:grid;grid-template-columns:1.12fr 1fr;gap:14px;align-items:start}
+.splash{max-width:880px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.stage-card{
+  background:#111926;border:2px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.42);
+}
+.media-box{position:relative;width:100%;aspect-ratio:16/9;background:#0b111b;overflow:hidden}
+.media-box img{display:block;width:100%;height:100%;object-fit:cover}
+.stage-caption{
+  padding:8px 12px;border-top:1px solid var(--line);background:#141e2c;
+  font-size:12.6px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+
+.pin{
+  position:absolute;transform:translate(-50%,-50%);
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid #f4efe4;background:rgba(22,32,48,.92);color:#f4efe4;
+  font:inherit;font-size:12px;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 10px rgba(0,0,0,.65);transition:transform .15s,background-color .15s,border-color .15s;
+}
+.pin:hover:not(:disabled),.pin:focus-visible:not(:disabled){transform:translate(-50%,-50%) scale(1.16);border-color:var(--accent);background:#2a3c55;outline:none}
+.pin.active{background:var(--accent);color:var(--accent-ink);border-color:#fff5dc;transform:translate(-50%,-50%) scale(1.18);z-index:4}
+.pin.ok{background:var(--ok-line);color:#092117;border-color:#e9fff5;transform:translate(-50%,-50%) scale(1.18);z-index:5}
+.pin.bad{background:var(--warn-line);color:#2b110d;border-color:#ffe1db;transform:translate(-50%,-50%) scale(1.14);z-index:5}
+.pin.static{cursor:default;pointer-events:none}
+.pin:disabled{cursor:default}
+.pin-info{padding:9px 12px;background:#101927;border-top:1.5px solid var(--line);font-size:13.4px;line-height:1.36;display:flex;flex-direction:column;gap:3px}
+.pin-info strong{color:#ffd285;font-size:14.2px}
+
+.side-card{
+  background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);
+  padding:13px 15px;display:flex;flex-direction:column;gap:10px;
+}
+.kicker{font-size:11.6px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kicker.accent{color:#ffd285}
+h1{font-size:clamp(20px,2.2vw,27px);line-height:1.16;margin:0}
+h2{font-size:clamp(16px,1.45vw,19.5px);line-height:1.24;margin:0}
+p{margin:0;font-size:clamp(14px,1.1vw,15.2px)}
+.small{font-size:12.6px;color:var(--muted)}
+
+.notebook-box{
+  background:var(--note-bg);border:2px solid var(--accent);border-radius:12px;
+  padding:10px 12px;display:flex;flex-direction:column;gap:7px;
+}
+.notebook-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding-bottom:5px;border-bottom:1px dashed rgba(229,154,40,.45);
+}
+.notebook-title{font-size:12.2px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#ffd285}
+.term-list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.term-item{
+  background:#0f1a29;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:6px 10px;font-size:13.3px;line-height:1.36;
+}
+.term-item strong{color:#ffe0a3}
+.rule-strip{background:#111c2b;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.2px;line-height:1.35}
+.check-copy{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:11px;
+  background:var(--panel-alt);border:2px solid var(--line-strong);cursor:pointer;font-size:14px;font-weight:700;
+}
+.check-copy input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:0 0 20px;cursor:pointer}
+.check-copy.checked{background:var(--ok-bg);border-color:var(--ok-line)}
+
+.form-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;align-items:end}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12.8px;font-weight:700;color:var(--muted)}
+.input,.select{
+  width:100%;min-height:44px;padding:9px 12px;border-radius:10px;
+  border:2px solid var(--line-strong);background:#0f1826;color:var(--ink);
+  font:inherit;font-size:16px;font-weight:600;
+}
+.input:focus,.select:focus{outline:none;border-color:var(--accent);background:#121e30}
+.input:disabled,.select:disabled{opacity:.72;cursor:not-allowed}
+.privacy-note{font-size:12.2px;color:var(--muted);background:#101927;border:1px solid var(--line);border-radius:9px;padding:6px 10px;line-height:1.34}
+
+.variants{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.btn{
+  appearance:none;border:2px solid var(--line-strong);background:var(--panel-alt);color:var(--ink);
+  font:inherit;font-size:14.5px;font-weight:600;padding:8px 14px;border-radius:11px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;text-align:center;
+  transition:border-color .15s,background-color .15s;
+}
+.btn:hover:not(:disabled),.btn:focus-visible:not(:disabled){border-color:var(--ink);background:#263750;outline:none}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:#f6bd60;font-weight:800}
+.btn.primary:hover:not(:disabled),.btn.primary:focus-visible:not(:disabled){background:#f2ae3d;border-color:#fff2d6}
+.btn.small-btn{min-height:34px;padding:5px 10px;font-size:12.8px}
+.btn.selected{background:var(--select-bg);border-color:var(--select-line);box-shadow:inset 0 0 0 1px var(--select-line)}
+
+.choices{display:flex;flex-direction:column;gap:7px}
+.choice-btn{
+  appearance:none;width:100%;text-align:left;background:var(--panel-alt);color:var(--ink);
+  border:2px solid var(--line-strong);border-radius:11px;padding:9px 11px;font:inherit;
+  font-size:clamp(13.2px,1.02vw,14.3px);line-height:1.32;cursor:pointer;min-height:44px;
+  display:flex;align-items:flex-start;gap:9px;transition:border-color .15s,background-color .15s;
+}
+.choice-btn:hover:not(:disabled),.choice-btn:focus-visible:not(:disabled){border-color:var(--ink);background:#263750;outline:none}
+.choice-btn.selected{background:var(--select-bg);border-color:var(--select-line);box-shadow:inset 0 0 0 1px var(--select-line)}
+.choice-btn.revealed-ok{background:var(--ok-bg);border-color:var(--ok-line);opacity:1}
+.choice-btn.revealed-bad{background:var(--warn-bg);border-color:var(--warn-line);opacity:1}
+.choice-btn:disabled{cursor:default;opacity:.82}
+.choice-btn.revealed-ok:disabled,.choice-btn.revealed-bad:disabled{opacity:1}
+.choice-mark{
+  flex:0 0 22px;height:22px;margin-top:1px;border-radius:50%;border:2px solid var(--line-strong);
+  display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;
+}
+.choice-btn.selected .choice-mark{background:var(--ink);color:#101722;border-color:var(--ink)}
+.choice-btn.revealed-ok .choice-mark{background:var(--ok-line);color:#0b2118;border-color:var(--ok-line)}
+.choice-btn.revealed-bad .choice-mark{background:var(--warn-line);color:#2b110d;border-color:var(--warn-line)}
+
+.order-slots{display:flex;flex-direction:column;gap:5px;background:#101927;border:1.5px solid var(--line);border-radius:11px;padding:9px 10px}
+.order-row{display:flex;align-items:center;gap:8px;font-size:13.4px;padding:5px 8px;border-radius:8px;background:#162233;border:1px solid var(--line)}
+.order-row.ok{background:var(--ok-bg);border-color:var(--ok-line)}
+.order-row.bad{background:var(--warn-bg);border-color:var(--warn-line)}
+.order-num{width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px}
+
+.case-box{background:#111a28;border:1.5px solid var(--line-strong);border-radius:10px;padding:9px 11px;font-size:13.8px;line-height:1.36}
+.outcome-box{border-radius:11px;padding:9px 11px;border:2px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.outcome-box.ok{background:var(--ok-bg);border-color:var(--ok-line)}
+.outcome-box.bad{background:var(--warn-bg);border-color:var(--warn-line)}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+
+.traffic-card{
+  border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:11px;
+  border:3.5px solid var(--line-strong);box-shadow:0 16px 38px rgba(0,0,0,.5);
+}
+.traffic-card.grade-5{background:linear-gradient(155deg,#104a33 0%,#0b2b1e 100%);border-color:#4ade80}
+.traffic-card.grade-4{background:linear-gradient(155deg,#133b60 0%,#0d2238 100%);border-color:#60a5fa}
+.traffic-card.grade-3{background:linear-gradient(155deg,#4f3612 0%,#2c1d09 100%);border-color:#fbbf24}
+.traffic-card.grade-2{background:linear-gradient(155deg,#591d1d 0%,#301010 100%);border-color:#f87171}
+
+.review-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.review-card{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:5px}
+.review-card.ok{border-color:var(--ok-line)}
+.review-card.bad{border-color:var(--warn-line)}
+.oral-box{background:#142031;border:2px solid var(--line-strong);border-radius:12px;padding:11px 14px}
+details.cheat-details{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:10px 13px}
+details.cheat-details summary{cursor:pointer;font-weight:700;font-size:14.2px;color:#ffd285}
+.cheat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+
+.app,.spread,.splash,.stage-card,.side-card,.notebook-box,.term-item,.case-box,.outcome-box,.choice-btn,.review-card,.traffic-card,.oral-box,details.cheat-details{min-width:0;max-width:100%;overflow-wrap:break-word}
+.choice-btn>span:last-child{min-width:0;flex:1}
+.nav-row .badge{white-space:normal;text-align:center;line-height:1.25;max-width:100%}
+@media (max-width:920px){
+  .spread{grid-template-columns:minmax(0,1fr)}
+  .review-list,.cheat-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .app{padding:9px 10px 18px;gap:10px}
+  .topbar{padding:6px 10px;gap:6px;max-width:100%}
+  .brand{font-size:13.2px;gap:5px;min-width:0;max-width:100%}
+  .badge{font-size:11px;padding:2px 7px}
+  .progress-wrap{width:100%;justify-content:space-between;margin-left:0}
+  .progress-track{flex:1;max-width:165px}
+  .form-grid{grid-template-columns:minmax(0,1fr)}
+  .side-card{padding:11px 12px;gap:8px}
+  .choice-btn{padding:9px 10px;min-height:46px;font-size:13.6px;line-height:1.3}
+  .btn{width:100%;min-height:46px}
+  .btn.small-btn{width:auto;min-height:36px}
+  .nav-row{flex-direction:column-reverse;align-items:stretch}
+  .traffic-card{padding:13px 13px;gap:9px}
+  .pin{width:21px;height:21px;font-size:10.5px;border-width:1.5px}
+}
+
+.variant-pick-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.var-btn{
+  appearance:none;min-height:46px;padding:9px 12px;border-radius:10px;
+  border:2px solid var(--line-strong);background:#0f1826;color:var(--ink);
+  font:inherit;font-size:16px;font-weight:800;cursor:pointer;text-align:center;
+  transition:border-color .15s,background-color .15s;
+}
+.var-btn.selected{background:var(--accent);color:var(--accent-ink);border-color:#fff2d6}
+.var-btn:disabled{opacity:.72;cursor:not-allowed}
+.report-rows{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.report-row{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  background:rgba(10,16,25,.42);border:1.5px solid rgba(255,255,255,.22);
+  border-radius:12px;padding:10px 14px;
+}
+.report-k{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.78);white-space:nowrap}
+.report-v{font-size:clamp(19px,4.8vw,26px);font-weight:900;color:#fff;text-align:right;line-height:1.15;word-break:break-word}
+.report-grade-row{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  background:rgba(10,16,25,.58);border:2px solid rgba(255,255,255,.55);
+  border-radius:14px;padding:12px 16px;margin-top:2px;
+}
+.report-grade-big{font-size:clamp(46px,12vw,68px);font-weight:900;line-height:1;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.35)}
+.report-grade-sub{font-size:15px;font-weight:800;color:rgba(255,255,255,.9)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="badge accent">ОБЗР · 8–10 кл.</span>
+    <span>Ручные гранаты ВС РФ и защита от СВУ (40 мин)</span>
+  </div>
+  <div class="progress-wrap">
+    <span class="step-label" id="stepLabel">Экран 1 из 18</span>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</header>
+
+<main class="app" id="app" aria-live="polite"></main>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_STATE = 'obzr_grenades_ied_safety_v1';
+
+  function hasResetFlag() {
+    try { return new URLSearchParams(window.location.search).get('reset') === '1'; } catch (e) { return false; }
+  }
+  function loadSession() {
+    try {
+      if (hasResetFlag()) { localStorage.removeItem(STORAGE_STATE); return null; }
+      const raw = localStorage.getItem(STORAGE_STATE);
+      if (!raw) return null;
+      const d = JSON.parse(raw);
+      return (d && typeof d === 'object' && d.started) ? d : null;
+    } catch (e) { return null; }
+  }
+  function saveSession() {
+    try {
+      localStorage.setItem(STORAGE_STATE, JSON.stringify({
+        variant: state.variant,
+        screen: state.screen,
+        studentName: state.studentName,
+        studentClass: state.studentClass,
+        started: state.started,
+        startedAt: state.startedAt,
+        finishedAt: state.finishedAt,
+        notesChecked: state.notesChecked,
+        answers: state.answers,
+        locked: state.locked,
+        optOrders: state.optOrders
+      }));
+    } catch (e) {}
+  }
+
+  function initialVariant() {
+    try {
+      const p = new URLSearchParams(window.location.search).get('v');
+      if (p === '1') return 0;
+      if (p === '2') return 1;
+    } catch (e) {}
+    return null;
+  }
+
+  function escHtml(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // Card 1: RGD-5 & F-1 (gis_02_rgd5_f1.jpg)
+  const DIST_PINS = [
+    { id: 'rgd5_body',  n: 1, x: 30, y: 66, name: 'Гладкий корпус РГД-5 (наступательная)', desc: 'Тонкостенный стальной корпус с пояском посередине. Масса ~310 г (110 г тротила), средняя дальность броска 40–50 м, ориентировочный радиус разлёта убойных осколков ~25 м.' },
+    { id: 'uzrgm_top',  n: 2, x: 30, y: 21, name: 'Запал УЗРГМ / УЗРГМ-2 (3,2–4,2 с)', desc: 'Унифицированный дистанционный запал для РГД-5 и Ф-1; время горения замедлителя после отпускания рычага — 3,2–4,2 секунды.' },
+    { id: 'pin_ring',   n: 3, x: 21, y: 36, name: 'Предохранительная чека с кольцом', desc: 'Удерживает спусковой рычаг от случайного отсоединения. Запрещено срывать чеку заранее до готовности к броску.' },
+    { id: 'lever',      n: 4, x: 41, y: 50, name: 'Спусковой рычаг (скоба)', desc: 'Пока рычаг прижат рукой к корпусу, ударник удерживается; отсчёт 3,2–4,2 с начинается только в момент отпускания рычага при броске.' },
+    { id: 'f1_body',    n: 5, x: 69, y: 64, name: 'Ребристый чугунный корпус Ф-1 (оборонительная)', desc: 'Массивный чугун («лимонка»): масса ~600 г (60 г тротила), средняя дальность броска 35–45 м, ориентировочный радиус разлёта убойных осколков около 200 м — метать строго из укрытия!' }
+  ];
+
+  // Card 2: RGN & RGO (gis_03_rgn_rgo.jpg)
+  const UDZ_PINS = [
+    { id: 'rgn_body',   n: 1, x: 30, y: 66, name: 'Гладкий алюминиевый корпус РГН (наступательная)', desc: 'Сферический гладкий алюминиевый корпус: масса ~310 г, ориентировочный радиус убойного действия меньше дальности броска — применяется в наступлении с соблюдением мер безопасности.' },
+    { id: 'udz_cap',    n: 2, x: 31, y: 32, name: 'Ударно-дистанционный запал УДЗ (полимерный колпак)', desc: 'Сочетает ударное срабатывание (дальнее взведение 1,0–1,8 с) и дистанционное устройство (3,2–4,2 с по НСД 1987 г. на случай несрабатывания ударного механизма).' },
+    { id: 'udz_lever',  n: 3, x: 18, y: 53, name: 'Предохранительный рычаг и чека УДЗ', desc: 'Удерживает механизм до момента броска; после броска запускается таймер дальнего взведения 1,0–1,8 с, снижающий риск подрыва при случайном ударе о ветку или бруствер.' },
+    { id: 'rgo_grid',   n: 4, x: 71, y: 74, name: 'Клетчатая нижняя полусфера РГО (оборонительная)', desc: 'Стальной корпус с гладким верхом и клетчатой насечкой внизу (отличается от РГН даже на ощупь в темноте): масса ~530 г, большой радиус разлёта осколков — метать строго из укрытия!' }
+  ];
+
+  // Card 3: 4 signs of IEDs / booby traps (gis_05_ied_signs.jpg — strict 2x2)
+  const IED_PINS = [
+    { id: 'unattended', n: 1, x: 25, y: 25, name: 'Бесхозный предмет с проводами и батарейкой', desc: 'Оставленная в необычном месте сумка/коробка (подъезд, у двери, под машиной, в классе) с проводами, изолентой, антенной, батарейкой, посторонними звуками или резким химическим запахом.' },
+    { id: 'decoy',      n: 2, x: 75, y: 25, name: 'Мина-ловушка (маскировка под бытовой предмет)', desc: 'Опасное устройство, рассчитанное на срабатывание при действиях человека; один из частых вариантов — маскировка под привлекательный бытовой предмет (фонарик, коробку, телефон).' },
+    { id: 'tripwire',   n: 3, x: 25, y: 75, name: 'Растяжка (натянутая проволока / леска)', desc: 'Тонкая натянутая проволока, леска или шпагат на пути движения, задевание которой способно привести в действие взрывное устройство.' },
+    { id: 'uxo',        n: 4, x: 75, y: 75, name: 'Взрывоопасный предмет (ВОП)', desc: 'Старые снаряды, мины, неразорвавшиеся гранаты и другие ВОП способны сохранять взрывоопасность десятилетиями: коррозия и изменение ВВ делают их поведение непредсказуемым.' }
+  ];
+
+  // Card 4: 4-panel Stop-Threat algorithm (gis_06_stop_threat.jpg — strict 2x2)
+  const STOP_PINS = [
+    { id: 'step_stop',    n: 1, x: 25, y: 25, name: 'Шаг 1 · СТОП и ничего не трогать', desc: 'Немедленно остановиться, не приближаться, не сдвигать, не пинать, не открывать, не засыпать песком, не накрывать коробкой и не пускать других.' },
+    { id: 'step_nophone', n: 2, x: 75, y: 25, name: 'Шаг 2 · Запрет радиосвязи в непосредственной близости', desc: 'Не звонить и не снимать вблизи находки: многие СВУ могут оснащаться радиовзрывателями, реагирующими на электромагнитный сигнал.' },
+    { id: 'step_retreat', n: 3, x: 25, y: 75, name: 'Шаг 3 · Уйти по своим следам в безопасное место', desc: 'Возвращаться строго по своим следам (риск скрытых растяжек), на открытой местности ориентироваться на удаление не менее 100 м, в застройке — покинуть здание и уводить людей.' },
+    { id: 'step_112',     n: 4, x: 75, y: 75, name: 'Шаг 4–5 · Сообщить взрослым и в 112, ждать службы', desc: 'С безопасного расстояния передать в 112 адрес, ориентиры, приметы и время, не вешать трубку первым и выполнять указания прибывших спецслужб.' }
+  ];
+
+  // Extra card: Radii comparison (gis_04_radii_safety.jpg)
+  const RADII_PINS = [
+    { id: 'off_zone', n: 1, x: 35, y: 45, name: 'Наступательная граната (РГД-5 / РГН)', desc: 'Ориентировочный радиус разлёта убойных осколков меньше средней дальности броска, но табличные величины приблизительны — всегда соблюдают меры безопасности.' },
+    { id: 'def_zone', n: 2, x: 75, y: 40, name: 'Оборонительная граната (Ф-1 / РГО)', desc: 'Ориентировочный радиус разлёта убойных осколков (у Ф-1 около 200 м) намного превышает дальность броска — метают исключительно из прочного укрытия!' }
+  ];
+
+  const Q_REF_PINS = {
+    q1: DIST_PINS,
+    q3: DIST_PINS,
+    q4: UDZ_PINS,
+    q6: RADII_PINS,
+    q7: IED_PINS,
+    q9: IED_PINS,
+    q12: STOP_PINS
+  };
+
+  const BLOCKS = [
+    {
+      id: 1,
+      title: 'Блок 1 · Дистанционные гранаты РГД-5 и Ф-1 и запал УЗРГМ-2',
+      est: '5–6 мин',
+      img: 'img/gis_02_rgd5_f1.jpg',
+      mode: 'explore_dist',
+      captionLeft: 'Слева — РГД-5, справа — Ф-1 (кликайте по точкам 1–5)',
+      captionRight: 'УЗРГМ-2: замедление 3,2–4,2 секунды (НСД)',
+      terms: [
+        ['Классификация ручных осколочных гранат ВС РФ', 'по назначению делятся на наступательные (РГД-5, РГН — меньший радиус поражения, применяются в наступлении) и оборонительные (Ф-1, РГО — большой радиус разлёта осколков, метают строго из укрытия); по принципу действия — на дистанционные (РГД-5, Ф-1) и ударно-дистанционные (РГН, РГО).'],
+        ['РГД-5 (наступательная дистанционная граната)', 'гладкий овальный тонкостенный стальной корпус с пояском посередине; масса с запалом ~310 г (заряд ВВ 110 г тротила), средняя дальность броска 40–50 м, ориентировочный радиус разлёта убойных осколков около 25 м (меньше дальности броска).'],
+        ['Ф-1 (оборонительная дистанционная граната, «лимонка»)', 'массивный ребристый чугунный корпус; масса с запалом ~600 г (заряд ВВ 60 г тротила), средняя дальность броска 35–45 м, ориентировочный радиус разлёта убойных осколков около 200 м (НСД, ст. 33) — поэтому Ф-1 метают исключительно из прочного укрытия (окопа, БТР, за капитальной стеной).'],
+        ['Почему у Ф-1 ребристый чугунный корпус, а у РГД-5 — гладкий тонкостенный', 'толстый чугун Ф-1 дробится на массивные тяжёлые осколки, долго сохраняющие убойную энергию (около 200 м), а тонкий стальной корпус РГД-5 даёт мелкие лёгкие осколки, быстро теряющие энергию (около 25 м).'],
+        ['Запал УЗРГМ / УЗРГМ-2 (унифицированный запал ручной гранаты модернизированный)', 'общий дистанционный запал для РГД-5 и Ф-1; время горения замедлителя после отпускания спускового рычага — 3,2–4,2 секунды.'],
+        ['Когда начинается отсчёт 3,2–4,2 с и почему чеку нельзя срывать заранее', 'пока спусковой рычаг (скоба) плотно прижат к корпусу, ударник удерживается; отсчёт 3,2–4,2 с запускается не при выдёргивании чеки, а в момент отпускания рычага при броске (запрещено срывать чеку заранее и выпускать рычаг в руке).']
+      ]
+    },
+    {
+      id: 2,
+      title: 'Блок 2 · Гранаты РГН и РГО и ударно-дистанционный запал УДЗ',
+      est: '5–6 мин',
+      img: 'img/gis_03_rgn_rgo.jpg',
+      mode: 'explore_udz',
+      captionLeft: 'Слева — РГН, справа — РГО с клетчатым низом (точки 1–4)',
+      captionRight: 'УДЗ (НСД 1987): взведение 1,0–1,8 с + дистанц. устройство 3,2–4,2 с',
+      terms: [
+        ['РГН (ручная граната наступательная, ударно-дистанционная)', 'гладкий сферический алюминиевый корпус; масса с запалом ~310 г, ориентировочный радиус убойного действия меньше дальности броска — предназначена для применения в наступлении с соблюдением мер безопасности.'],
+        ['РГО (ручная граната оборонительная, ударно-дистанционная)', 'сферический стальной корпус с гладкой верхней полусферой и клетчатой насечкой на нижней полусфере (отличается от РГН даже на ощупь в темноте); масса с запалом ~530 г, радиус разлёта осколков значительно превышает дальность броска — метают строго из укрытия.'],
+        ['Запал УДЗ (ударно-дистанционный запал) в РГН и РГО', 'легко узнаётся по крупному светлому полимерному колпаку сверху и сочетает два механизма: ударное срабатывание при встрече с преградой и дистанционное устройство (самоликвидатор) на 3,2–4,2 секунды (по НСД 1987 г., ст. 25, 27, 32).'],
+        ['Зачем в запале УДЗ нужно дальнее взведение (1,0–1,8 секунды)', 'ударный механизм переходит в боевое положение только через 1,0–1,8 с после броска — это снижает риск мгновенного подрыва рядом с бойцом при случайном ударе о ветку, бруствер окопа или раму окна в первую секунду полёта.'],
+        ['Зачем нужно дистанционное устройство УДЗ (3,2–4,2 с) и почему табличные радиусы — не гарантия', 'дистанционное устройство предусмотрено на случай несрабатывания ударного механизма (рыхлый снег, грязь, вода), однако отказ любого боеприпаса возможен — неразорвавшуюся гранату всегда считают взрывоопасной; табличные радиусы поражения являются приблизительными (отдельные осколки могут лететь дальше), поэтому за их пределами нельзя считать обстановку гарантированно безопасной.']
+      ]
+    },
+    {
+      id: 3,
+      title: 'Блок 3 · Правила с боеприпасами, признаки СВУ, мин-ловушек и ВОП',
+      est: '5–6 мин',
+      img: 'img/gis_05_ied_signs.jpg',
+      mode: 'explore_ied',
+      captionLeft: '4 опасности: бесхозная коробка, мина-ловушка, растяжка, ВОП (точки 1–4)',
+      captionRight: 'Не трогать даже «просто посмотреть»',
+      terms: [
+        ['Правила безопасности при обращении с гранатами', 'боевые гранаты и запалы хранятся и переносятся раздельно (запал вкручивается только непосредственно перед применением); категорически запрещено разбирать гранаты и запалы, стучать ими, ронять с выдернутой чекой и подходить к неразорвавшейся гранате независимо от прошедшего времени (уничтожают только сапёры).'],
+        ['СВУ (самодельное взрывное устройство) и мина-ловушка', 'СВУ — нестандартное взрывное устройство, собранное кустарно из подручных материалов; мина-ловушка — опасное устройство, рассчитанное на срабатывание при действиях человека (маскировка под привлекательный бытовой предмет — фонарик, игрушку, телефон, коробку — один из частых вариантов).'],
+        ['Пять главных внешних признаков СВУ и мин-ловушек', '1) бесхозный предмет в необычном месте (подъезд, у двери, под машиной, в классе, на обочине); 2) торчащие провода, антенны, изолента, скотч; 3) прикреплённые батарейки или аккумуляторы; 4) посторонние звуки (тиканье, щелчки, жужжание) или резкий химический запах (миндаля, проводки); 5) растяжка — тонкая натянутая проволока, леска или шпагат на пути движения (её задевание способно привести устройство в действие).'],
+        ['ВОП (взрывоопасные предметы)', 'включают неразорвавшиеся боеприпасы (старые снаряды, мины, гранаты) и другие предметы, представляющие опасность взрыва; старые боеприпасы могут сохранять взрывоопасность десятилетиями, а коррозия и изменение состояния компонентов способны сделать их поведение непредсказуемым — прикасаться к ним категорически нельзя.'],
+        ['Почему к подозрительным предметам нельзя приближаться даже «просто посмотреть»', 'они могут иметь датчики движения или наклона, скрытые растяжки вокруг подхода и значительный радиус поражения осколками; обезвреживать их имеют право только сапёры.']
+      ]
+    },
+    {
+      id: 4,
+      title: 'Блок 4 · Алгоритм «Стоп-Угроза» (МЧС России) и строгие запреты',
+      est: '5–6 мин',
+      img: 'img/gis_06_stop_threat.jpg',
+      mode: 'explore_stop',
+      captionLeft: '4 шага: Стоп → Без радиосвязи → Уход по следам → 112 (точки 1–4)',
+      captionRight: 'Ориентир МЧС на открытой местности: ≥100 м',
+      terms: [
+        ['Безопасное удаление по рекомендациям МЧС России', 'при обнаружении подозрительного предмета, СВУ, мины-ловушки или ВОП необходимо удалиться в безопасное место, учитывая конкретную угрозу: на открытой местности ориентир МЧС — не менее 100 метров (или за капитальное железобетонное укрытие), в городской застройке — немедленно покинуть здание и выполнять указания экстренных служб.'],
+        ['Почему в непосредственной близости нельзя пользоваться телефоном и рацией', 'многие СВУ могут оснащаться радиовзрывателями, способными сработать от электромагнитного сигнала мобильного телефона, рации или брелока (снимать вплотную на смартфон также смертельно опасно; звонить разрешается только с безопасного расстояния).'],
+        ['Точный 5-шаговый алгоритм действий «Стоп-Угроза» (1 → 5)', '1) Немедленно остановиться и ничего не трогать (не сдвигать, не пинать, не открывать); 2) Не включать и не использовать телефон/рацию в непосредственной близости; 3) Спокойно отойти по своим следам в безопасное место (ориентир на открытой местности ≥100 м / выйти из здания), уводя людей; 4) Запомнить время и приметы и с безопасного расстояния сообщить взрослым (учителю/администрации/охране) и в 112 (или 102); 5) Дождаться спецслужб на безопасном рубеже и указать им точное место.'],
+        ['Почему при отходе нужно возвращаться именно по своим следам', 'вокруг находки (особенно на природе или обочине) могут быть установлены дополнительные растяжки или скрытые мины-ловушки; путь, по которому вы уже пришли, проверен вашими шагами.'],
+        ['Четыре категорических запрета при обнаружении СВУ / ВОП', 'запрещено: 1) трогать, сдвигать, вскрывать или пинать предмет; 2) засыпать землёй/песком или накрывать коробкой/тканью (это создаёт давление на датчик, не защищает от взрыва и лишь маскирует угрозу для сапёров); 3) заливать водой или пытаться обезвредить самому (риск срабатывания от толчка, давления или замыкания); 4) звонить по телефону или снимать вплотную.'],
+        ['Что сообщить диспетчеру 112 с безопасного расстояния', 'точный адрес и ориентиры, внешний вид и признаки находки, точное время обнаружения, есть ли рядом люди, свою фамилию и номер телефона; нельзя вешать трубку первым (разговор завершает диспетчер) — оставаться на безопасном рубеже, чтобы встретить полицию/МЧС/Росгвардию и точно указать место.']
+      ]
+    }
+  ];
+
+  const QUESTIONS = [
+    // Block 1 (q1..q3)
+    {
+      id: 'q1', num: 1, block: 1, kind: 'choice',
+      img: 'img/gis_02_rgd5_f1.jpg',
+      title: 'Задание 1 · Классификация и конструкция РГД-5 и Ф-1',
+      v: [
+        {
+          caseText: 'По какому соотношению характеристик конспект относит РГД-5 к наступательным, а Ф-1 — к оборонительным гранатам, которые метают строго из укрытия?',
+          opts: [
+            { id: 'ok', text: 'У РГД-5 ориентировочный радиус разлёта (~25 м) меньше броска (40–50 м), а у Ф-1 (~200 м) намного больше броска (35–45 м).' },
+            { id: 'b', text: 'У РГД-5 заряд тротила почти вдвое меньше (60 г против 110 г у Ф-1), из-за чего её осколки не способны пролететь дальше дальности броска.' },
+            { id: 'c', text: 'РГД-5 оснащена укороченным замедлителем 1,0–1,8 с для наступления, а Ф-1 — стандартным запалом УЗРГМ-2 на 3,2–4,2 с для стрельбы из окопа.' },
+            { id: 'd', text: 'Ф-1 метают только из укрытия из-за её массы ~600 г, не позволяющей бросить гранату дальше 15–20 м, тогда как радиус осколков у обеих моделей одинаков.' }
+          ],
+          explain: 'У РГД-5 ориентировочный радиус разлёта убойных осколков около 25 м при дальности броска 40–50 м; у Ф-1 — около 200 м при броске 35–45 м, поэтому Ф-1 метают строго из прочного укрытия.'
+        },
+        {
+          caseText: 'Заряд тротила у Ф-1 почти вдвое меньше, чем у РГД-5 (60 г против 110 г), но ориентировочный радиус разлёта осколков Ф-1 около 200 м против ~25 м у РГД-5. Чем это обусловлено?',
+          opts: [
+            { id: 'ok', text: 'Толстый чугунный корпус Ф-1 даёт массивные тяжёлые осколки, а тонкая сталь РГД-5 — мелкие лёгкие.' },
+            { id: 'b', text: 'В Ф-1 применяется усиленный капсюль-детонатор УЗРГМ-2 с увеличенной задержкой, повышающей давление газов внутри корпуса.' },
+            { id: 'c', text: 'В корпусе Ф-1 вместо тротила заложен более бризантный заряд, разгоняющий равные по массе стальные осколки до большей скорости.' },
+            { id: 'd', text: 'Ребристый чугунный корпус Ф-1 содержит втрое больше мелких осколков, которые при меньшей массе дольше сохраняют убойную энергию.' }
+          ],
+          explain: 'Решающую роль играет материал и толщина оболочки: толстый чугун Ф-1 дробится на тяжёлые осколки, долго сохраняющие энергию (около 200 м), а тонкая сталь РГД-5 — на мелкие лёгкие (~25 м).'
+        }
+      ]
+    },
+    {
+      id: 'q2', num: 2, block: 1, kind: 'hotspot',
+      img: 'img/gis_02_rgd5_f1.jpg',
+      pinsKey: 'dist',
+      title: 'Задание 2 · Определите элемент по его назначению и ТТХ',
+      v: [
+        {
+          caseText: 'Укажите на схеме корпус модели, которая при массе ~600 г и заряде всего 60 г тротила даёт ориентировочный радиус разлёта убойных осколков около 200 м и метается строго из укрытия.',
+          correctPin: 'f1_body',
+          explain: 'Это точка №5 — оборонительная граната Ф-1 (~600 г, 60 г тротила, бросок 35–45 м, разлёт осколков около 200 м).'
+        },
+        {
+          caseText: 'Укажите на схеме узел, который удерживает ударник даже после снятия предохранительной чеки — именно его отделение при броске запускает отсчёт 3,2–4,2 секунды.',
+          correctPin: 'lever',
+          explain: 'Это точка №4 — спусковой рычаг (скоба): пока он прижат к корпусу, ударник удерживается; отсчёт 3,2–4,2 с начинается при его отпускании.'
+        }
+      ]
+    },
+    {
+      id: 'q3', num: 3, block: 1, kind: 'choice',
+      img: 'img/gis_02_rgd5_f1.jpg',
+      title: 'Задание 3 · Механизм запала УЗРГМ-2 и сверка ТТХ РГД-5 / Ф-1',
+      v: [
+        {
+          caseText: 'Перед броском РГД-5 боец выдернул предохранительную чеку, но ещё 3 секунды плотно прижимает спусковой рычаг к корпусу. Запустился ли замедлитель УЗРГМ-2?',
+          opts: [
+            { id: 'ok', text: 'Отсчёт 3,2–4,2 с не начался — он стартует при отпускании рычага; срывать чеку заранее запрещено.' },
+            { id: 'b', text: 'Отсчёт 3,2–4,2 с запустился ровно в момент выдёргивания кольца чеки, поэтому задержка в руке уже почти истекла.' },
+            { id: 'c', text: 'Замедлитель УЗРГМ-2 включается только после удара корпуса гранаты о твёрдую землю на дистанции броска.' },
+            { id: 'd', text: 'Ударник уже освободился при снятии чеки, но горение замедлителя временно приостановлено до полного разжатия кисти.' }
+          ],
+          explain: 'Пока спусковой рычаг (скоба) плотно прижат к корпусу, ударник удерживается; отсчёт 3,2–4,2 с запускается в момент отпускания рычага при броске, но срывать чеку заранее категорически запрещено.'
+        },
+        {
+          caseText: 'Выберите строку, в которой ВСЕ четыре характеристики (масса с запалом / заряд тротила / бросок / радиус осколков) верно относятся к указанной модели:',
+          opts: [
+            { id: 'ok', text: 'РГД-5: ~310 г / 110 г тротила / 40–50 м / около 25 м.' },
+            { id: 'b', text: 'Ф-1: ~600 г / 110 г тротила / 40–50 м / около 200 м.' },
+            { id: 'c', text: 'РГД-5: ~310 г / 60 г тротила / 35–45 м / около 25 м.' },
+            { id: 'd', text: 'Ф-1: ~310 г / 60 г тротила / 35–45 м / около 200 м.' }
+          ],
+          explain: 'Точные ТТХ РГД-5: ~310 г / 110 г тротила / 40–50 м / около 25 м. У Ф-1: ~600 г / 60 г тротила / 35–45 м / около 200 м (НСД, ст. 33).'
+        }
+      ]
+    },
+    // Block 2 (q4..q6)
+    {
+      id: 'q4', num: 4, block: 2, kind: 'choice',
+      img: 'img/gis_03_rgn_rgo.jpg',
+      title: 'Задание 4 · Принцип работы ударно-дистанционного запала УДЗ',
+      v: [
+        {
+          caseText: 'При броске РГО граната на 0,8-й секунде полёта задела ветку рядом с укрытием, а на 2,2-й секунде ударилась о твёрдый бетон. В каком состоянии находится ударный механизм УДЗ в эти два момента?',
+          opts: [
+            { id: 'ok', text: 'На 0,8-й с ударный механизм ещё не переведён в боевое положение (дальнее взведение 1,0–1,8 с), а к 2,2-й с уже включён.' },
+            { id: 'b', text: 'Ударный механизм УДЗ включается мгновенно при отпускании рычага, поэтому граната рассчитана на срабатывание уже на 0,8-й с.' },
+            { id: 'c', text: 'После касания ветки на 0,8-й с ударный механизм УДЗ блокируется и срабатывание возможно лишь через дистанционное устройство на 3,2–4,2 с.' },
+            { id: 'd', text: 'Дальнее взведение УДЗ длится 3,2–4,2 с, поэтому ни на 0,8-й с, ни на 2,2-й с ударный механизм ещё не переведён в боевое положение.' }
+          ],
+          explain: 'По НСД время дальнего взведения УДЗ — 1,0–1,8 с (снижает риск подрыва при случайном ударе о ветку или бруствер сразу после броска). К 2,2-й с ударный механизм уже в боевом положении.'
+        },
+        {
+          caseText: 'Для чего в запале УДЗ, помимо ударного механизма, предусмотрено дистанционное устройство на 3,2–4,2 секунды, и исключает ли оно возможность отказа боеприпаса?',
+          opts: [
+            { id: 'ok', text: 'На случай несрабатывания ударного механизма (снег, грязь, вода); отказ всё равно возможен, неразорвавшаяся граната остаётся опасной.' },
+            { id: 'b', text: 'Оно гарантированно подрывает гранату на 3,2–4,2-й с в любых условиях, полностью исключая появление неразорвавшихся боеприпасов.' },
+            { id: 'c', text: 'Оно автоматически отключает детонатор через 3,2–4,2 с при падении в мягкий грунт, переводя гранату в безопасное состояние.' },
+            { id: 'd', text: 'Оно заменяет дальнее взведение на 1,0–1,8 с при броске по мягким целям, увеличивая время полёта гранаты перед включением ударника.' }
+          ],
+          explain: 'Дистанционное устройство УДЗ (3,2–4,2 с по НСД 1987 г.) предусмотрено на случай несрабатывания ударного механизма. Однако отказ возможен всегда — любую неразорвавшуюся гранату считают взрывоопасной.'
+        }
+      ]
+    },
+    {
+      id: 'q5', num: 5, block: 2, kind: 'hotspot',
+      img: 'img/gis_03_rgn_rgo.jpg',
+      pinsKey: 'udz',
+      title: 'Задание 5 · Определите элемент схемы РГН и РГО по характеристике',
+      v: [
+        {
+          caseText: 'Укажите на схеме участок корпуса, по которому боец даже на ощупь в полной темноте отличает более тяжёлую оборонительную модель (~530 г), требующую броска строго из укрытия.',
+          correctPin: 'rgo_grid',
+          explain: 'Это точка №4 — нижняя полусфера стального корпуса оборонительной РГО с клетчатой насечкой (у наступательной РГН алюминиевый корпус полностью гладкий).'
+        },
+        {
+          caseText: 'Укажите на схеме узел, объединяющий ударное срабатывание (после дальнего взведения 1,0–1,8 с) и дистанционное устройство (3,2–4,2 с).',
+          correctPin: 'udz_cap',
+          explain: 'Это точка №2 — ударно-дистанционный запал УДЗ (крупный светлый полимерный колпак), которым комплектуются РГН и РГО.'
+        }
+      ]
+    },
+    {
+      id: 'q6', num: 6, block: 2, kind: 'choice',
+      img: 'img/gis_04_radii_safety.jpg',
+      title: 'Задание 6 · Ограничения табличных радиусов и сравнение РГН / РГО',
+      v: [
+        {
+          caseText: 'Ученик утверждает, что за пределами указанного в таблице радиуса разлёта осколков (~25 м для РГД-5) опасность полностью отсутствует и меры безопасности можно не соблюдать. Почему такой вывод ошибочен?',
+          opts: [
+            { id: 'ok', text: 'Табличные радиусы приблизительны — отдельные осколки могут лететь дальше, поэтому меры безопасности обязательны всегда.' },
+            { id: 'b', text: 'Табличный радиус 25 м относится только к взрывной волне, а металлические осколки у РГД-5 всегда разлетаются ровно на 200 м.' },
+            { id: 'c', text: 'Указанная дистанция 25 м действует только для гранаты с запалом УДЗ, а с запалом УЗРГМ-2 радиус разлёта увеличивается вдвое.' },
+            { id: 'd', text: 'За пределами 25 м опасность сохраняется лишь из-за токсичности продуктов взрыва, тогда как осколки туда физически не долетают.' }
+          ],
+          explain: 'Справочные радиусы поражения — приблизительные величины: отдельные осколки способны сохранять опасность дальше табличного значения, поэтому установленные меры безопасности соблюдают всегда, а Ф-1 и РГО метают строго из укрытия.'
+        },
+        {
+          caseText: 'Выберите утверждение, в котором верно сопоставлены материал корпуса, масса с запалом и назначение двух гранат с запалом УДЗ:',
+          opts: [
+            { id: 'ok', text: 'РГН — гладкий алюминий (~310 г, наступательная); РГО — сталь с клетчатым низом (~530 г, оборонительная).' },
+            { id: 'b', text: 'РГН — сталь с клетчатым низом (~310 г, наступательная); РГО — гладкий алюминий (~530 г, оборонительная).' },
+            { id: 'c', text: 'РГН — гладкий алюминий (~530 г, оборонительная); РГО — сталь с клетчатым низом (~310 г, наступательная).' },
+            { id: 'd', text: 'Обе гранаты имеют чугунный корпус, но РГН весит ~310 г (наступательная), а РГО весит ~600 г (оборонительная).' }
+          ],
+          explain: 'РГН — наступательная с гладким алюминиевым корпусом (~310 г); РГО — оборонительная со стальным корпусом и клетчатой нижней полусферой (~530 г, метается строго из укрытия).'
+        }
+      ]
+    },
+    // Block 3 (q7..q9)
+    {
+      id: 'q7', num: 7, block: 3, kind: 'choice',
+      img: 'img/gis_05_ied_signs.jpg',
+      title: 'Задание 7 · Правила с неразорвавшимися боеприпасами и старыми ВОП',
+      v: [
+        {
+          caseText: 'После учебного броска боевая граната не взорвалась, и прошло уже 10 минут. Курсант считает, что раз время замедлителя давно истекло, боеприпас потерял способность к подрыву. Как это оценивает конспект?',
+          opts: [
+            { id: 'ok', text: 'Любую неразорвавшуюся гранату считают взрывоопасной независимо от времени — подходить запрещено, уничтожают только сапёры.' },
+            { id: 'b', text: 'Через 10 минут замедлитель УЗРГМ-2 полностью прогорел, поэтому дистанционную гранату допустимо перенести в ров без разборки.' },
+            { id: 'c', text: 'Подходить запрещено только к гранатам с ударным запалом УДЗ, а неразорвавшиеся РГД-5 и Ф-1 через 10 минут безопасны.' },
+            { id: 'd', text: 'Если граната с дистанционным устройством УДЗ не сработала через 4,2 с, её можно аккуратно оградить вплотную и осмотреть запал.' }
+          ],
+          explain: 'Отказ возможен у любого боеприпаса. Независимо от прошедшего времени к неразорвавшейся гранате категорически запрещено подходить и прикасаться — её уничтожают только сапёры.'
+        },
+        {
+          caseText: 'В лесной канаве обнаружен сильно проржавевший снаряд прошлых лет (ВОП). Один из очевидцев считает, что за десятилетия в сырой земле взрыватель и ВВ полностью утратили опасность. Какова реальная оценка?',
+          opts: [
+            { id: 'ok', text: 'Старые ВОП могут сохранять взрывоопасность десятилетиями: коррозия и изменение ВВ делают их поведение непредсказуемым.' },
+            { id: 'b', text: 'Сквозная коррозия выводит механизм взрывателя из строя, поэтому ржавый снаряд способен сработать лишь при нагреве в открытом огне.' },
+            { id: 'c', text: 'Длительное нахождение в сырой земле снижает чувствительность заряда, оставляя единственной угрозой токсичность продуктов распада ВВ.' },
+            { id: 'd', text: 'Старые боеприпасы сохраняют способность к подрыву только при отсутствии внешних трещин корпуса и видимой коррозии головной части.' }
+          ],
+          explain: 'Старые ВОП могут оставаться взрывоопасными десятилетиями: коррозия и изменение состояния компонентов делают их поведение непредсказуемым — прикасаться к ним категорически нельзя.'
+        }
+      ]
+    },
+    {
+      id: 'q8', num: 8, block: 3, kind: 'hotspot',
+      img: 'img/gis_05_ied_signs.jpg',
+      pinsKey: 'ied',
+      title: 'Задание 8 · Соотнесите описание угрозы из конспекта со схемой',
+      v: [
+        {
+          caseText: 'На какой схеме показана категория угроз, способная сохранять взрывоопасность десятилетиями, при которой коррозия и изменение состояния ВВ делают поведение объекта непредсказуемым?',
+          correctPin: 'uxo',
+          explain: 'Это точка №4 (низ-право) — взрывоопасный предмет (ВОП, старый неразорвавшийся боеприпас).'
+        },
+        {
+          caseText: 'На какой схеме показан один из частых вариантов мины-ловушки — устройство, рассчитанное на срабатывание при попытке поднять или сдвинуть привлекательную находку?',
+          correctPin: 'decoy',
+          explain: 'Это точка №2 (верх-право) — мина-ловушка, замаскированная под привлекательный бытовой предмет.'
+        }
+      ]
+    },
+    {
+      id: 'q9', num: 9, block: 3, kind: 'choice',
+      img: 'img/gis_05_ied_signs.jpg',
+      title: 'Задание 9 · Оценка рисков приближения и безопасный доклад о признаках',
+      v: [
+        {
+          caseText: 'Очевидец заметил на обочине подозрительную бесхозную сумку, решил не трогать её руками, но подошёл на 2 метра, чтобы рассмотреть, есть ли внутри провода. Почему его расчёт ошибочен?',
+          opts: [
+            { id: 'ok', text: 'Даже без контакта опасны датчики движения/наклона, скрытые растяжки вокруг подхода и значительный радиус осколков.' },
+            { id: 'b', text: 'Приближение на 2 метра не способно вызвать срабатывание без прикосновения, но мешает специалистам зафиксировать следы на грунте.' },
+            { id: 'c', text: 'Угроза на расстоянии 2 метров возникает только при слышимом тиканье; бесшумный предмет безопасно осмотреть визуально.' },
+            { id: 'd', text: 'Приближаться запрещено только к металлическим боеприпасам (ВОП), тогда как бесхозная сумка опасна лишь при открытии замка.' }
+          ],
+          explain: 'Приближаться даже «просто посмотреть» нельзя: вокруг подхода могут быть скрытые растяжки, внутри — датчики движения или наклона, а зона поражения осколками значительна.'
+        },
+        {
+          caseText: 'Сравните четыре сообщения очевидцев о подозрительной находке. Какое из них получено безопасно (без приближения и контакта) и содержит наиболее информативные внешние признаки возможного СВУ?',
+          opts: [
+            { id: 'ok', text: '«В подъезде у двери бесхозная коробка с изолентой и батарейкой, слышно тиканье; не подходил, отошёл из здания».' },
+            { id: 'b', text: '«Во дворе под машиной пакет с проводами; я подошёл на шаг, приподнял край палкой, чтобы увидеть маркировку, и отошёл».' },
+            { id: 'c', text: '«На школьной парте лежит обычный закрытый рюкзак без проводов, запаха и звуков; рядом подписанный учебник владельца».' },
+            { id: 'd', text: '«У входа в магазин стоит чужая сумка с резким химическим запахом; я снял её вплотную на телефон для диспетчера и жду рядом».' }
+          ],
+          explain: 'В первом сообщении названы реальные признаки СВУ (необычное место, изолента, батарейка, тиканье) при полном соблюдении безопасности (без приближения, касания и съёмки вплотную).'
+        }
+      ]
+    },
+    // Block 4 (q10..q12)
+    {
+      id: 'q10', num: 10, block: 4, kind: 'hotspot',
+      img: 'img/gis_06_stop_threat.jpg',
+      pinsKey: 'stop',
+      title: 'Задание 10 · Определите этап алгоритма «Стоп-Угроза» по риску',
+      v: [
+        {
+          caseText: 'Укажите этап алгоритма МЧС, нарушение которого в непосредственной близости способно вызвать срабатывание устройства с радиовзрывателем — даже без физического контакта с находкой.',
+          correctPin: 'step_nophone',
+          explain: 'Это точка №2 (верх-право) — запрет пользоваться мобильным телефоном, смартфоном и рацией в непосредственной близости от находки.'
+        },
+        {
+          caseText: 'Укажите этап, на котором принципиально важно двигаться строго по уже проверенной собственными шагами траектории, чтобы избежать скрытых вторичных ловушек и выйти в безопасную зону.',
+          correctPin: 'step_retreat',
+          explain: 'Это точка №3 (низ-лево) — спокойный отход строго по своим следам в безопасное место (ориентир на открытой местности ≥100 м, в застройке — выход из здания).'
+        }
+      ]
+    },
+    {
+      id: 'q11', num: 11, block: 4, kind: 'order',
+      img: 'img/gis_06_stop_threat.jpg',
+      title: 'Задание 11 · Соберите алгоритм «Стоп-Угроза» в точном порядке (1 → 5)',
+      v: [
+        {
+          caseText: 'На лесной обочине обнаружена подозрительная коробка с торчащими проводами. Расставьте 5 этапов алгоритма МЧС в строго правильной последовательности (1 → 5):',
+          steps: [
+            { id: 'a1', text: 'Немедленно остановиться и ничего не трогать (не сдвигать, не пинать, не открывать).' },
+            { id: 'a2', text: 'Не включать и не использовать мобильный телефон или рацию в непосредственной близости.' },
+            { id: 'a3', text: 'Спокойно отойти по своим следам на открытой местности не менее чем на 100 м, уводя людей.' },
+            { id: 'a4', text: 'Запомнить время и приметы и с безопасного расстояния сообщить взрослым и позвонить 112.' },
+            { id: 'a5', text: 'Дождаться прибытия спецслужб на безопасном рубеже и указать им точное место находки.' }
+          ],
+          shuffledIdx: [3, 0, 4, 1, 2],
+          explain: 'Порядок действий на открытой местности: 1) Стоп, не трогать → 2) Без радиосвязи вблизи → 3) Уход по своим следам ≥100 м → 4) Доклад взрослым и в 112 с безопасного расстояния → 5) Ожидание спецслужб на безопасном рубеже.'
+        },
+        {
+          caseText: 'В школьном коридоре у запасного выхода обнаружен бесхозный пакет с изолентой и батарейкой. Расставьте верные действия в городской застройке от первого к последнему (1 → 5):',
+          steps: [
+            { id: 'b1', text: 'Остановиться на расстоянии, не трогать пакет и не пускать к нему окружающих.' },
+            { id: 'b2', text: 'Не звонить по смартфону и не снимать пакет вплотную (риск радиовзрывателя).' },
+            { id: 'b3', text: 'Спокойно покинуть здание вместе с людьми и отойти в безопасную зону.' },
+            { id: 'b4', text: 'Сообщить учителю/администрации/охране и в 112: адрес, приметы предмета и время обнаружения.' },
+            { id: 'b5', text: 'Не вешать трубку первым и выполнять указания прибывших сотрудников полиции/МЧС/Росгвардии.' }
+          ],
+          shuffledIdx: [2, 4, 0, 3, 1],
+          explain: 'В здании: 1) Стоп, не трогать → 2) Запрет телефона/съёмки вблизи → 3) Немедленный выход из здания → 4) Сообщение взрослым/администрации и в 112 с безопасного расстояния → 5) Не вешать трубку первым и выполнять указания служб.'
+        }
+      ]
+    },
+    {
+      id: 'q12', num: 12, block: 4, kind: 'choice',
+      img: 'img/gis_06_stop_threat.jpg',
+      title: 'Задание 12 · Разбор опасных ошибок при обнаружении СВУ',
+      v: [
+        {
+          caseText: 'Очевидец предложил «накрыть подозрительную коробку плотным ящиком и засыпать песком, чтобы ослабить разлёт осколков до приезда сапёров». Почему конспект относит это к категорическим запретам?',
+          opts: [
+            { id: 'ok', text: 'Это создаёт давление на датчик, не защищает от взрыва и маскирует объект для сапёров.' },
+            { id: 'b', text: 'Слой песка действительно гасит взрывную волну, но запрещён из-за потери времени перед звонком в 112.' },
+            { id: 'c', text: 'Накрытие сухим ящиком допустимо при отсутствии видимых проводов, а запрещено только использование влажного песка.' },
+            { id: 'd', text: 'Ящик мешает работе радиовзрывателя, но при засыпании песком возникает риск электростатического разряда на корпус.' }
+          ],
+          explain: 'Засыпать землёй/песком или накрывать коробкой/тканью строго запрещено: давление способно сразу активировать датчик, от взрыва это не защищает, а сапёрам лишь скрывает угрозу.'
+        },
+        {
+          caseText: 'Школьник заметил на лесной тропе коробку с проводами, отошёл на 35 м напрямик через кусты, позвонил в 112, назвал место и сразу положил трубку, чтобы уйти домой. Какой разбор ошибок верен?',
+          opts: [
+            { id: 'ok', text: 'Ушёл ближе ориентира 100 м, свернул со следов (риск растяжек), бросил трубку раньше диспетчера и не встретил службы.' },
+            { id: 'b', text: 'Он нарушил только ожидание спецслужб: отход на 35 м через густые кусты считается достаточным укрытием от осколков и радиосвязи.' },
+            { id: 'c', text: 'Отход по кратчайшему пути через кусты и быстрое завершение звонка в 112 верны, но нужно было сначала зафиксировать приметы вплотную.' },
+            { id: 'd', text: 'На открытой местности безопасный отход начинается с 30 м, поэтому главной ошибкой стало отсутствие звонка в управляющую компанию.' }
+          ],
+          explain: 'На открытой местности ориентир МЧС — не менее 100 м, отходить нужно строго по своим следам (риск скрытых растяжек), разговор с 112 первым завершает диспетчер, а очевидец остаётся на безопасном рубеже до приезда служб.'
+        }
+      ]
+    }
+  ];
+
+  const SCREENS = [
+    { type: 'start' },
+    { type: 'note', blockIndex: 0 },
+    { type: 'question', qIndex: 0 },
+    { type: 'question', qIndex: 1 },
+    { type: 'question', qIndex: 2 },
+    { type: 'note', blockIndex: 1 },
+    { type: 'question', qIndex: 3 },
+    { type: 'question', qIndex: 4 },
+    { type: 'question', qIndex: 5 },
+    { type: 'note', blockIndex: 2 },
+    { type: 'question', qIndex: 6 },
+    { type: 'question', qIndex: 7 },
+    { type: 'question', qIndex: 8 },
+    { type: 'note', blockIndex: 3 },
+    { type: 'question', qIndex: 9 },
+    { type: 'question', qIndex: 10 },
+    { type: 'question', qIndex: 11 },
+    { type: 'summary' }
+  ];
+
+  const saved = loadSession();
+  const state = {
+    variant: saved ? saved.variant : initialVariant(),
+    screen: saved ? Math.min(saved.screen || 0, SCREENS.length - 1) : 0,
+    studentName: saved ? (saved.studentName || '') : '',
+    studentClass: saved ? (saved.studentClass || '8А') : '8А',
+    started: saved ? !!saved.started : false,
+    startedAt: saved ? saved.startedAt : null,
+    finishedAt: saved ? saved.finishedAt : null,
+    notesChecked: saved ? (saved.notesChecked || {}) : {},
+    answers: saved ? (saved.answers || {}) : {},
+    locked: saved ? (saved.locked || {}) : {},
+    optOrders: saved ? (saved.optOrders || {}) : {},
+    draft: {},
+    orderDraft: [],
+    exploreDistPin: 'rgd5_body',
+    exploreUdzPin: 'rgn_body',
+    exploreIedPin: 'unattended',
+    exploreStopPin: 'step_stop'
+  };
+
+  function getPinsByKey(key) {
+    if (key === 'dist') return DIST_PINS;
+    if (key === 'udz') return UDZ_PINS;
+    if (key === 'ied') return IED_PINS;
+    if (key === 'stop') return STOP_PINS;
+    return RADII_PINS;
+  }
+
+  function getOrderedOpts(q) {
+    const vIdx = state.variant === 1 ? 1 : 0;
+    const base = q.v[vIdx].opts;
+    const key = `${vIdx}_${q.id}`;
+    if (!state.optOrders[key] || state.optOrders[key].length !== base.length) {
+      const idxs = base.map((_, i) => i);
+      for (let i = idxs.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [idxs[i], idxs[j]] = [idxs[j], idxs[i]];
+      }
+      state.optOrders[key] = idxs;
+      if (state.started) saveSession();
+    }
+    return state.optOrders[key].map((i) => base[i]);
+  }
+
+  function isQCorrect(q) {
+    const vData = q.v[state.variant];
+    const ans = state.answers[q.id];
+    if (q.kind === 'choice') return ans === 'ok';
+    if (q.kind === 'hotspot') return ans === vData.correctPin;
+    if (q.kind === 'order') return Array.isArray(ans) && ans.join(',') === vData.steps.map((s) => s.id).join(',');
+    return false;
+  }
+
+  function computeScore() {
+    const list = QUESTIONS.map((q) => isQCorrect(q));
+    return { list, total: list.filter(Boolean).length };
+  }
+
+  function gradeMeta(score) {
+    if (score >= 11) return { label: '«5»', cls: 'grade-5' };
+    if (score >= 9) return { label: '«4»', cls: 'grade-4' };
+    if (score >= 7) return { label: '«3»', cls: 'grade-3' };
+    return { label: '«2»', cls: 'grade-2' };
+  }
+
+  function renderNavRow(showBack, nextLabel, nextAction, nextDisabled) {
+    return `<div class="nav-row">
+      ${showBack ? '<button type="button" class="btn" id="backBtn">← Назад</button>' : '<span></span>'}
+      <button type="button" class="btn primary" id="nextBtn" data-action="${nextAction}" ${nextDisabled ? 'disabled' : ''}>${nextLabel}</button>
+    </div>`;
+  }
+
+  let lastRenderedScreen = -1;
+
+  function render() {
+    const app = document.getElementById('app');
+    const screenChanged = state.screen !== lastRenderedScreen;
+    const savedY = screenChanged ? 0 : (window.scrollY || window.pageYOffset || 0);
+    const totalScreens = SCREENS.length;
+    const scr = SCREENS[state.screen];
+
+    document.getElementById('stepLabel').textContent = `Экран ${state.screen + 1} из ${totalScreens}`;
+    document.getElementById('progressFill').style.width = `${Math.round(((state.screen + 1) / totalScreens) * 100)}%`;
+
+    let html = '';
+
+    if (scr.type === 'start') {
+      const classes = ['8А','8Б','8В','8Г','8Д','9А','9Б','9В','9Г','10А','10Б','11А','11Б'];
+      const canStart = state.studentName.trim().length >= 2 && (state.variant === 0 || state.variant === 1);
+      html = `<section class="splash">
+        <div class="stage-card">
+          <div class="media-box"><img src="img/gis_01_cover.jpg" alt="Учебные макеты ручных гранат РГД-5, Ф-1, РГН, РГО и сапёр с миноискателем"></div>
+          <div class="stage-caption">
+            <span>Полный конспект в тетрадь (~2–2,5 стр., 4 блока) + 12 практических заданий</span>
+            <span>~40 мин (полный урок) · 1 вкладка · 0 ₽ · ФРП ОБЗР (НВП) и МЧС</span>
+          </div>
+        </div>
+        <div class="side-card">
+          <div class="kicker accent">ОБЗР · 8–10 классы · НВП (КТП №25, 27) и безопасность при СВУ</div>
+          <h1>Ручные гранаты ВС РФ (РГД-5, Ф-1, РГН, РГО) и защита от СВУ и мин-ловушек</h1>
+          <p><strong>Порядок работы на урок:</strong> изучите схемы четырёх гранат, признаки опасных находок и алгоритм «Стоп-Угроза» (кликайте по цифрам прямо на деталях), запишите в тетрадь все 4 блока конспекта (~2–2,5 стр.), выполните 12 заданий и покажите учителю итоговый цветной экран рядом с открытой тетрадью.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="studentNameInput">Фамилия и имя</label>
+              <input id="studentNameInput" class="input" type="text" maxlength="40" placeholder="Например: Соколов Артём" value="${escHtml(state.studentName)}" ${state.started ? 'disabled' : ''}>
+            </div>
+            <div class="field">
+              <label for="studentClassSelect">Класс</label>
+              <select id="studentClassSelect" class="select" ${state.started ? 'disabled' : ''}>
+                ${classes.map((c) => `<option value="${c}" ${state.studentClass === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Выберите свой вариант (1 или 2)</label>
+            <div class="variant-pick-row">
+              <button type="button" class="var-btn ${state.variant === 0 ? 'selected' : ''}" data-pickvar="0" ${state.started ? 'disabled' : ''}>Вариант 1</button>
+              <button type="button" class="var-btn ${state.variant === 1 ? 'selected' : ''}" data-pickvar="1" ${state.started ? 'disabled' : ''}>Вариант 2</button>
+            </div>
+          </div>
+          <div class="privacy-note">
+            <strong>Приватность (ФЗ-152):</strong> ФИО и класс никуда в сеть не отправляются — остаются только на вашем экране для показа учителю. Порядок ответов перемешивается индивидуально.
+          </div>
+          ${renderNavRow(false, state.started ? 'Продолжить урок →' : 'Начать урок →', 'startLesson', !canStart)}
+        </div>
+      </section>`;
+    } else if (scr.type === 'note') {
+      const b = BLOCKS[scr.blockIndex];
+      const checked = !!state.notesChecked[b.id];
+      let pins = DIST_PINS, activeId = state.exploreDistPin;
+      if (b.mode === 'explore_udz') { pins = UDZ_PINS; activeId = state.exploreUdzPin; }
+      else if (b.mode === 'explore_ied') { pins = IED_PINS; activeId = state.exploreIedPin; }
+      else if (b.mode === 'explore_stop') { pins = STOP_PINS; activeId = state.exploreStopPin; }
+      const activePin = pins.find((p) => p.id === activeId) || pins[0];
+      const pinsHtml = pins.map((p) => `<button type="button" class="pin ${p.id === activePin.id ? 'active' : ''}" style="left:${p.x}%;top:${p.y}%" data-explore="${b.mode}:${p.id}" title="${escHtml(p.name)}">${p.n}</button>`).join('');
+      const pinInfoHtml = `<div class="pin-info"><strong>${activePin.n}. ${activePin.name}</strong><span>${activePin.desc}</span></div>`;
+
+      html = `<section class="spread">
+        <div class="stage-card">
+          <div class="media-box"><img src="${b.img}" alt="${escHtml(b.title)}">${pinsHtml}</div>
+          ${pinInfoHtml}
+          <div class="stage-caption"><span>${b.captionLeft}</span><span>${b.captionRight}</span></div>
+        </div>
+        <div class="side-card">
+          <div class="kicker accent">Конспект в тетрадь · ${b.est}</div>
+          <h2>${b.title}</h2>
+          <div class="notebook-box">
+            <div class="notebook-head">
+              <span class="notebook-title">Записать в тетрадь полностью</span>
+              <span class="badge accent">Блок ${b.id} из 4</span>
+            </div>
+            <ul class="term-list">
+              ${b.terms.map(([t, d]) => `<li class="term-item"><strong>${t}</strong> — ${d}</li>`).join('')}
+            </ul>
+          </div>
+          <label class="check-copy ${checked ? 'checked' : ''}">
+            <input type="checkbox" id="noteCheck" data-block="${b.id}" ${checked ? 'checked' : ''}>
+            <span>Записал(а) все пункты Блока ${b.id} в тетрадь</span>
+          </label>
+          ${renderNavRow(true, `К заданиям Блока ${b.id} →`, 'goNext', !checked)}
+        </div>
+      </section>`;
+    } else if (scr.type === 'question') {
+      const q = QUESTIONS[scr.qIndex];
+      const vData = q.v[state.variant];
+      const locked = !!state.locked[q.id];
+      const isOk = locked && isQCorrect(q);
+      const isLastQ = scr.qIndex === QUESTIONS.length - 1;
+      const explainText = vData.explain || q.explain;
+
+      let stageExtra = '', rightBody = '', canConfirm = false;
+
+      if (q.kind === 'choice') {
+        const cur = locked ? state.answers[q.id] : state.draft[q.id];
+        const opts = getOrderedOpts(q);
+        canConfirm = !!cur;
+        if (Q_REF_PINS[q.id]) {
+          stageExtra = Q_REF_PINS[q.id].map((p) => `<span class="pin static" style="left:${p.x}%;top:${p.y}%">${p.n}</span>`).join('');
+        }
+        rightBody = `<div class="choices">
+          ${opts.map((o, i) => {
+            let cls = '';
+            if (locked) { if (o.id === 'ok') cls = 'revealed-ok'; else if (o.id === cur) cls = 'revealed-bad'; }
+            else if (cur === o.id) cls = 'selected';
+            return `<button type="button" class="choice-btn ${cls}" data-pick="${q.id}:${o.id}" ${locked ? 'disabled' : ''}>
+              <span class="choice-mark">${String.fromCharCode(1040 + i)}</span><span>${o.text}</span>
+            </button>`;
+          }).join('')}
+        </div>`;
+      } else if (q.kind === 'hotspot') {
+        const pins = getPinsByKey(q.pinsKey);
+        const cur = locked ? state.answers[q.id] : state.draft[q.id];
+        canConfirm = !!cur;
+        const chosenPin = pins.find((p) => p.id === cur);
+        stageExtra = pins.map((p) => {
+          let cls = '';
+          if (locked) { if (p.id === vData.correctPin) cls = 'ok'; else if (p.id === cur) cls = 'bad'; }
+          else if (p.id === cur) cls = 'active';
+          return `<button type="button" class="pin ${cls}" style="left:${p.x}%;top:${p.y}%" data-pinpick="${q.id}:${p.id}" ${locked ? 'disabled' : ''}>${p.n}</button>`;
+        }).join('');
+        rightBody = `<div class="rule-strip"><strong>Выбрано на карточке:</strong> ${chosenPin ? `точка №${chosenPin.n}` : 'кликните по цифре прямо на рисунке слева (или ниже).'}</div>
+        <div class="variants">
+          ${pins.map((p) => {
+            let cls = '';
+            if (locked) { if (p.id === vData.correctPin) cls = 'ok'; else if (p.id === cur) cls = 'bad'; }
+            else if (p.id === cur) cls = 'selected';
+            return `<button type="button" class="btn small-btn ${cls}" style="${cls==='ok'?'background:var(--ok-bg);border-color:var(--ok-line)':cls==='bad'?'background:var(--warn-bg);border-color:var(--warn-line)':''}" data-pinpick="${q.id}:${p.id}" ${locked ? 'disabled' : ''}>№${p.n}</button>`;
+          }).join('')}
+        </div>`;
+      } else if (q.kind === 'order') {
+        const picked = locked ? (state.answers[q.id] || []) : state.orderDraft;
+        const allSteps = vData.steps;
+        const shuffled = vData.shuffledIdx.map((i) => allSteps[i]);
+        canConfirm = picked.length === allSteps.length;
+        if (Q_REF_PINS[q.id]) {
+          stageExtra = Q_REF_PINS[q.id].map((p) => `<span class="pin static" style="left:${p.x}%;top:${p.y}%">${p.n}</span>`).join('');
+        }
+        rightBody = `<div class="order-slots">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span class="small" style="font-weight:700;color:#ffd285">Ваш порядок (${picked.length} из ${allSteps.length}):</span>
+            ${!locked && picked.length > 0 ? '<button type="button" class="btn small-btn" id="clearOrderBtn">Сбросить</button>' : ''}
+          </div>
+          ${picked.length === 0 ? '<div class="small">Нажимайте этапы ниже в порядке 1 → 5.</div>' : picked.map((sid, idx) => {
+            const st = allSteps.find((s) => s.id === sid);
+            const rowCls = locked ? (allSteps[idx].id === sid ? 'ok' : 'bad') : '';
+            return `<div class="order-row ${rowCls}"><span class="order-num">${idx + 1}</span><span>${st ? st.text : sid}</span></div>`;
+          }).join('')}
+        </div>
+        <div class="choices">
+          ${shuffled.map((st) => {
+            const used = picked.includes(st.id);
+            return `<button type="button" class="choice-btn ${used ? 'selected' : ''}" data-orderadd="${q.id}:${st.id}" ${locked || used ? 'disabled' : ''}>
+              <span class="choice-mark">${used ? picked.indexOf(st.id) + 1 : '+'}</span><span>${st.text}</span>
+            </button>`;
+          }).join('')}
+        </div>`;
+      }
+
+      html = `<section class="spread">
+        <div class="stage-card">
+          <div class="media-box"><img src="${q.img}" alt="${escHtml(q.title)}">${stageExtra}</div>
+          <div class="stage-caption">
+            <span>Блок ${q.block} из 4 · Задание ${q.num} из ${QUESTIONS.length}</span>
+            <span>${locked ? 'Ответ зафиксирован' : (q.kind === 'hotspot' ? 'Кликните точку на карточке' : q.kind === 'order' ? 'Соберите порядок 1 → 5' : 'Выберите 1 точный ответ из 4')}</span>
+          </div>
+        </div>
+        <div class="side-card">
+          <div class="kicker">Проверка по карточке · ${q.num} / ${QUESTIONS.length}</div>
+          <h2>${q.title}</h2>
+          <div class="case-box">${vData.caseText}</div>
+          ${rightBody}
+          ${locked ? `<div class="outcome-box ${isOk ? 'ok' : 'bad'}">
+            <strong>${isOk ? 'Верно (+1 балл)' : 'Ошибка (0 баллов)'}</strong>
+            <p class="small" style="color:var(--ink)">${explainText}</p>
+          </div>` : ''}
+          ${renderNavRow(true, locked ? (isLastQ ? 'Показать итог →' : 'Дальше →') : 'Подтвердить', locked ? 'goNext' : `confirmQ:${q.id}`, !locked && !canConfirm)}
+        </div>
+      </section>`;
+    } else {
+      const { list, total } = computeScore();
+      const gm = gradeMeta(total);
+
+      html = `<section class="splash" style="max-width:1000px">
+        <div class="traffic-card ${gm.cls}" id="screenshotCard">
+          <div class="kicker" style="color:rgba(255,255,255,.82)">ОБЗР · РУЧНЫЕ ГРАНАТЫ И ЗАЩИТА ОТ СВУ (40 МИН)</div>
+          <div class="report-rows">
+            <div class="report-row">
+              <span class="report-k">ФИО</span>
+              <span class="report-v" id="studentSummaryName">${escHtml(state.studentName)}</span>
+            </div>
+            <div class="report-row">
+              <span class="report-k">Класс</span>
+              <span class="report-v">${escHtml(state.studentClass)}</span>
+            </div>
+            <div class="report-row">
+              <span class="report-k">Вариант</span>
+              <span class="report-v">Вариант ${state.variant + 1}</span>
+            </div>
+            <div class="report-grade-row">
+              <div>
+                <div class="report-k">Оценка</div>
+                <div class="report-grade-sub">${total} из ${QUESTIONS.length}</div>
+              </div>
+              <div class="report-grade-big" id="scoreBig">${gm.label}</div>
+            </div>
+          </div>
+        </div>
+
+        <details class="cheat-details">
+          <summary>Показать подробный разбор и конспект</summary>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
+        <div class="oral-box">
+          <strong>Устный вопрос учителя (20 сек):</strong>
+          <p class="small" style="margin-top:4px;color:var(--ink)">«Какие две гранаты метают строго из укрытия и почему, зачем в запале УДЗ дальнее взведение 1,0–1,8 с и дистанционное устройство 3,2–4,2 с, и почему рядом с подозрительным предметом нельзя пользоваться радиосвязью и накрывать его коробкой?»</p>
+        </div>
+
+        <details class="cheat-details">
+          <summary>Открыть полный сводный конспект (если нужно дописать в тетрадь)</summary>
+          <div class="cheat-grid">
+            ${BLOCKS.map((b) => `<div style="background:#101927;border:1px solid var(--line);border-radius:10px;padding:8px 10px">
+              <strong style="color:#ffd285">${b.title}</strong>
+              <ul style="margin:5px 0 0 16px;padding:0;font-size:12.4px;color:var(--ink)">
+                ${b.terms.map(([t, d]) => `<li style="margin-bottom:3px"><strong>${t}</strong> — ${d}</li>`).join('')}
+              </ul>
+            </div>`).join('')}
+          </div>
+        </details>
+
+        <div class="review-list">
+          ${QUESTIONS.map((q, i) => {
+            const ok = list[i];
+            const vData = q.v[state.variant];
+            let mine = '—', right = '—';
+            if (q.kind === 'choice') {
+              mine = (vData.opts.find((x) => x.id === state.answers[q.id]) || {}).text || '—';
+              right = vData.opts[0].text;
+            } else if (q.kind === 'hotspot') {
+              const pins = getPinsByKey(q.pinsKey);
+              const mp = pins.find((p) => p.id === state.answers[q.id]);
+              const rp = pins.find((p) => p.id === vData.correctPin);
+              mine = mp ? `№${mp.n} · ${mp.name}` : '—';
+              right = rp ? `№${rp.n} · ${rp.name}` : '—';
+            } else if (q.kind === 'order') {
+              mine = (state.answers[q.id] || []).map((id) => (vData.steps.find((s) => s.id === id) || {}).text).join(' → ');
+              right = vData.steps.map((s) => s.text).join(' → ');
+            }
+            return `<article class="review-card ${ok ? 'ok' : 'bad'}">
+              <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+                <strong>${q.num}. ${q.title.replace(/^Задание \d+ · /, '')}</strong>
+                <span class="badge ${ok ? 'ok' : 'bad'}">${ok ? '1 балл' : '0 баллов'}</span>
+              </div>
+              <p class="small" style="color:var(--ink)"><strong>Ваш ответ:</strong> ${mine}</p>
+              ${ok ? '' : `<p class="small"><strong>Верно:</strong> ${right}</p>`}
+            </article>`;
+          }).join('')}
+        </div>
+
+        </div>
+        </details>
+
+        <div class="nav-row">
+          <button type="button" class="btn" id="backBtn">← Вернуться к конспекту и разбору</button>
+          <span class="badge accent">Результат зафиксирован · повторное прохождение отключено</span>
+        </div>
+      </section>`;
+    }
+
+    if (!screenChanged) app.style.minHeight = `${app.offsetHeight}px`;
+    app.innerHTML = html;
+    bindEvents();
+    if (screenChanged) {
+      lastRenderedScreen = state.screen;
+      window.scrollTo(0, 0);
+    } else {
+      window.scrollTo(0, savedY);
+      app.style.minHeight = '';
+    }
+  }
+
+  function bindEvents() {
+    const app = document.getElementById('app');
+
+    const nameInp = document.getElementById('studentNameInput');
+    if (nameInp) {
+      nameInp.addEventListener('input', () => {
+        state.studentName = nameInp.value;
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = state.studentName.trim().length < 2 || (state.variant !== 0 && state.variant !== 1);
+      });
+    }
+    const clsSel = document.getElementById('studentClassSelect');
+    if (clsSel) clsSel.addEventListener('change', () => { state.studentClass = clsSel.value; });
+
+    app.querySelectorAll('[data-pickvar]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (state.started) return;
+        state.variant = parseInt(btn.getAttribute('data-pickvar'), 10);
+        app.querySelectorAll('[data-pickvar]').forEach((b) => b.classList.toggle('selected', b === btn));
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = state.studentName.trim().length < 2 || (state.variant !== 0 && state.variant !== 1);
+      });
+    });
+
+    app.querySelectorAll('[data-explore]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [mode, pid] = btn.getAttribute('data-explore').split(':');
+        if (mode === 'explore_dist') state.exploreDistPin = pid;
+        else if (mode === 'explore_udz') state.exploreUdzPin = pid;
+        else if (mode === 'explore_ied') state.exploreIedPin = pid;
+        else state.exploreStopPin = pid;
+        render();
+      });
+    });
+
+    const noteCheck = document.getElementById('noteCheck');
+    if (noteCheck) {
+      noteCheck.addEventListener('change', () => {
+        state.notesChecked[parseInt(noteCheck.getAttribute('data-block'), 10)] = noteCheck.checked;
+        saveSession();
+        const lbl = noteCheck.closest('.check-copy');
+        if (lbl) lbl.classList.toggle('checked', noteCheck.checked);
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = !noteCheck.checked;
+      });
+    }
+
+    app.querySelectorAll('[data-pick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [qid, val] = btn.getAttribute('data-pick').split(':');
+        if (state.locked[qid]) return;
+        state.draft[qid] = val;
+        app.querySelectorAll('[data-pick]').forEach((b) => {
+          b.classList.toggle('selected', b === btn);
+        });
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = false;
+      });
+    });
+
+    app.querySelectorAll('[data-pinpick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [qid, val] = btn.getAttribute('data-pinpick').split(':');
+        if (state.locked[qid]) return;
+        state.draft[qid] = val;
+        render();
+      });
+    });
+
+    app.querySelectorAll('[data-orderadd]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [qid, sid] = btn.getAttribute('data-orderadd').split(':');
+        if (state.locked[qid]) return;
+        if (!state.orderDraft.includes(sid)) { state.orderDraft.push(sid); render(); }
+      });
+    });
+
+    const clrOrder = document.getElementById('clearOrderBtn');
+    if (clrOrder) {
+      clrOrder.addEventListener('click', () => {
+        const scr = SCREENS[state.screen];
+        const q = scr && scr.type === 'question' ? QUESTIONS[scr.qIndex] : null;
+        if (q && state.locked[q.id]) return;
+        state.orderDraft = [];
+        render();
+      });
+    }
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => { if (state.screen > 0) { state.screen -= 1; render(); } });
+    }
+
+    const nextBtn = document.getElementById('nextBtn');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        const act = nextBtn.getAttribute('data-action');
+        if (act === 'startLesson') {
+          if (state.studentName.trim().length < 2 || (state.variant !== 0 && state.variant !== 1)) return;
+          if (!state.started) { state.started = true; state.startedAt = Date.now(); }
+          state.screen = 1;
+          saveSession();
+          render();
+        } else if (act === 'goNext') {
+          if (state.screen < SCREENS.length - 1) { state.screen += 1; saveSession(); render(); }
+        } else if (act && act.startsWith('confirmQ:')) {
+          const qid = act.split(':')[1];
+          const q = QUESTIONS.find((x) => x.id === qid);
+          if (!q) return;
+          if (q.kind === 'order') {
+            if (state.orderDraft.length !== q.v[state.variant].steps.length) return;
+            state.answers[qid] = [...state.orderDraft];
+          } else {
+            if (!state.draft[qid]) return;
+            state.answers[qid] = state.draft[qid];
+          }
+          state.locked[qid] = true;
+          if (Object.keys(state.locked).length === QUESTIONS.length) state.finishedAt = Date.now();
+          saveSession();
+          render();
+        }
+      });
+    }
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

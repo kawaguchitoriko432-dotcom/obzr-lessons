@@ -1,0 +1,1246 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ОБЗР · 8–10 классы · Вооружение и экипировка мотострелкового отделения ВС РФ (урок 40 мин)</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#0d131d;
+  --panel:#162030;
+  --panel-alt:#1d2a3d;
+  --ink:#f4efe4;
+  --muted:#b4c3d6;
+  --line:#364a66;
+  --line-strong:#7892b0;
+  --select-bg:#2a3c55;
+  --select-line:#f4efe4;
+  --accent:#e59a28;
+  --accent-ink:#141820;
+  --note-bg:#142235;
+  --ok-bg:#153629;
+  --ok-line:#5ed1a2;
+  --warn-bg:#3b2320;
+  --warn-line:#f08875;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;max-width:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.4;overflow-x:clip;-webkit-text-size-adjust:100%;touch-action:manipulation}
+button,label,input,select{touch-action:manipulation}
+body{min-height:100dvh;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:#0a1019;border-bottom:1px solid var(--line);
+  padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;flex-wrap:wrap}
+.badge{
+  display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);font-size:12px;font-weight:700;white-space:nowrap;
+}
+.badge.accent{border-color:var(--accent);color:#ffd894;background:#261f14}
+.badge.ok{border-color:var(--ok-line);background:var(--ok-bg);color:#d7ffef}
+.badge.bad{border-color:var(--warn-line);background:var(--warn-bg);color:#ffe1db}
+.progress-wrap{display:flex;align-items:center;gap:10px;margin-left:auto}
+.step-label{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+.progress-track{width:136px;height:7px;background:#1e2a3b;border-radius:999px;overflow:hidden;border:1px solid #304157}
+.progress-fill{height:100%;background:var(--accent);transition:width .2s ease}
+.app{width:min(1260px,100%);margin:0 auto;padding:12px 16px 24px;flex:1;display:flex;flex-direction:column;gap:12px}
+.spread{display:grid;grid-template-columns:1.12fr 1fr;gap:14px;align-items:start}
+.splash{max-width:880px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.stage-card{
+  background:#111926;border:2px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.42);
+}
+.media-box{position:relative;width:100%;aspect-ratio:16/9;background:#0b111b;overflow:hidden}
+.media-box img{display:block;width:100%;height:100%;object-fit:cover}
+.stage-caption{
+  padding:8px 12px;border-top:1px solid var(--line);background:#141e2c;
+  font-size:12.6px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+
+/* Interactive Pins strictly ON parts */
+.pin{
+  position:absolute;transform:translate(-50%,-50%);
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid #f4efe4;background:rgba(22,32,48,.92);color:#f4efe4;
+  font:inherit;font-size:12px;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 10px rgba(0,0,0,.65);transition:transform .15s,background-color .15s,border-color .15s;
+}
+.pin:hover:not(:disabled),.pin:focus-visible:not(:disabled){transform:translate(-50%,-50%) scale(1.16);border-color:var(--accent);background:#2a3c55;outline:none}
+.pin.active{background:var(--accent);color:var(--accent-ink);border-color:#fff5dc;transform:translate(-50%,-50%) scale(1.18);z-index:4}
+.pin.ok{background:var(--ok-line);color:#092117;border-color:#e9fff5;transform:translate(-50%,-50%) scale(1.18);z-index:5}
+.pin.bad{background:var(--warn-line);color:#2b110d;border-color:#ffe1db;transform:translate(-50%,-50%) scale(1.14);z-index:5}
+.pin.static{cursor:default;pointer-events:none}
+.pin:disabled{cursor:default}
+.pin-info{padding:9px 12px;background:#101927;border-top:1.5px solid var(--line);font-size:13.4px;line-height:1.36;display:flex;flex-direction:column;gap:3px}
+.pin-info strong{color:#ffd285;font-size:14.2px}
+
+.side-card{
+  background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);
+  padding:13px 15px;display:flex;flex-direction:column;gap:10px;
+}
+.kicker{font-size:11.6px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kicker.accent{color:#ffd285}
+h1{font-size:clamp(20px,2.2vw,27px);line-height:1.16;margin:0}
+h2{font-size:clamp(16px,1.45vw,19.5px);line-height:1.24;margin:0}
+p{margin:0;font-size:clamp(14px,1.1vw,15.2px)}
+.small{font-size:12.6px;color:var(--muted)}
+
+/* Full 40-min Notebook Box (~2-2.5 full handwritten pages) */
+.notebook-box{
+  background:var(--note-bg);border:2px solid var(--accent);border-radius:12px;
+  padding:10px 12px;display:flex;flex-direction:column;gap:7px;
+}
+.notebook-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding-bottom:5px;border-bottom:1px dashed rgba(229,154,40,.45);
+}
+.notebook-title{font-size:12.2px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#ffd285}
+.term-list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.term-item{
+  background:#0f1a29;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:6px 10px;font-size:13.3px;line-height:1.36;
+}
+.term-item strong{color:#ffe0a3}
+.rule-strip{background:#111c2b;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.2px;line-height:1.35}
+.check-copy{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:11px;
+  background:var(--panel-alt);border:2px solid var(--line-strong);cursor:pointer;font-size:14px;font-weight:700;
+}
+.check-copy input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:0 0 20px;cursor:pointer}
+.check-copy.checked{background:var(--ok-bg);border-color:var(--ok-line)}
+
+/* Form */
+.form-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;align-items:end}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12.8px;font-weight:700;color:var(--muted)}
+.input,.select{
+  width:100%;min-height:44px;padding:9px 12px;border-radius:10px;
+  border:2px solid var(--line-strong);background:#0f1826;color:var(--ink);
+  font:inherit;font-size:16px;font-weight:600;
+}
+.input:focus,.select:focus{outline:none;border-color:var(--accent);background:#121e30}
+.input:disabled,.select:disabled{opacity:.72;cursor:not-allowed}
+.privacy-note{font-size:12.2px;color:var(--muted);background:#101927;border:1px solid var(--line);border-radius:9px;padding:6px 10px;line-height:1.34}
+
+/* Buttons & Choices */
+.variants{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.btn{
+  appearance:none;border:2px solid var(--line-strong);background:var(--panel-alt);color:var(--ink);
+  font:inherit;font-size:14.5px;font-weight:600;padding:8px 14px;border-radius:11px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;text-align:center;
+  transition:border-color .15s,background-color .15s;
+}
+.btn:hover:not(:disabled),.btn:focus-visible:not(:disabled){border-color:var(--ink);background:#263750;outline:none}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:#f6bd60;font-weight:800}
+.btn.primary:hover:not(:disabled),.btn.primary:focus-visible:not(:disabled){background:#f2ae3d;border-color:#fff2d6}
+.btn.small-btn{min-height:34px;padding:5px 10px;font-size:12.8px}
+.btn.selected{background:var(--select-bg);border-color:var(--select-line);box-shadow:inset 0 0 0 1px var(--select-line)}
+
+.choices{display:flex;flex-direction:column;gap:7px}
+.choice-btn{
+  appearance:none;width:100%;text-align:left;background:var(--panel-alt);color:var(--ink);
+  border:2px solid var(--line-strong);border-radius:11px;padding:9px 11px;font:inherit;
+  font-size:clamp(13.2px,1.02vw,14.3px);line-height:1.32;cursor:pointer;min-height:44px;
+  display:flex;align-items:flex-start;gap:9px;transition:border-color .15s,background-color .15s;
+}
+.choice-btn:hover:not(:disabled),.choice-btn:focus-visible:not(:disabled){border-color:var(--ink);background:#263750;outline:none}
+.choice-btn.selected{background:var(--select-bg);border-color:var(--select-line);box-shadow:inset 0 0 0 1px var(--select-line)}
+.choice-btn.revealed-ok{background:var(--ok-bg);border-color:var(--ok-line);opacity:1}
+.choice-btn.revealed-bad{background:var(--warn-bg);border-color:var(--warn-line);opacity:1}
+.choice-btn:disabled{cursor:default;opacity:.82}
+.choice-btn.revealed-ok:disabled,.choice-btn.revealed-bad:disabled{opacity:1}
+.choice-mark{
+  flex:0 0 22px;height:22px;margin-top:1px;border-radius:50%;border:2px solid var(--line-strong);
+  display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;
+}
+.choice-btn.selected .choice-mark{background:var(--ink);color:#101722;border-color:var(--ink)}
+.choice-btn.revealed-ok .choice-mark{background:var(--ok-line);color:#0b2118;border-color:var(--ok-line)}
+.choice-btn.revealed-bad .choice-mark{background:var(--warn-line);color:#2b110d;border-color:var(--warn-line)}
+
+/* Order builder */
+.order-slots{display:flex;flex-direction:column;gap:5px;background:#101927;border:1.5px solid var(--line);border-radius:11px;padding:9px 10px}
+.order-row{display:flex;align-items:center;gap:8px;font-size:13.4px;padding:5px 8px;border-radius:8px;background:#162233;border:1px solid var(--line)}
+.order-row.ok{background:var(--ok-bg);border-color:var(--ok-line)}
+.order-row.bad{background:var(--warn-bg);border-color:var(--warn-line)}
+.order-num{width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px}
+
+.case-box{background:#111a28;border:1.5px solid var(--line-strong);border-radius:10px;padding:9px 11px;font-size:13.8px;line-height:1.36}
+.outcome-box{border-radius:11px;padding:9px 11px;border:2px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.outcome-box.ok{background:var(--ok-bg);border-color:var(--ok-line)}
+.outcome-box.bad{background:var(--warn-bg);border-color:var(--warn-line)}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+
+/* TRAFFIC-LIGHT SCREEN ("Светофор" — 12 tasks) */
+.traffic-card{
+  border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:11px;
+  border:3.5px solid var(--line-strong);box-shadow:0 16px 38px rgba(0,0,0,.5);
+}
+.traffic-card.grade-5{background:linear-gradient(155deg,#104a33 0%,#0b2b1e 100%);border-color:#4ade80}
+.traffic-card.grade-4{background:linear-gradient(155deg,#133b60 0%,#0d2238 100%);border-color:#60a5fa}
+.traffic-card.grade-3{background:linear-gradient(155deg,#4f3612 0%,#2c1d09 100%);border-color:#fbbf24}
+.traffic-card.grade-2{background:linear-gradient(155deg,#591d1d 0%,#301010 100%);border-color:#f87171}
+
+.review-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.review-card{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:5px}
+.review-card.ok{border-color:var(--ok-line)}
+.review-card.bad{border-color:var(--warn-line)}
+.oral-box{background:#142031;border:2px solid var(--line-strong);border-radius:12px;padding:11px 14px}
+details.cheat-details{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:10px 13px}
+details.cheat-details summary{cursor:pointer;font-weight:700;font-size:14.2px;color:#ffd285}
+.cheat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+
+.app,.spread,.splash,.stage-card,.side-card,.notebook-box,.term-item,.case-box,.outcome-box,.choice-btn,.review-card,.traffic-card,.oral-box,details.cheat-details{min-width:0;max-width:100%;overflow-wrap:break-word}
+.choice-btn>span:last-child{min-width:0;flex:1}
+.nav-row .badge{white-space:normal;text-align:center;line-height:1.25;max-width:100%}
+@media (max-width:920px){
+  .spread{grid-template-columns:minmax(0,1fr)}
+  .review-list,.cheat-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .app{padding:9px 10px 18px;gap:10px}
+  .topbar{padding:6px 10px;gap:6px;max-width:100%}
+  .brand{font-size:13.2px;gap:5px;min-width:0;max-width:100%}
+  .badge{font-size:11px;padding:2px 7px}
+  .progress-wrap{width:100%;justify-content:space-between;margin-left:0}
+  .progress-track{flex:1;max-width:165px}
+  .form-grid{grid-template-columns:minmax(0,1fr)}
+  .side-card{padding:11px 12px;gap:8px}
+  .choice-btn{padding:9px 10px;min-height:46px;font-size:13.6px;line-height:1.3}
+  .btn{width:100%;min-height:46px}
+  .btn.small-btn{width:auto;min-height:36px}
+  .nav-row{flex-direction:column-reverse;align-items:stretch}
+  .traffic-card{padding:13px 13px;gap:9px}
+  .pin{width:21px;height:21px;font-size:10.5px;border-width:1.5px}
+}
+
+/* Clean teacher-visible report card & variant picker */
+.variant-pick-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.var-btn{
+  appearance:none;min-height:46px;padding:9px 12px;border-radius:10px;
+  border:2px solid var(--line-strong);background:#0f1826;color:var(--ink);
+  font:inherit;font-size:16px;font-weight:800;cursor:pointer;text-align:center;
+  transition:border-color .15s,background-color .15s;
+}
+.var-btn.selected{background:var(--accent);color:var(--accent-ink);border-color:#fff2d6}
+.var-btn:disabled{opacity:.72;cursor:not-allowed}
+.report-rows{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.report-row{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  background:rgba(10,16,25,.42);border:1.5px solid rgba(255,255,255,.22);
+  border-radius:12px;padding:10px 14px;
+}
+.report-k{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.78);white-space:nowrap}
+.report-v{font-size:clamp(19px,4.8vw,26px);font-weight:900;color:#fff;text-align:right;line-height:1.15;word-break:break-word}
+.report-grade-row{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  background:rgba(10,16,25,.58);border:2px solid rgba(255,255,255,.55);
+  border-radius:14px;padding:12px 16px;margin-top:2px;
+}
+.report-grade-big{font-size:clamp(46px,12vw,68px);font-weight:900;line-height:1;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.35)}
+.report-grade-sub{font-size:15px;font-weight:800;color:rgba(255,255,255,.9)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="badge accent">ОБЗР · 8–10 кл.</span>
+    <span>Вооружение и экипировка мотострелкового отделения (40 мин)</span>
+  </div>
+  <div class="progress-wrap">
+    <span class="step-label" id="stepLabel">Экран 1 из 18</span>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</header>
+
+<main class="app" id="app" aria-live="polite"></main>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_STATE = 'obzr_squad_weapons_gear_v1';
+
+  function hasResetFlag() {
+    try { return new URLSearchParams(window.location.search).get('reset') === '1'; } catch (e) { return false; }
+  }
+  function loadSession() {
+    try {
+      if (hasResetFlag()) { localStorage.removeItem(STORAGE_STATE); return null; }
+      const raw = localStorage.getItem(STORAGE_STATE);
+      if (!raw) return null;
+      const d = JSON.parse(raw);
+      return (d && typeof d === 'object' && d.started) ? d : null;
+    } catch (e) { return null; }
+  }
+  function saveSession() {
+    try {
+      localStorage.setItem(STORAGE_STATE, JSON.stringify({
+        variant: state.variant,
+        screen: state.screen,
+        studentName: state.studentName,
+        studentClass: state.studentClass,
+        started: state.started,
+        startedAt: state.startedAt,
+        finishedAt: state.finishedAt,
+        notesChecked: state.notesChecked,
+        answers: state.answers,
+        locked: state.locked,
+        optOrders: state.optOrders
+      }));
+    } catch (e) {}
+  }
+
+  function initialVariant() {
+    try {
+      const p = new URLSearchParams(window.location.search).get('v');
+      if (p === '1') return 0;
+      if (p === '2') return 1;
+    } catch (e) {}
+    return null;
+  }
+
+  function escHtml(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // Card 1: AK-74M & RPK-74M (swg_02_rifle_lmg.jpg) — 6 pins strictly ON parts
+  const RIFLE_PINS = [
+    { id: 'ak_dtk',     n: 1, x: 86, y: 17, name: 'Ствол и ДТК автомата АК-74М', desc: 'Компактный ствол с дульным тормозом-компенсатором (ДТК): уменьшает отдачу и подброс при стрельбе. Калибр 5,45×39 мм, начальная скорость пули 900 м/с, прицельная дальность 1000 м.' },
+    { id: 'ak_mag',     n: 2, x: 48, y: 36, name: 'Магазин АК-74М (30 патронов)', desc: 'Коробчатый секторный магазин на 30 патронов 5,45×39 мм. Автомат легче и компактнее пулемёта (3,6 кг с неснаряжённым магазином / 3,9 кг со снаряжённым), что даёт манёвренность в ближнем и среднем бою.' },
+    { id: 'ak_stock',   n: 3, x: 18, y: 24, name: 'Складной полимерный приклад АК-74М', desc: 'Складывается влево для удобства транспортировки и действий внутри БМП/БТР или в тесных помещениях.' },
+    { id: 'rpk_barrel', n: 4, x: 74, y: 62, name: 'Удлинённый утяжелённый ствол РПК-74М', desc: 'Длиннее и массивнее ствола АК-74М: медленнее перегревается при интенсивной стрельбе очередями и разгоняет пулю 5,45×39 мм до 960 м/с, повышая кучность.' },
+    { id: 'rpk_bipod',  n: 5, x: 86, y: 78, name: 'Складные сошки РПК-74М', desc: 'Установлены в передней части ствола: обеспечивают устойчивый упор для ведения точных длинных очередей и подавления огневых точек.' },
+    { id: 'rpk_mag',    n: 6, x: 44, y: 80, name: 'Удлинённый магазин РПК-74М (45 патронов)', desc: 'Снижает частоту перезарядок при интенсивной стрельбе; взаимозаменяем с магазинами АК-74М (единый патрон 5,45×39 мм). Масса РПК-74М по данным Рособоронэкспорта — 5,15 кг с неснаряжённым и 5,61 кг со снаряжённым магазином.' }
+  ];
+
+  // Card 2: RPG-7V & SVD (swg_03_rpg_svd.jpg) — 6 pins strictly ON parts
+  const RPG_SVD_PINS = [
+    { id: 'rpg_sight',   n: 1, x: 39, y: 16, name: 'Оптический прицел ПГО-7В на РПГ-7В', desc: 'Основной прицел многоразового 40-мм гранатомёта РПГ-7В (однозарядный с дульным заряжанием, прицельная дальность по типовым целям до 500 м).' },
+    { id: 'rpg_nozzle',  n: 2, x: 80, y: 23, name: 'Расширяющийся раструб РПГ-7В (опасная зона)', desc: 'Через раструб назад выбрасывается часть пороховых газов стартового заряда, уравновешивая отдачу. Позади раструба образуется смертельно опасная зона горячих газов и частиц (ориентир запретной зоны — не менее 30 м).' },
+    { id: 'rpg_grenade', n: 3, x: 31, y: 46, name: 'Выстрел ПГ-7В (граната с реактивным двигателем)', desc: 'Заряжается с дульной части ствола. Стартовый заряд выбрасывает гранату из ствола, затем на безопасной дистанции включается маршевый реактивный двигатель.' },
+    { id: 'svd_pso',     n: 4, x: 66, y: 63, name: 'Оптический прицел ПСО-1 на СВД', desc: 'Обеспечивает прицельную дальность СВД до 1300 м (с открытого прицела — 1200 м) и имеет дальномерную сетку по ростовой фигуре 1,7 м для быстрой оценки расстояния без электроники.' },
+    { id: 'svd_barrel',  n: 5, x: 17, y: 71, name: 'Длинный ствол СВД с пламегасителем', desc: 'Самозарядная снайперская винтовка Драгунова калибра 7,62×54 мм R (начальная скорость пули 830 м/с) предназначена для точного поражения важных одиночных целей.' },
+    { id: 'svd_mag',     n: 6, x: 61, y: 82, name: 'Магазин СВД (10 патронов 7,62×54 мм R)', desc: 'Коробчатый магазин на 10 винтовочных патронов 7,62×54 мм R для поражения важных одиночных целей (пулемётчиков, наблюдателей, командиров).' }
+  ];
+
+  // Card 3: Ratnik SIBZ (swg_04_armor_gear.jpg) — 6 pins strictly ON parts
+  const GEAR_PINS = [
+    { id: 'plate',   n: 1, x: 14, y: 50, name: 'Жёсткая бронепанель «Гранит»', desc: 'Отдельный жёсткий керамико-композитный бронеэлемент (грудь и спина) в составе бронежилета 6Б45: отвечает за пулестойкость в зависимости от комплектации и класса панели.' },
+    { id: 'kap',     n: 2, x: 29, y: 50, name: 'КАП (климатико-амортизационный подпор)', desc: 'Устанавливается за бронепанелью со стороны тела: улучшает вентиляцию (отводит тепло) и снижает заброневую контузионную травму при ударе пули в панель.' },
+    { id: 'goggles', n: 3, x: 50, y: 10, name: 'Защитные очки 6Б50', desc: 'Защищают глаза от мелких осколков, пыли, ветра и пороховых газов.' },
+    { id: 'vest',    n: 4, x: 50, y: 37, name: 'Бронежилет 6Б45 + система MOLLE / 6Ш117', desc: 'Сочетает мягкий арамидный противоосколочный пакет, жёсткие панели «Гранит» и систему экстренного сброса. Разгрузка 6Ш117 / стропы MOLLE равномерно распределяют подсумки с боекомплектом и аптечку.' },
+    { id: 'knees',   n: 5, x: 54, y: 73, name: 'Наколенники и налокотники', desc: 'Защищают суставы бойца от ударных травм при переползании и быстрой изготовке к стрельбе.' },
+    { id: 'helmet',  n: 6, x: 80, y: 42, name: 'Общевойсковой шлем 6Б47', desc: 'Лёгкий арамидный композитный шлем (около 1,0 кг) с передним кронштейном под прибор ночного видения (ПНВ) и боковой планкой для фонаря/гарнитуры; сохраняет свойства от −50 до +50 °C.' }
+  ];
+
+  // Card 4: 4 military vehicle branches (swg_05_vehicles_types.jpg) — 4 pins centered in 2x2 panels
+  const VEHICLES_PINS = [
+    { id: 'bmp',  n: 1, x: 25, y: 25, name: 'Мотострелковые войска · БМП-2 / БМП-3', desc: 'Гусеничная боевая машина пехоты (БМП) перевозит мотострелковое отделение под бронёй и поддерживает его огнём автоматической пушки/пулемёта и ПТУР, сочетая высокую проходимость и огневую мощь.' },
+    { id: 'tank', n: 2, x: 75, y: 25, name: 'Танковые войска · Т-72Б3 / Т-90М', desc: 'Главная ударная сила Сухопутных войск: комбинированная броня с динамической защитой и 125-мм гладкоствольная пушка для прорыва обороны и борьбы с бронетехникой.' },
+    { id: 'arty', n: 3, x: 25, y: 75, name: 'Ракетные войска и артиллерия · САУ «Мста-С»', desc: 'Самоходная гаубица «Мста-С» (РВиА): огневое поражение противника с закрытых позиций на больших дальностях — разрушение укреплений, подавление батарей и тылов до подхода пехоты и танков.' },
+    { id: 'pvo',  n: 4, x: 75, y: 75, name: 'Войска ПВО · ЗРПК «Панцирь-С1»', desc: 'Эшелонированное прикрытие войск и объектов с воздуха на разных высотах и дальностях от самолётов, вертолётов, крылатых ракет и БПЛА (вместе с «Тор-М2» и С-400).' }
+  ];
+
+  // Card 5: Tactical squad position & RPG backblast (swg_06_safety_zones.jpg)
+  const TACTIC_PINS = [
+    { id: 'sector_fwd',    n: 1, x: 52, y: 21, name: 'Секторы огня вперёд', desc: 'Разные образцы вооружения закрывают ближние, средние и дальние дистанции перед позицией подразделения.' },
+    { id: 'rpg_pos',       n: 2, x: 50, y: 55, name: 'Позиция гранатомётчика РПГ-7В', desc: 'Соблюдение мер безопасности и команд руководителя — обязательное условие работы с гранатомётом.' },
+    { id: 'backblast',     n: 3, x: 27, y: 72, name: 'Опасная зона реактивной струи позади раструба', desc: 'Красная зона позади раструба: раскалённые пороховые газы и твёрдые частицы смертельно опасны (ориентир запретной зоны — не менее 30 м) и при отражении от стены тесного помещения.' },
+    { id: 'safe_teammate', n: 4, x: 61, y: 84, name: 'Положение вне конуса реактивной струи', desc: 'Боец находится сбоку за пределами сектора выхлопа газов с соблюдением установленных мер безопасности.' }
+  ];
+
+  const Q_REF_PINS = {
+    q1: RIFLE_PINS,
+    q3: RIFLE_PINS,
+    q4: RPG_SVD_PINS,
+    q6: TACTIC_PINS,
+    q7: GEAR_PINS,
+    q9: GEAR_PINS,
+    q10: VEHICLES_PINS,
+    q12: TACTIC_PINS
+  };
+
+  const BLOCKS = [
+    {
+      id: 1,
+      title: 'Блок 1 · Стрелковое вооружение мотострелковых подразделений: АК-74М и РПК-74М',
+      est: '5–6 мин',
+      img: 'img/swg_02_rifle_lmg.jpg',
+      mode: 'explore_rifle',
+      captionLeft: 'Сверху — АК-74М, снизу — РПК-74М (кликайте по точкам 1–6)',
+      captionRight: 'Единый калибр: 5,45×39 мм',
+      terms: [
+        ['Мотострелковое отделение (МСО) — учебная модель', 'подразделение в составе мотострелкового взвода; его численность (в учебном примере — 8–9 бойцов), состав и вооружение зависят от штатной организации и боевой техники (БМП или БТР). В уроке рассматривается учебная модель отделения и основные образцы вооружения мотострелковых подразделений.'],
+        ['АК-74М (5,45×39 мм)', 'основное индивидуальное оружие стрелка (масса 3,6 кг с неснаряжённым магазином и 3,9 кг со снаряжённым — заметно легче и компактнее РПК-74М; магазин 30 патронов, прицельная дальность 1000 м, начальная скорость пули 900 м/с; складной полимерный приклад удобен при транспортировке, внутри БМП/БТР и в тесных помещениях); задачи — ближний и средний бой, высокая манёвренность.'],
+        ['РПК-74М (5,45×39 мм)', 'ручной пулемёт Калашникова модернизированный, средство огневой поддержки подразделения (масса по данным Рособоронэкспорта: 5,15 кг с неснаряжённым магазином и 5,61 кг со снаряжённым; штатный магазин 45 патронов, прицельная дальность 1000 м, начальная скорость пули 960 м/с).'],
+        ['Почему у РПК-74М длиннее и тяжелее ствол, чем у АК-74М', 'утяжелённый длинный ствол медленнее перегревается при интенсивной стрельбе очередями и повышает начальную скорость пули (960 против 900 м/с) и кучность на средних дистанциях.'],
+        ['Зачем РПК-74М нужны складные сошки и магазин на 45 патронов', 'складные сошки дают устойчивый упор для точных длинных очередей и подавления огневых точек, а удлинённый магазин на 45 патронов снижает частоту перезарядок и поддерживает плотность огня.'],
+        ['Единый калибр 5,45×39 мм и логистическая совместимость', 'стрелки с АК-74М и пулемётчик с РПК-74М используют единый патрон 5,45×39 мм и взаимозаменяемые коробчатые магазины, что упрощает снабжение и позволяет делиться магазинами в бою.']
+      ]
+    },
+    {
+      id: 2,
+      title: 'Блок 2 · Противотанковое и снайперское вооружение: РПГ-7В и СВД',
+      est: '5–6 мин',
+      img: 'img/swg_03_rpg_svd.jpg',
+      mode: 'explore_rpg',
+      captionLeft: 'Сверху — РПГ-7В и выстрел ПГ-7В, снизу — СВД с ПСО-1 (точки 1–6)',
+      captionRight: 'Бронетехника до 500 м · одиночные цели до 1300 м',
+      terms: [
+        ['РПГ-7В (ручной противотанковый гранатомёт, 40 мм)', 'многоразовый однозарядный гранатомёт с дульным заряжанием и оптическим прицелом ПГО-7В (прицельная дальность по типовым целям до 500 м; выстрел ПГ-7В) для поражения бронетехники и укреплений.'],
+        ['Почему у РПГ-7В нет сильной отдачи при выстреле', 'это безоткатное динамореактивное оружие: часть пороховых газов стартового заряда выходит назад через расширяющийся раструб, уравновешивая импульс выстрела; затем на безопасной дистанции включается маршевый реактивный двигатель гранаты, дополнительно разгоняя её в полёте.'],
+        ['Опасная зона позади РПГ-7В и строгое соблюдение мер безопасности', 'позади раструба образуется смертельно опасная зона мощной струи раскалённых газов и твёрдых частиц (ориентир запретной зоны — не менее 30 м сзади), а при выстреле вплотную перед стеной в тесном замкнутом помещении смертельно опасны отражённая ударная волна и горячие газы. Числовая дистанция не является абсолютной гарантией безопасности — всегда обязательны установленные меры безопасности и команды руководителя.'],
+        ['СВД (снайперская винтовка Драгунова, 7,62×54 мм R)', 'самозарядная винтовка с коробчатым магазином на 10 патронов 7,62×54 мм R (начальная скорость пули 830 м/с) для точного поражения важных одиночных целей (пулемётчиков, наблюдателей, командиров).'],
+        ['Прицельная дальность СВД и роль прицела ПСО-1', 'прицельная дальность — 1300 м с оптическим прицелом ПСО-1 и 1200 м с открытого прицела; ПСО-1 оснащён дальномерной сеткой (шкалой по ростовой фигуре 1,7 м), позволяющей быстро оценить расстояние до цели без электронного дальномера.'],
+        ['Классификация и разделение ролей вооружения по типам целей и дистанциям', 'разные образцы дополняют друг друга: АК-74М — манёвренный ближний и средний бой, РПК-74М — плотность огня очередями и подавление, СВД — точечные важные одиночные цели на дальних дистанциях, РПГ-7В — бронетехника и укрепления.']
+      ]
+    },
+    {
+      id: 3,
+      title: 'Блок 3 · Боевая экипировка «Ратник» и СИБЗ: 6Б45 и 6Б47',
+      est: '5–6 мин',
+      img: 'img/swg_04_armor_gear.jpg',
+      mode: 'explore_gear',
+      captionLeft: 'Панель «Гранит», КАП, боец в 6Б45/6Б47 и шлем 6Б47 крупно (точки 1–6)',
+      captionRight: 'СИБЗ снижают вероятность и тяжесть поражения, но не дают 100% гарантии',
+      terms: [
+        ['СИБЗ (средства индивидуальной бронезащиты) в комплекте «Ратник» и принцип ГОСТ', 'система защиты бойца от пуль, осколков и ударных травм; её основа — общевойсковой бронежилет 6Б45 и общевойсковой шлем 6Б47. По ГОСТ 34286-2017 (бронеодежда) и ГОСТ Р 71459-2024 (бронешлемы) защитные свойства зависят от комплектации, установленных элементов и условий испытаний (противоосколочная стойкость шлемов оценивается вероятностно): бронезащита снижает вероятность и тяжесть поражения, но не гарантирует отсутствие травмы.'],
+        ['Двухслойная защита бронежилета 6Б45', 'мягкие и жёсткие элементы выполняют разные функции: мягкий арамидный противоосколочный пакет предназначен для защиты от осколков, а отдельные жёсткие керамико-композитные бронепанели «Гранит» (устанавливаемые на грудь и спину) — для пулестойкости в зависимости от класса установленной панели.'],
+        ['Зачем в 6Б45 нужны КАП и система экстренного сброса', 'КАП (климатико-амортизационный подпор) устанавливается за панелью к телу: отводит тепло (улучшает вентиляцию) и снижает заброневую контузионную травму при ударе пули в панель. Тросик системы экстренного сброса позволяет за секунды снять тяжёлый жилет при ранении (для оказания помощи) или при падении в воду.'],
+        ['Общевойсковой шлем 6Б47', 'лёгкий арамидный композитный шлем (масса около 1,0 кг), оснащённый передним кронштейном для крепления прибора ночного видения (ПНВ) и боковой планкой для фонаря или гарнитуры; рассчитан на эксплуатацию при температурах от −50 до +50 °C.'],
+        ['Очки 6Б50, разгрузочная система 6Ш117 / MOLLE и защита суставов', 'очки 6Б50 защищают глаза от мелких осколков, пыли и пороховых газов; разгрузка 6Ш117 и система креплений MOLLE равномерно распределяют подсумки (магазины, гранаты, аптечку) на корпусе; наколенники и налокотники защищают суставы от травм при переползании и быстрой изготовке к стрельбе.']
+      ]
+    },
+    {
+      id: 4,
+      title: 'Блок 4 · Образцы техники родов войск ВС РФ и общевойсковое взаимодействие',
+      est: '5–6 мин',
+      img: 'img/swg_05_vehicles_types.jpg',
+      mode: 'explore_vehicles',
+      captionLeft: 'Образцы техники разных родов войск: БМП, танк, САУ «Мста-С», ЗРПК «Панцирь-С1» (точки 1–4)',
+      captionRight: 'Успех в бою обеспечивает только взаимодействие родов войск',
+      terms: [
+        ['Мотострелковые войска: гусеничная БМП (БМП-2 / БМП-3) и колёсный БТР (БТР-82А)', 'основа Сухопутных войск. Гусеничная боевая машина пехоты (БМП) перевозит отделение под бронёй и поддерживает его огнём автоматической пушки/пулемёта и ПТУР, сочетая высокую проходимость и огневую мощь. Колёсный бронетранспортёр (БТР-82А) обеспечивает быструю переброску отделения по дорогам и местности под бронёй и его огневую поддержку.'],
+        ['Танковые войска (Т-72Б3, Т-90М)', 'главная ударная сила Сухопутных войск: толстая комбинированная броня с динамической защитой, 125-мм гладкоствольная пушка и высокая проходимость для прорыва обороны и борьбы с бронетехникой противника.'],
+        ['Ракетные войска и артиллерия (РВиА — самоходная гаубица «Мста-С», РСЗО, «Искандер-М»)', 'средство огневого поражения с закрытых позиций на больших дальностях: разрушение укреплений, подавление батарей и тыловых узлов до подхода пехоты и танков (исторически артиллерию образно называют «богом войны»).'],
+        ['Войска ПВО («Панцирь-С1», «Тор-М2», С-400)', 'эшелонированная ПВО — прикрытие войск и объектов с воздуха на разных высотах и дальностях от самолётов, вертолётов, крылатых ракет и БПЛА.'],
+        ['Общевойсковое взаимодействие: почему нельзя в одиночку и две учебные схемы (1 → 5)', 'ни один род войск не неуязвим в одиночку: танк без пехоты уязвим на ближних дистанциях и в застройке от ручных противотанковых гранатомётов, пехота без РВиА и танков не прорвёт укрепления, без ПВО любая колонна открыта с воздуха. Учебная схема наступления (В1): 1) ПВО закрывает небо от авиации, ракет и БПЛА → 2) РВиА подавляет укрепления и батареи с закрытых позиций → 3) Танки и БМП прорывают оборону и доставляют мотострелков под бронёй → 4) Пулемётчик (РПК-74М), снайпер (СВД) и гранатомётчик (РПГ-7В) подавляют огневые точки и бронецели → 5) Стрелки с АК-74М закрепляются на рубеже и прикрывают танки на ближней дистанции. Учебная схема защиты и ответа колонны на марше (В2): 1) Эшелонированная ПВО («Панцирь-С1», «Тор-М2») контролирует воздух над маршрутом → 2) БМП/БТР прикрывают мотострелков бронёй при выходе в заданный район → 3) РВиА («Мста-С», РСЗО) подавляет выявленные укрепления и батареи с дальней дистанции → 4) Танки с прикрытием пехоты сдерживают или противодействуют бронетехнике противника → 5) Мотострелки ведут бой в ближней зоне, прикрывая танки от гранатомётов.']
+      ]
+    }
+  ];
+
+  const QUESTIONS = [
+    // Block 1 (q1..q3)
+    {
+      id: 'q1', num: 1, block: 1, kind: 'choice',
+      img: 'img/swg_02_rifle_lmg.jpg',
+      title: 'Задание 1 · Конструкция и совместимость АК-74М и РПК-74М',
+      v: [
+        {
+          caseText: 'АК-74М и РПК-74М используют один патрон 5,45×39 мм, но у РПК-74М (снизу) ствол длиннее и тяжелее. Какое двойное преимущество это даёт пулемёту по Блоку 1?',
+          opts: [
+            { id: 'ok', text: 'Утяжелённый длинный ствол медленнее перегревается при очередях, повышает начальную скорость пули (960 м/с) и кучность.' },
+            { id: 'b', text: 'Утяжелённый длинный ствол медленнее перегревается при очередях, но снижает начальную скорость пули с 900 до 830 м/с.' },
+            { id: 'c', text: 'Утяжелённый длинный ствол повышает начальную скорость пули (960 м/с) и увеличивает прицельную дальность до 1500 метров.' },
+            { id: 'd', text: 'Утяжелённый длинный ствол замедляет перегрев при очередях и позволяет применять винтовочный патрон 7,62×54 мм R от СВД.' }
+          ],
+          explain: 'Утяжелённый длинный ствол РПК-74М медленнее перегревается при интенсивной стрельбе очередями и повышает начальную скорость пули 5,45×39 мм с 900 до 960 м/с и кучность (прицельная дальность у обоих — 1000 м).'
+        },
+        {
+          caseText: 'Во время учебного боя у пулемётчика РПК-74М закончились магазины на 45 патронов, а рядом находится стрелок с АК-74М. Как решается вопрос с боепитанием?',
+          opts: [
+            { id: 'ok', text: 'Стрелок может передать магазины от АК-74М: оба образца под единый патрон 5,45×39 мм и взаимозаменяемы по магазинам.' },
+            { id: 'b', text: 'Магазины не взаимозаменяемы по замку, поэтому стрелок может передать только сами патроны 5,45×39 мм для ручного переснаряжения.' },
+            { id: 'c', text: 'Передать можно только магазин РПК-74М (45 патронов) для АК-74М, а обратная установка 30-патронного магазина конструкцией запрещена.' },
+            { id: 'd', text: 'Боепитание несовместимо, так как РПК-74М рассчитан на более длинный пулемётный патрон с повышенной начальной скоростью 960 м/с.' }
+          ],
+          explain: 'Единый патрон 5,45×39 мм и полная взаимозаменяемость коробчатых магазинов АК-74М (30 патр.) и РПК-74М (45 патр.) упрощают снабжение и позволяют делиться магазинами прямо в бою.'
+        }
+      ]
+    },
+    {
+      id: 'q2', num: 2, block: 1, kind: 'hotspot',
+      img: 'img/swg_02_rifle_lmg.jpg',
+      pinsKey: 'rifle',
+      title: 'Задание 2 · Найдите деталь на схеме АК-74М / РПК-74М',
+      v: [
+        {
+          caseText: 'Укажите на схеме элемент РПК-74М, который обеспечивает устойчивый упор для ведения точных длинных очередей и подавления огневых точек.',
+          correctPin: 'rpk_bipod',
+          explain: 'Это точка №5 — складные сошки РПК-74М в передней части ствола.'
+        },
+        {
+          caseText: 'Укажите на схеме элемент РПК-74М, который вмещает 45 патронов 5,45×39 мм и снижает частоту перезарядок при интенсивной стрельбе.',
+          correctPin: 'rpk_mag',
+          explain: 'Это точка №6 — удлинённый коробчатый магазин РПК-74М на 45 патронов.'
+        }
+      ]
+    },
+    {
+      id: 'q3', num: 3, block: 1, kind: 'choice',
+      img: 'img/swg_02_rifle_lmg.jpg',
+      title: 'Задание 3 · Характеристики и роли АК-74М и РПК-74М',
+      v: [
+        {
+          caseText: 'Выберите верную строку характеристик для ручного пулемёта РПК-74М (калибр / штатный магазин / прицельная дальность / начальная скорость пули):',
+          opts: [
+            { id: 'ok', text: '5,45×39 мм / 45 патронов / 1000 м / 960 м/с.' },
+            { id: 'b', text: '5,45×39 мм / 30 патронов / 1000 м / 960 м/с.' },
+            { id: 'c', text: '5,45×39 мм / 45 патронов / 1200 м / 960 м/с.' },
+            { id: 'd', text: '5,45×39 мм / 45 патронов / 1000 м / 900 м/с.' }
+          ],
+          explain: 'У РПК-74М калибр 5,45×39 мм, штатный магазин на 45 патронов, прицельная дальность 1000 м и начальная скорость пули 960 м/с (30 патронов и 900 м/с относятся к АК-74М).'
+        },
+        {
+          caseText: 'Почему в мотострелковом подразделении основным оружием большинства стрелков остаётся АК-74М, хотя у РПК-74М выше начальная скорость пули и больше магазин?',
+          opts: [
+            { id: 'ok', text: 'АК-74М заметно легче и компактнее РПК-74М, что даёт стрелку манёвренность в ближнем бою и при действиях внутри БМП/БТР.' },
+            { id: 'b', text: 'У АК-74М вдвое больше прицельная дальность, чем у РПК-74М, поэтому он лучше подходит для стрельбы на дальние дистанции.' },
+            { id: 'c', text: 'РПК-74М не имеет режима одиночного огня и не может перезаряжаться стандартными коробчатыми магазинами в условиях ближнего боя.' },
+            { id: 'd', text: 'АК-74М использует более мощный патрон 7,62×54 мм R, а РПК-74М рассчитан только на маломощный промежуточный патрон.' }
+          ],
+          explain: 'У АК-74М и РПК-74М одинаковые патрон (5,45×39 мм) и прицельная дальность (1000 м), но АК-74М существенно легче (3,6/3,9 кг против 5,15/5,61 кг) и компактнее, что критично для манёвра и работы внутри БМП/БТР.'
+        }
+      ]
+    },
+    // Block 2 (q4..q6)
+    {
+      id: 'q4', num: 4, block: 2, kind: 'choice',
+      img: 'img/swg_03_rpg_svd.jpg',
+      title: 'Задание 4 · Принцип работы РПГ-7В и прицеливание из СВД',
+      v: [
+        {
+          caseText: 'Почему при выстреле из 40-мм гранатомёта РПГ-7В отсутствует сильная отдача в плечо стрелка?',
+          opts: [
+            { id: 'ok', text: 'Это безоткатное динамореактивное оружие: часть газов стартового заряда выходит назад через раструб, уравновешивая импульс.' },
+            { id: 'b', text: 'Весь импульс выстрела гасит массивный дульный тормоз-компенсатор в передней части трубы, а раструб сзади служит только упором.' },
+            { id: 'c', text: 'Стартовый заряд в РПГ-7В отсутствует: граната сразу плавно стартует на маршевом двигателе прямо внутри пусковой трубы без отдачи.' },
+            { id: 'd', text: 'Отдача полностью компенсируется откатом подвижного ствола назад по направляющим, как в артиллерийской гаубице.' }
+          ],
+          explain: 'РПГ-7В — безоткатное динамореактивное оружие: часть пороховых газов стартового заряда выходит назад через расширяющийся раструб и уравновешивает импульс, а маршевый реактивный двигатель гранаты включается уже на безопасной дистанции.'
+        },
+        {
+          caseText: 'Какова прицельная дальность СВД с прицелом ПСО-1 (и с открытого прицела) и как ПСО-1 помогает оценить расстояние до цели без электроники?',
+          opts: [
+            { id: 'ok', text: '1300 м с ПСО-1 и 1200 м с открытого прицела; используется дальномерная сетка по ростовой фигуре высотой 1,7 м.' },
+            { id: 'b', text: '1200 м с ПСО-1 и 1000 м с открытого прицела; расстояние определяют по дальномерной сетке для ростовой фигуры 2,0 м.' },
+            { id: 'c', text: '1300 м с ПСО-1 и 1000 м с открытого прицела; расстояние измеряется встроенным лазерным дальномером в корпусе прицела.' },
+            { id: 'd', text: '1000 м с ПСО-1 и 800 м с открытого прицела; дистанцию вычисляют исключительно по высоте корпуса бронетехники.' }
+          ],
+          explain: 'Прицельная дальность СВД составляет 1300 м с оптическим прицелом ПСО-1 и 1200 м с открытого прицела; дальномерная сетка ПСО-1 рассчитана по средней ростовой фигуре 1,7 м.'
+        }
+      ]
+    },
+    {
+      id: 'q5', num: 5, block: 2, kind: 'hotspot',
+      img: 'img/swg_03_rpg_svd.jpg',
+      pinsKey: 'rpg',
+      title: 'Задание 5 · Найдите узел на схеме РПГ-7В и СВД',
+      v: [
+        {
+          caseText: 'Укажите на схеме элемент РПГ-7В, через который назад вырывается смертельно опасная струя раскалённых газов и твёрдых частиц (ориентир запретной зоны — не менее 30 м).',
+          correctPin: 'rpg_nozzle',
+          explain: 'Это точка №2 — расширяющийся раструб РПГ-7В в задней части трубы.'
+        },
+        {
+          caseText: 'Укажите на схеме элемент СВД, который увеличивает прицельную дальность до 1300 м и оснащён дальномерной сеткой по ростовой фигуре 1,7 м.',
+          correctPin: 'svd_pso',
+          explain: 'Это точка №4 — оптический прицел ПСО-1 на снайперской винтовке Драгунова.'
+        }
+      ]
+    },
+    {
+      id: 'q6', num: 6, block: 2, kind: 'choice',
+      img: 'img/swg_06_safety_zones.jpg',
+      title: 'Задание 6 · Меры безопасности РПГ-7В и классификация вооружения',
+      v: [
+        {
+          caseText: 'На схеме позади гранатомётчика выделена красная опасная зона. Какое утверждение верно передаёт требования безопасности Блока 2?',
+          opts: [
+            { id: 'ok', text: 'Опасно находиться сзади ближе 30 м и стрелять вплотную перед стеной; при этом дистанция сама по себе не гарантирует безопасность.' },
+            { id: 'b', text: 'На дистанции ровно 31 метр позади раструба безопасность полностью гарантирована, поэтому дополнительные команды руководителя не нужны.' },
+            { id: 'c', text: 'Опасная зона существует только перед дульной частью ствола, а позади раструба газы рассеиваются уже на расстоянии 3–5 метров.' },
+            { id: 'd', text: 'Стрельба вплотную перед стеной в тесном помещении допустима, если позади гранатомётчика нет других военнослужащих.' }
+          ],
+          explain: 'Позади раструба РПГ-7В смертельно опасна струя раскалённых газов и частиц (ориентир запретной зоны — не менее 30 м), а в тесном помещении перед стеной — отражённая ударная волна. Ни одна цифра не даёт абсолютной гарантии без строгих мер безопасности и команд руководителя.'
+        },
+        {
+          caseText: 'Как в Блоке 2 классифицируется основное назначение СВД (7,62×54 мм R) и РПГ-7В (40 мм) в мотострелковых подразделениях?',
+          opts: [
+            { id: 'ok', text: 'СВД предназначена для точного поражения важных одиночных целей на дальних дистанциях; РПГ-7В — для борьбы с бронетехникой и укреплениями.' },
+            { id: 'b', text: 'СВД предназначена для подавления групповых целей длинными очередями на средних дистанциях; РПГ-7В — для борьбы с бронетехникой и укреплениями.' },
+            { id: 'c', text: 'СВД предназначена для точного поражения важных одиночных целей на дальних дистанциях; РПГ-7В — для поражения воздушных целей и БПЛА до 500 м.' },
+            { id: 'd', text: 'СВД предназначена преимущественно для борьбы с лёгкой бронетехникой; РПГ-7В — для поражения укреплений на прицельной дальности до 500 м.' }
+          ],
+          explain: 'Каждый образец закрывает свой класс целей: СВД (самозарядная, ПСО-1 до 1300 м) — важные одиночные цели на дальности, а РПГ-7В (до 500 м) — бронетехника и укрепления.'
+        }
+      ]
+    },
+    // Block 3 (q7..q9)
+    {
+      id: 'q7', num: 7, block: 3, kind: 'choice',
+      img: 'img/swg_04_armor_gear.jpg',
+      title: 'Задание 7 · Функции КАП и системы экстренного сброса в 6Б45',
+      v: [
+        {
+          caseText: 'Для чего внутри общевойскового бронежилета 6Б45 между жёсткой бронепанелью «Гранит» и телом бойца устанавливают КАП (климатико-амортизационный подпор)?',
+          opts: [
+            { id: 'ok', text: 'КАП отводит тепло (улучшает вентиляцию под жилетом) и снижает заброневую контузионную травму при ударе пули в панель.' },
+            { id: 'b', text: 'Равномерно распределяет вес подсумков с магазинами на корпусе и заменяет систему креплений MOLLE в базовой комплектации.' },
+            { id: 'c', text: 'Служит основным баллистическим слоем против винтовочных пуль и полностью исключает необходимость мягкого арамидного пакета.' },
+            { id: 'd', text: 'Обеспечивает регулировку посадки бронежилета по росту и автоматически активирует систему экстренного сброса.' }
+          ],
+          explain: 'КАП (климатико-амортизационный подпор) улучшает вентиляцию (отводит тепло) и снижает заброневую контузионную травму от энергии удара по бронепанели.'
+        },
+        {
+          caseText: 'В каких двух критических ситуациях применяется тросик системы экстренного сброса бронежилета 6Б45?',
+          opts: [
+            { id: 'ok', text: 'Позволяет за считанные секунды снять тяжёлый бронежилет при ранении (для оказания помощи) или при падении бойца в воду.' },
+            { id: 'b', text: 'Позволяет за считанные секунды снять подсумки разгрузки 6Ш117 при передаче боекомплекта или при посадке внутрь БМП.' },
+            { id: 'c', text: 'Позволяет за считанные секунды заменить повреждённую панель «Гранит» на позиции или ослабить лямки на длительном марше.' },
+            { id: 'd', text: 'Позволяет за считанные секунды снять тяжёлый жилет на привале, чтобы просушить КАП и облегчить подгонку по росту бойца.' }
+          ],
+          explain: 'Тросик системы экстренного сброса позволяет за секунды сбросить тяжёлый бронежилет 6Б45 при ранении (для быстрого доступа и помощи) или при попадании в воду.'
+        }
+      ]
+    },
+    {
+      id: 'q8', num: 8, block: 3, kind: 'hotspot',
+      img: 'img/swg_04_armor_gear.jpg',
+      pinsKey: 'gear',
+      title: 'Задание 8 · Найдите элемент СИБЗ «Ратник» на схеме',
+      v: [
+        {
+          caseText: 'Укажите на схеме отдельный жёсткий керамико-композитный бронеэлемент (устанавливается в грудной и спинной отсеки 6Б45), отвечающий за пулестойкость в зависимости от класса панели.',
+          correctPin: 'plate',
+          explain: 'Это точка №1 — отдельная жёсткая керамико-композитная бронепанель «Гранит».'
+        },
+        {
+          caseText: 'Укажите на схеме элемент СИБЗ из арамидного композита, оснащённый передним кронштейном под прибор ночного видения (ПНВ) и боковой планкой под фонарь/гарнитуру.',
+          correctPin: 'helmet',
+          explain: 'Это точка №6 — общевойсковой шлем 6Б47 (около 1,0 кг, рабочий диапазон от −50 до +50 °C).'
+        }
+      ]
+    },
+    {
+      id: 'q9', num: 9, block: 3, kind: 'choice',
+      img: 'img/swg_04_armor_gear.jpg',
+      title: 'Задание 9 · Принципы ГОСТ по СИБЗ и назначение элементов экипировки',
+      v: [
+        {
+          caseText: 'Какое утверждение точно отражает подход стандартов ГОСТ 34286-2017 (бронеодежда) и ГОСТ Р 71459-2024 (бронешлемы) к защитным свойствам СИБЗ?',
+          opts: [
+            { id: 'ok', text: 'Защита СИБЗ зависит от комплектации и условий испытаний; они снижают риск и тяжесть поражения, но не гарантируют отсутствие травмы.' },
+            { id: 'b', text: 'Защита СИБЗ зависит от комплектации и условий испытаний, но при штатных панелях гарантированно исключает любую заброневую травму.' },
+            { id: 'c', text: 'Противоосколочная стойкость шлемов по ГОСТ Р 71459-2024 задаётся не вероятностно, а абсолютным порогом без учёта условий испытаний.' },
+            { id: 'd', text: 'Мягкий арамидный пакет и жёсткая панель «Гранит» выполняют одну и ту же задачу, поэтому свободно заменяют друг друга в бронежилете 6Б45.' }
+          ],
+          explain: 'По ГОСТ 34286-2017 (бронеодежда) и ГОСТ Р 71459-2024 (бронешлемы) защитные свойства СИБЗ зависят от комплектации и условий испытаний (противоосколочная стойкость шлемов оценивается вероятностно); мягкий и жёсткий слои решают разные задачи, а бронезащита снижает риск и тяжесть поражения, но не гарантирует отсутствие травмы.'
+        },
+        {
+          caseText: 'Какое распределение функций элементов комплекта «Ратник» соответствует Блоку 3?',
+          opts: [
+            { id: 'ok', text: 'Очки 6Б50 берегут глаза от осколков и пыли, 6Ш117 / MOLLE распределяет подсумки, а наколенники и налокотники защищают суставы.' },
+            { id: 'b', text: 'Очки 6Б50 служат прибором ночного видения, 6Ш117 / MOLLE распределяет подсумки, а наколенники и налокотники защищают суставы.' },
+            { id: 'c', text: 'Очки 6Б50 берегут глаза от осколков и пыли, 6Ш117 служит мягким арамидным пакетом жилета, а наколенники и налокотники защищают суставы.' },
+            { id: 'd', text: 'Очки 6Б50 берегут глаза от осколков и пыли, 6Ш117 / MOLLE распределяет подсумки, а наколенники и налокотники заменяют систему сброса.' }
+          ],
+          explain: 'Очки 6Б50 защищают глаза от мелких осколков, пыли и пороховых газов; разгрузка 6Ш117 и стропы MOLLE равномерно распределяют подсумки с боекомплектом и аптечкой; наколенники и налокотники берегут суставы.'
+        }
+      ]
+    },
+    // Block 4 (q10..q12)
+    {
+      id: 'q10', num: 10, block: 4, kind: 'hotspot',
+      img: 'img/swg_05_vehicles_types.jpg',
+      pinsKey: 'vehicles',
+      title: 'Задание 10 · Определите род войск по боевой задаче',
+      v: [
+        {
+          caseText: 'Укажите на схеме образец, задача которого — разрушать укрепления и подавлять батареи противника с закрытых позиций на больших дальностях до подхода пехоты и танков.',
+          correctPin: 'arty',
+          explain: 'Это точка №3 — самоходная гаубица «Мста-С» ракетных войск и артиллерии (РВиА).'
+        },
+        {
+          caseText: 'Укажите на схеме образец, задача которого — эшелонированно прикрывать войска и объекты с воздуха от самолётов, вертолётов, крылатых ракет и БПЛА.',
+          correctPin: 'pvo',
+          explain: 'Это точка №4 — ЗРПК «Панцирь-С1» войск противовоздушной обороны (ПВО).'
+        }
+      ]
+    },
+    {
+      id: 'q11', num: 11, block: 4, kind: 'order',
+      img: 'img/swg_05_vehicles_types.jpg',
+      title: 'Задание 11 · Соберите учебную схему взаимодействия родов войск (1 → 5)',
+      v: [
+        {
+          caseText: 'Расположите действия родов войск и бойцов в логическом порядке учебной схемы наступления из Блока 4 (1 → 5):',
+          steps: [
+            { id: 's1', text: 'Войска ПВО («Панцирь-С1», «Тор-М2») закрывают небо от авиации, ракет и БПЛА.' },
+            { id: 's2', text: 'РВиА (самоходная гаубица «Мста-С», РСЗО) подавляют укрепления и батареи с закрытых позиций.' },
+            { id: 's3', text: 'Танки (Т-72Б3 / Т-90М) и БМП прорывают оборону и доставляют мотострелков под бронёй.' },
+            { id: 's4', text: 'Пулемётчик (РПК-74М), снайпер (СВД) и гранатомётчик (РПГ-7В) подавляют огневые точки и бронецели.' },
+            { id: 's5', text: 'Стрелки с АК-74М закрепляются на рубеже и прикрывают танки на ближней дистанции.' }
+          ],
+          shuffledIdx: [2, 0, 4, 1, 3],
+          explain: 'Учебная схема наступления: прикрытие неба (ПВО) → огневое поражение (РВиА) → прорыв танками и БМП с доставкой мотострелков → подавление целей силами РПК/СВД/РПГ → закрепление стрелков с АК-74М и прикрытие танков.'
+        },
+        {
+          caseText: 'Расположите этапы учебной схемы защиты и ответа маршевой колонны (с опорой на технику 4 родов войск на схеме) в верном порядке (1 → 5):',
+          steps: [
+            { id: 'p1', text: 'Эшелонированная ПВО («Панцирь-С1», «Тор-М2») контролирует воздушное пространство над маршрутом.' },
+            { id: 'p2', text: 'БМП и БТР прикрывают мотострелков бронёй при выходе в заданный район.' },
+            { id: 'p3', text: 'РВиА (самоходная гаубица «Мста-С», РСЗО) подавляют выявленные укрепления и батареи на дальней дистанции.' },
+            { id: 'p4', text: 'Танки (Т-72Б3 / Т-90М) с прикрытием пехоты сдерживают или противодействуют бронетехнике противника.' },
+            { id: 'p5', text: 'Мотострелки ведут бой в ближней зоне, прикрывая танки от ручных противотанковых гранатомётов.' }
+          ],
+          shuffledIdx: [3, 1, 4, 0, 2],
+          explain: 'Учебная схема защиты и ответа колонны: контроль воздуха (ПВО) → выход мотострелков под бронёй БМП/БТР → дальнее огневое подавление (РВиА) → удар танков с прикрытием → ближний бой мотострелков для защиты танков.'
+        }
+      ]
+    },
+    {
+      id: 'q12', num: 12, block: 4, kind: 'choice',
+      img: 'img/swg_06_safety_zones.jpg',
+      title: 'Задание 12 · Взаимодействие родов войск и отличие БМП от БТР',
+      v: [
+        {
+          caseText: 'Командир направил танковое подразделение в плотную городскую застройку без пехоты и без прикрытия ПВО. Какие две уязвимости возникнут по Блоку 4?',
+          opts: [
+            { id: 'ok', text: 'Без пехоты танки уязвимы на ближних дистанциях от гранатомётов, а без ПВО колонна открыта для авиации, ракет и БПЛА.' },
+            { id: 'b', text: 'Танки уязвимы только для артиллерии с закрытых позиций, а от ручных гранатомётов в городе их полностью защищает динамическая защита.' },
+            { id: 'c', text: 'Без ПВО колонна уязвима с воздуха, однако внутри городской застройки танки со 125-мм пушкой способны действовать самостоятельно без пехоты.' },
+            { id: 'd', text: 'Без пехоты танки теряют связь со штабом, но прикрытие комплексами ПВО («Панцирь-С1», «Тор-М2») требуется только на открытой равнине.' }
+          ],
+          explain: 'Ни один род войск не неуязвим в одиночку: без пехоты танки уязвимы на ближних дистанциях и в застройке от ручных противотанковых гранатомётов, а без эшелонированной ПВО колонна открыта для авиации, крылатых ракет и БПЛА.'
+        },
+        {
+          caseText: 'Чем в Блоке 4 различаются БМП-2 / БМП-3 и БТР-82А, и почему мотострелкам всё равно нужна поддержка РВиА и танков?',
+          opts: [
+            { id: 'ok', text: 'БМП — гусеничная машина с пушкой и ПТУР, БТР — колёсный для быстрой переброски; укрепления прорывают во взаимодействии с РВиА и танками.' },
+            { id: 'b', text: 'БМП — колёсная машина с пушкой и ПТУР, БТР — гусеничный для быстрой переброски; укрепления прорывают во взаимодействии с РВиА и танками.' },
+            { id: 'c', text: 'БМП — гусеничная машина с пушкой и ПТУР, БТР — колёсный для быстрой переброски; на БМП-3 пехота прорывает любые укрепления без РВиА и танков.' },
+            { id: 'd', text: 'БМП — гусеничная машина с 125-мм танковой пушкой, БТР — колёсный для быстрой переброски; укрепления прорывают во взаимодействии с РВиА и танками.' }
+          ],
+          explain: 'Гусеничная БМП сочетает проходимость, бронезащиту и огонь пушки/ПТУР, а колёсный БТР-82А даёт быструю переброску и огневую поддержку; но мощные укрепления пехота прорывает только во взаимодействии с РВиА, танками и ПВО.'
+        }
+      ]
+    }
+  ];
+
+  const SCREENS = [
+    { type: 'start' },
+    { type: 'note', blockIndex: 0 },
+    { type: 'question', qIndex: 0 },
+    { type: 'question', qIndex: 1 },
+    { type: 'question', qIndex: 2 },
+    { type: 'note', blockIndex: 1 },
+    { type: 'question', qIndex: 3 },
+    { type: 'question', qIndex: 4 },
+    { type: 'question', qIndex: 5 },
+    { type: 'note', blockIndex: 2 },
+    { type: 'question', qIndex: 6 },
+    { type: 'question', qIndex: 7 },
+    { type: 'question', qIndex: 8 },
+    { type: 'note', blockIndex: 3 },
+    { type: 'question', qIndex: 9 },
+    { type: 'question', qIndex: 10 },
+    { type: 'question', qIndex: 11 },
+    { type: 'summary' }
+  ];
+
+  const saved = loadSession();
+  const state = {
+    variant: saved ? saved.variant : initialVariant(),
+    screen: saved ? Math.min(saved.screen || 0, SCREENS.length - 1) : 0,
+    studentName: saved ? (saved.studentName || '') : '',
+    studentClass: saved ? (saved.studentClass || '8А') : '8А',
+    started: saved ? !!saved.started : false,
+    startedAt: saved ? saved.startedAt : null,
+    finishedAt: saved ? saved.finishedAt : null,
+    notesChecked: saved ? (saved.notesChecked || {}) : {},
+    answers: saved ? (saved.answers || {}) : {},
+    locked: saved ? (saved.locked || {}) : {},
+    optOrders: saved ? (saved.optOrders || {}) : {},
+    draft: {},
+    orderDraft: [],
+    exploreRiflePin: 'ak_dtk',
+    exploreRpgPin: 'rpg_sight',
+    exploreGearPin: 'plate',
+    exploreVehiclesPin: 'bmp'
+  };
+
+  function getPinsByKey(key) {
+    if (key === 'rifle') return RIFLE_PINS;
+    if (key === 'rpg') return RPG_SVD_PINS;
+    if (key === 'gear') return GEAR_PINS;
+    if (key === 'vehicles') return VEHICLES_PINS;
+    return TACTIC_PINS;
+  }
+
+  function getOrderedOpts(q) {
+    const vIdx = state.variant === 1 ? 1 : 0;
+    const base = q.v[vIdx].opts;
+    const key = `${vIdx}_${q.id}`;
+    if (!state.optOrders[key] || state.optOrders[key].length !== base.length) {
+      const idxs = base.map((_, i) => i);
+      for (let i = idxs.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [idxs[i], idxs[j]] = [idxs[j], idxs[i]];
+      }
+      state.optOrders[key] = idxs;
+      if (state.started) saveSession();
+    }
+    return state.optOrders[key].map((i) => base[i]);
+  }
+
+  function isQCorrect(q) {
+    const vData = q.v[state.variant];
+    const ans = state.answers[q.id];
+    if (q.kind === 'choice') return ans === 'ok';
+    if (q.kind === 'hotspot') return ans === vData.correctPin;
+    if (q.kind === 'order') return Array.isArray(ans) && ans.join(',') === vData.steps.map((s) => s.id).join(',');
+    return false;
+  }
+
+  function computeScore() {
+    const list = QUESTIONS.map((q) => isQCorrect(q));
+    return { list, total: list.filter(Boolean).length };
+  }
+
+  function gradeMeta(score) {
+    if (score >= 11) return { label: '«5»', cls: 'grade-5' };
+    if (score >= 9) return { label: '«4»', cls: 'grade-4' };
+    if (score >= 7) return { label: '«3»', cls: 'grade-3' };
+    return { label: '«2»', cls: 'grade-2' };
+  }
+
+  function renderNavRow(showBack, nextLabel, nextAction, nextDisabled) {
+    return `<div class="nav-row">
+      ${showBack ? '<button type="button" class="btn" id="backBtn">← Назад</button>' : '<span></span>'}
+      <button type="button" class="btn primary" id="nextBtn" data-action="${nextAction}" ${nextDisabled ? 'disabled' : ''}>${nextLabel}</button>
+    </div>`;
+  }
+
+  let lastRenderedScreen = -1;
+
+  function render() {
+    const app = document.getElementById('app');
+    const screenChanged = state.screen !== lastRenderedScreen;
+    const savedY = screenChanged ? 0 : (window.scrollY || window.pageYOffset || 0);
+    const totalScreens = SCREENS.length;
+    const scr = SCREENS[state.screen];
+
+    document.getElementById('stepLabel').textContent = `Экран ${state.screen + 1} из ${totalScreens}`;
+    document.getElementById('progressFill').style.width = `${Math.round(((state.screen + 1) / totalScreens) * 100)}%`;
+
+    let html = '';
+
+    if (scr.type === 'start') {
+      const classes = ['8А','8Б','8В','8Г','8Д','9А','9Б','9В','9Г','10А','10Б','11А','11Б'];
+      const canStart = state.studentName.trim().length >= 2 && (state.variant === 0 || state.variant === 1);
+      html = `<section class="splash">
+        <div class="stage-card">
+          <div class="media-box"><img src="img/swg_01_cover.jpg" alt="Мотострелковое отделение ВС РФ в экипировке Ратник с АК-74М, РПК-74М, РПГ-7В и СВД"></div>
+          <div class="stage-caption">
+            <span>Полный конспект в тетрадь (~2–2,5 стр., 4 блока) + 12 практических заданий</span>
+            <span>~40 мин (полный урок) · 1 вкладка · 0 ₽ · ФРП ОБЗР (НВП)</span>
+          </div>
+        </div>
+        <div class="side-card">
+          <div class="kicker accent">ОБЗР · 8–10 классы · Начальная военная подготовка (НВП)</div>
+          <h1>Вооружение и экипировка мотострелкового отделения ВС РФ</h1>
+          <p><strong>Порядок работы на урок:</strong> изучите схемы вооружения, СИБЗ «Ратник» и техники родов войск (кликайте по цифрам прямо на деталях), запишите в тетрадь все 4 блока конспекта (~2–2,5 стр.), выполните 12 заданий и покажите учителю итоговый цветной экран рядом с открытой тетрадью.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="studentNameInput">Фамилия и имя</label>
+              <input id="studentNameInput" class="input" type="text" maxlength="40" placeholder="Например: Соколов Артём" value="${escHtml(state.studentName)}" ${state.started ? 'disabled' : ''}>
+            </div>
+            <div class="field">
+              <label for="studentClassSelect">Класс</label>
+              <select id="studentClassSelect" class="select" ${state.started ? 'disabled' : ''}>
+                ${classes.map((c) => `<option value="${c}" ${state.studentClass === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Выберите свой вариант (1 или 2)</label>
+            <div class="variant-pick-row">
+              <button type="button" class="var-btn ${state.variant === 0 ? 'selected' : ''}" data-pickvar="0" ${state.started ? 'disabled' : ''}>Вариант 1</button>
+              <button type="button" class="var-btn ${state.variant === 1 ? 'selected' : ''}" data-pickvar="1" ${state.started ? 'disabled' : ''}>Вариант 2</button>
+            </div>
+          </div>
+          <div class="privacy-note">
+            <strong>Приватность (ФЗ-152):</strong> ФИО и класс никуда в сеть не отправляются — остаются только на вашем экране для показа учителю. Порядок ответов перемешивается индивидуально.
+          </div>
+          ${renderNavRow(false, state.started ? 'Продолжить урок →' : 'Начать урок →', 'startLesson', !canStart)}
+        </div>
+      </section>`;
+    } else if (scr.type === 'note') {
+      const b = BLOCKS[scr.blockIndex];
+      const checked = !!state.notesChecked[b.id];
+      let pins = RIFLE_PINS, activeId = state.exploreRiflePin;
+      if (b.mode === 'explore_rpg') { pins = RPG_SVD_PINS; activeId = state.exploreRpgPin; }
+      else if (b.mode === 'explore_gear') { pins = GEAR_PINS; activeId = state.exploreGearPin; }
+      else if (b.mode === 'explore_vehicles') { pins = VEHICLES_PINS; activeId = state.exploreVehiclesPin; }
+      const activePin = pins.find((p) => p.id === activeId) || pins[0];
+      const pinsHtml = pins.map((p) => `<button type="button" class="pin ${p.id === activePin.id ? 'active' : ''}" style="left:${p.x}%;top:${p.y}%" data-explore="${b.mode}:${p.id}" title="${escHtml(p.name)}">${p.n}</button>`).join('');
+      const pinInfoHtml = `<div class="pin-info"><strong>${activePin.n}. ${activePin.name}</strong><span>${activePin.desc}</span></div>`;
+
+      html = `<section class="spread">
+        <div class="stage-card">
+          <div class="media-box"><img src="${b.img}" alt="${escHtml(b.title)}">${pinsHtml}</div>
+          ${pinInfoHtml}
+          <div class="stage-caption"><span>${b.captionLeft}</span><span>${b.captionRight}</span></div>
+        </div>
+        <div class="side-card">
+          <div class="kicker accent">Конспект в тетрадь · ${b.est}</div>
+          <h2>${b.title}</h2>
+          <div class="notebook-box">
+            <div class="notebook-head">
+              <span class="notebook-title">Записать в тетрадь полностью</span>
+              <span class="badge accent">Блок ${b.id} из 4</span>
+            </div>
+            <ul class="term-list">
+              ${b.terms.map(([t, d]) => `<li class="term-item"><strong>${t}</strong> — ${d}</li>`).join('')}
+            </ul>
+          </div>
+          <label class="check-copy ${checked ? 'checked' : ''}">
+            <input type="checkbox" id="noteCheck" data-block="${b.id}" ${checked ? 'checked' : ''}>
+            <span>Записал(а) все пункты Блока ${b.id} в тетрадь</span>
+          </label>
+          ${renderNavRow(true, `К заданиям Блока ${b.id} →`, 'goNext', !checked)}
+        </div>
+      </section>`;
+    } else if (scr.type === 'question') {
+      const q = QUESTIONS[scr.qIndex];
+      const vData = q.v[state.variant];
+      const locked = !!state.locked[q.id];
+      const isOk = locked && isQCorrect(q);
+      const isLastQ = scr.qIndex === QUESTIONS.length - 1;
+      const explainText = vData.explain || q.explain;
+
+      let stageExtra = '', rightBody = '', canConfirm = false;
+
+      if (q.kind === 'choice') {
+        const cur = locked ? state.answers[q.id] : state.draft[q.id];
+        const opts = getOrderedOpts(q);
+        canConfirm = !!cur;
+        if (Q_REF_PINS[q.id]) {
+          stageExtra = Q_REF_PINS[q.id].map((p) => `<span class="pin static" style="left:${p.x}%;top:${p.y}%">${p.n}</span>`).join('');
+        }
+        rightBody = `<div class="choices">
+          ${opts.map((o, i) => {
+            let cls = '';
+            if (locked) { if (o.id === 'ok') cls = 'revealed-ok'; else if (o.id === cur) cls = 'revealed-bad'; }
+            else if (cur === o.id) cls = 'selected';
+            return `<button type="button" class="choice-btn ${cls}" data-pick="${q.id}:${o.id}" ${locked ? 'disabled' : ''}>
+              <span class="choice-mark">${String.fromCharCode(1040 + i)}</span><span>${o.text}</span>
+            </button>`;
+          }).join('')}
+        </div>`;
+      } else if (q.kind === 'hotspot') {
+        const pins = getPinsByKey(q.pinsKey);
+        const cur = locked ? state.answers[q.id] : state.draft[q.id];
+        canConfirm = !!cur;
+        const chosenPin = pins.find((p) => p.id === cur);
+        stageExtra = pins.map((p) => {
+          let cls = '';
+          if (locked) { if (p.id === vData.correctPin) cls = 'ok'; else if (p.id === cur) cls = 'bad'; }
+          else if (p.id === cur) cls = 'active';
+          return `<button type="button" class="pin ${cls}" style="left:${p.x}%;top:${p.y}%" data-pinpick="${q.id}:${p.id}" ${locked ? 'disabled' : ''}>${p.n}</button>`;
+        }).join('');
+        rightBody = `<div class="rule-strip"><strong>Выбрано на карточке:</strong> ${chosenPin ? `точка №${chosenPin.n}` : 'кликните по цифре прямо на рисунке слева (или ниже).'}</div>
+        <div class="variants">
+          ${pins.map((p) => {
+            let cls = '';
+            if (locked) { if (p.id === vData.correctPin) cls = 'ok'; else if (p.id === cur) cls = 'bad'; }
+            else if (p.id === cur) cls = 'selected';
+            return `<button type="button" class="btn small-btn ${cls}" style="${cls==='ok'?'background:var(--ok-bg);border-color:var(--ok-line)':cls==='bad'?'background:var(--warn-bg);border-color:var(--warn-line)':''}" data-pinpick="${q.id}:${p.id}" ${locked ? 'disabled' : ''}>№${p.n}</button>`;
+          }).join('')}
+        </div>`;
+      } else if (q.kind === 'order') {
+        const picked = locked ? (state.answers[q.id] || []) : state.orderDraft;
+        const allSteps = vData.steps;
+        const shuffled = vData.shuffledIdx.map((i) => allSteps[i]);
+        canConfirm = picked.length === allSteps.length;
+        if (Q_REF_PINS[q.id]) {
+          stageExtra = Q_REF_PINS[q.id].map((p) => `<span class="pin static" style="left:${p.x}%;top:${p.y}%">${p.n}</span>`).join('');
+        }
+        rightBody = `<div class="order-slots">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span class="small" style="font-weight:700;color:#ffd285">Ваш порядок (${picked.length} из ${allSteps.length}):</span>
+            ${!locked && picked.length > 0 ? '<button type="button" class="btn small-btn" id="clearOrderBtn">Сбросить</button>' : ''}
+          </div>
+          ${picked.length === 0 ? '<div class="small">Нажимайте этапы ниже в порядке 1 → 5.</div>' : picked.map((sid, idx) => {
+            const st = allSteps.find((s) => s.id === sid);
+            const rowCls = locked ? (allSteps[idx].id === sid ? 'ok' : 'bad') : '';
+            return `<div class="order-row ${rowCls}"><span class="order-num">${idx + 1}</span><span>${st ? st.text : sid}</span></div>`;
+          }).join('')}
+        </div>
+        <div class="choices">
+          ${shuffled.map((st) => {
+            const used = picked.includes(st.id);
+            return `<button type="button" class="choice-btn ${used ? 'selected' : ''}" data-orderadd="${q.id}:${st.id}" ${locked || used ? 'disabled' : ''}>
+              <span class="choice-mark">${used ? picked.indexOf(st.id) + 1 : '+'}</span><span>${st.text}</span>
+            </button>`;
+          }).join('')}
+        </div>`;
+      }
+
+      html = `<section class="spread">
+        <div class="stage-card">
+          <div class="media-box"><img src="${q.img}" alt="${escHtml(q.title)}">${stageExtra}</div>
+          <div class="stage-caption">
+            <span>Блок ${q.block} из 4 · Задание ${q.num} из ${QUESTIONS.length}</span>
+            <span>${locked ? 'Ответ зафиксирован' : (q.kind === 'hotspot' ? 'Кликните точку на карточке' : q.kind === 'order' ? 'Соберите порядок 1 → 5' : 'Выберите 1 точный ответ из 4')}</span>
+          </div>
+        </div>
+        <div class="side-card">
+          <div class="kicker">Проверка по карточке · ${q.num} / ${QUESTIONS.length}</div>
+          <h2>${q.title}</h2>
+          <div class="case-box">${vData.caseText}</div>
+          ${rightBody}
+          ${locked ? `<div class="outcome-box ${isOk ? 'ok' : 'bad'}">
+            <strong>${isOk ? 'Верно (+1 балл)' : 'Ошибка (0 баллов)'}</strong>
+            <p class="small" style="color:var(--ink)">${explainText}</p>
+          </div>` : ''}
+          ${renderNavRow(true, locked ? (isLastQ ? 'Показать итог →' : 'Дальше →') : 'Подтвердить', locked ? 'goNext' : `confirmQ:${q.id}`, !locked && !canConfirm)}
+        </div>
+      </section>`;
+    } else {
+      const { list, total } = computeScore();
+      const gm = gradeMeta(total);
+
+      html = `<section class="splash" style="max-width:1000px">
+        <div class="traffic-card ${gm.cls}" id="screenshotCard">
+          <div class="kicker" style="color:rgba(255,255,255,.82)">ОБЗР · ВООРУЖЕНИЕ И ЭКИПИРОВКА ОТДЕЛЕНИЯ (40 МИН)</div>
+          <div class="report-rows">
+            <div class="report-row">
+              <span class="report-k">ФИО</span>
+              <span class="report-v" id="studentSummaryName">${escHtml(state.studentName)}</span>
+            </div>
+            <div class="report-row">
+              <span class="report-k">Класс</span>
+              <span class="report-v">${escHtml(state.studentClass)}</span>
+            </div>
+            <div class="report-row">
+              <span class="report-k">Вариант</span>
+              <span class="report-v">Вариант ${state.variant + 1}</span>
+            </div>
+            <div class="report-grade-row">
+              <div>
+                <div class="report-k">Оценка</div>
+                <div class="report-grade-sub">${total} из ${QUESTIONS.length}</div>
+              </div>
+              <div class="report-grade-big" id="scoreBig">${gm.label}</div>
+            </div>
+          </div>
+        </div>
+
+        <details class="cheat-details">
+          <summary>Показать подробный разбор и конспект</summary>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
+        <div class="oral-box">
+          <strong>Устный вопрос учителя (20 сек):</strong>
+          <p class="small" style="margin-top:4px;color:var(--ink)">«Чем по назначению и ТТХ РПК-74М отличается от АК-74М, почему позади РПГ-7В нельзя стоять ближе 30 м, зачем в 6Б45 нужен КАП и почему танку в бою нужна пехота?»</p>
+        </div>
+
+        <details class="cheat-details">
+          <summary>Открыть полный сводный конспект (если нужно дописать в тетрадь)</summary>
+          <div class="cheat-grid">
+            ${BLOCKS.map((b) => `<div style="background:#101927;border:1px solid var(--line);border-radius:10px;padding:8px 10px">
+              <strong style="color:#ffd285">${b.title}</strong>
+              <ul style="margin:5px 0 0 16px;padding:0;font-size:12.4px;color:var(--ink)">
+                ${b.terms.map(([t, d]) => `<li style="margin-bottom:3px"><strong>${t}</strong> — ${d}</li>`).join('')}
+              </ul>
+            </div>`).join('')}
+          </div>
+        </details>
+
+        <div class="review-list">
+          ${QUESTIONS.map((q, i) => {
+            const ok = list[i];
+            const vData = q.v[state.variant];
+            let mine = '—', right = '—';
+            if (q.kind === 'choice') {
+              mine = (vData.opts.find((x) => x.id === state.answers[q.id]) || {}).text || '—';
+              right = vData.opts[0].text;
+            } else if (q.kind === 'hotspot') {
+              const pins = getPinsByKey(q.pinsKey);
+              const mp = pins.find((p) => p.id === state.answers[q.id]);
+              const rp = pins.find((p) => p.id === vData.correctPin);
+              mine = mp ? `№${mp.n} · ${mp.name}` : '—';
+              right = rp ? `№${rp.n} · ${rp.name}` : '—';
+            } else if (q.kind === 'order') {
+              mine = (state.answers[q.id] || []).map((id) => (vData.steps.find((s) => s.id === id) || {}).text).join(' → ');
+              right = vData.steps.map((s) => s.text).join(' → ');
+            }
+            return `<article class="review-card ${ok ? 'ok' : 'bad'}">
+              <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+                <strong>${q.num}. ${q.title.replace(/^Задание \d+ · /, '')}</strong>
+                <span class="badge ${ok ? 'ok' : 'bad'}">${ok ? '1 балл' : '0 баллов'}</span>
+              </div>
+              <p class="small" style="color:var(--ink)"><strong>Ваш ответ:</strong> ${mine}</p>
+              ${ok ? '' : `<p class="small"><strong>Верно:</strong> ${right}</p>`}
+            </article>`;
+          }).join('')}
+        </div>
+
+        </div>
+        </details>
+
+        <div class="nav-row">
+          <button type="button" class="btn" id="backBtn">← Вернуться к конспекту и разбору</button>
+          <span class="badge accent">Результат зафиксирован · повторное прохождение отключено</span>
+        </div>
+      </section>`;
+    }
+
+    if (!screenChanged) app.style.minHeight = `${app.offsetHeight}px`;
+    app.innerHTML = html;
+    bindEvents();
+    if (screenChanged) {
+      lastRenderedScreen = state.screen;
+      window.scrollTo(0, 0);
+    } else {
+      window.scrollTo(0, savedY);
+      app.style.minHeight = '';
+    }
+  }
+
+  function bindEvents() {
+    const app = document.getElementById('app');
+
+    const nameInp = document.getElementById('studentNameInput');
+    if (nameInp) {
+      nameInp.addEventListener('input', () => {
+        state.studentName = nameInp.value;
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = state.studentName.trim().length < 2 || (state.variant !== 0 && state.variant !== 1);
+      });
+    }
+    const clsSel = document.getElementById('studentClassSelect');
+    if (clsSel) clsSel.addEventListener('change', () => { state.studentClass = clsSel.value; });
+
+    app.querySelectorAll('[data-pickvar]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (state.started) return;
+        state.variant = parseInt(btn.getAttribute('data-pickvar'), 10);
+        app.querySelectorAll('[data-pickvar]').forEach((b) => b.classList.toggle('selected', b === btn));
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = state.studentName.trim().length < 2 || (state.variant !== 0 && state.variant !== 1);
+      });
+    });
+
+    app.querySelectorAll('[data-explore]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [mode, pid] = btn.getAttribute('data-explore').split(':');
+        if (mode === 'explore_rifle') state.exploreRiflePin = pid;
+        else if (mode === 'explore_rpg') state.exploreRpgPin = pid;
+        else if (mode === 'explore_gear') state.exploreGearPin = pid;
+        else state.exploreVehiclesPin = pid;
+        render();
+      });
+    });
+
+    const noteCheck = document.getElementById('noteCheck');
+    if (noteCheck) {
+      noteCheck.addEventListener('change', () => {
+        state.notesChecked[parseInt(noteCheck.getAttribute('data-block'), 10)] = noteCheck.checked;
+        saveSession();
+        const lbl = noteCheck.closest('.check-copy');
+        if (lbl) lbl.classList.toggle('checked', noteCheck.checked);
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = !noteCheck.checked;
+      });
+    }
+
+    app.querySelectorAll('[data-pick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [qid, val] = btn.getAttribute('data-pick').split(':');
+        if (state.locked[qid]) return;
+        state.draft[qid] = val;
+        app.querySelectorAll('[data-pick]').forEach((b) => {
+          b.classList.toggle('selected', b === btn);
+        });
+        const nb = document.getElementById('nextBtn');
+        if (nb) nb.disabled = false;
+      });
+    });
+
+    app.querySelectorAll('[data-pinpick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [qid, val] = btn.getAttribute('data-pinpick').split(':');
+        if (state.locked[qid]) return;
+        state.draft[qid] = val;
+        render();
+      });
+    });
+
+    app.querySelectorAll('[data-orderadd]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [qid, sid] = btn.getAttribute('data-orderadd').split(':');
+        if (state.locked[qid]) return;
+        if (!state.orderDraft.includes(sid)) { state.orderDraft.push(sid); render(); }
+      });
+    });
+
+    const clrOrder = document.getElementById('clearOrderBtn');
+    if (clrOrder) {
+      clrOrder.addEventListener('click', () => {
+        const scr = SCREENS[state.screen];
+        const q = scr && scr.type === 'question' ? QUESTIONS[scr.qIndex] : null;
+        if (q && state.locked[q.id]) return;
+        state.orderDraft = [];
+        render();
+      });
+    }
+
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => { if (state.screen > 0) { state.screen -= 1; render(); } });
+    }
+
+    const nextBtn = document.getElementById('nextBtn');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        const act = nextBtn.getAttribute('data-action');
+        if (act === 'startLesson') {
+          if (state.studentName.trim().length < 2 || (state.variant !== 0 && state.variant !== 1)) return;
+          if (!state.started) { state.started = true; state.startedAt = Date.now(); }
+          state.screen = 1;
+          saveSession();
+          render();
+        } else if (act === 'goNext') {
+          if (state.screen < SCREENS.length - 1) { state.screen += 1; saveSession(); render(); }
+        } else if (act && act.startsWith('confirmQ:')) {
+          const qid = act.split(':')[1];
+          const q = QUESTIONS.find((x) => x.id === qid);
+          if (!q) return;
+          if (q.kind === 'order') {
+            if (state.orderDraft.length !== q.v[state.variant].steps.length) return;
+            state.answers[qid] = [...state.orderDraft];
+          } else {
+            if (!state.draft[qid]) return;
+            state.answers[qid] = state.draft[qid];
+          }
+          state.locked[qid] = true;
+          if (Object.keys(state.locked).length === QUESTIONS.length) state.finishedAt = Date.now();
+          saveSession();
+          render();
+        }
+      });
+    }
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
